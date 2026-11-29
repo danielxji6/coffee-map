@@ -164,12 +164,25 @@
   const tried = (r) => triedCache.get(r.id) || 0;
 
   // ---------- Map ----------
-  const map = L.map('map', { zoomControl: true });
-  map.fitBounds([[24.5, -124.8], [49.4, -66.9]]);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Places: <a href="https://overturemaps.org">Overture Maps Foundation</a>',
+  const map = L.map('map', { zoomControl: false });
+  if (window.matchMedia('(min-width: 900px)').matches) L.control.zoom({ position: 'topright' }).addTo(map);
+  else map.attributionControl.setPosition('topright');
+  // Fit the lower 48 into the part of the screen the panel leaves free.
+  const fitUS = () => {
+    const wide = window.matchMedia('(min-width: 900px)').matches;
+    const sh = document.getElementById('sidebar').getBoundingClientRect();
+    map.fitBounds([[24.5, -124.8], [49.4, -66.9]], wide ? { paddingTopLeft: [sh.right + 16, 16], paddingBottomRight: [16, 16] } : { paddingTopLeft: [8, 24], paddingBottomRight: [8, window.innerHeight - sh.top + 8] });
+  };
+  fitUS();
+  // Muted CARTO basemaps keep the map quiet so the roaster pins stand out.
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const tiles = L.tileLayer('', {
+    maxZoom: 19, subdomains: 'abcd', detectRetina: true,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Places: <a href="https://overturemaps.org">Overture Maps Foundation</a>',
   }).addTo(map);
+  const setTiles = () => tiles.setUrl(`https://{s}.basemaps.cartocdn.com/${darkQuery.matches ? 'dark_all' : 'light_all'}/{z}/{x}/{y}.png`);
+  setTiles();
+  if (darkQuery.addEventListener) darkQuery.addEventListener('change', setTiles);
 
   const cluster = L.markerClusterGroup({
     chunkedLoading: true,
@@ -203,7 +216,7 @@
     const sel = r.id === selectedId ? ' selected' : '';
     const key = `${kind}|${size}|${sel}`;
     if (!iconCache.has(key)) {
-      iconCache.set(key, L.divIcon({ className: '', html: `<div class="pin ${kind}${sel}"></div>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2] }));
+      iconCache.set(key, L.divIcon({ className: '', html: `<div class="pin ${kind}${sel}"></div>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] }));
     }
     return iconCache.get(key);
   }
@@ -213,8 +226,7 @@
     let m = markers.get(r.id);
     if (!m) {
       m = L.marker([r.lat, r.lng], { icon: iconFor(r), title: r.name, awarded: r.award_count > 0, zIndexOffset: r.award_count * 100 });
-      m.bindPopup(() => popupHtml(r), { maxWidth: 280 });
-      m.on('click', () => select(r.id, { fly: false, fromMap: true }));
+      m.on('click', () => select(r.id, { fromMap: true }));
       markers.set(r.id, m);
     }
     return m;
@@ -223,20 +235,6 @@
     const r = byId.get(id);
     const m = markers.get(id);
     if (r && m) m.setIcon(iconFor(r));
-  }
-
-  function popupHtml(r) {
-    const n = tried(r);
-    return `<p class="eyebrow">${esc(r.city)}, ${esc(r.state)}</p>
-      <h3>${esc(r.name)}</h3>
-      ${r.topAward ? `<div class="stamp award-badge"><span>${esc(awardLabel(r.topAward))}</span>${r.award_count > 1 ? `<span class="award-more">+${r.award_count - 1}</span>` : ''}</div>` : ''}
-      ${specHtml([
-        ['Coffee Review', r.bestScore ? `<b>${r.bestScore}</b> pts` : ''],
-        ['Press', !r.topAward && !r.bestScore && r.mentions.length ? esc(r.mentions[0]) : ''],
-        ['Roast', r.style ? roastMeter(r.style.roast) : ''],
-        ['Bought', n ? `${n}×` : ''],
-      ])}
-      ${r.website ? `<a class="popup-link" href="${esc(r.website)}" target="_blank" rel="noopener">Website ↗</a>` : ''}`;
   }
 
   let markerKey = '';
@@ -299,35 +297,53 @@
   }
 
   // ---------- Cards ----------
-  function cardHtml(r, opts = {}) {
+  const ICONS = {
+    award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+    close: '<path d="M18 6 6 18M6 6l12 12"/>',
+    save: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+    web: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    log: '<path d="M12 5v14M5 12h14"/>',
+  };
+  const icon = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+  const roastText = (r) => (r.style && r.style.roast.length ? `${r.style.roast.join('–')} roast` : '');
+
+  // One list row per roaster: name, place, and the single best credential.
+  function cardHtml(r) {
     const n = tried(r);
-    const sel = r.id === selectedId && !opts.compact;
     const flag = flags[r.id];
-    const tags = [
-      n ? `<span class="tag tried">Bought ${n}×</span>` : '',
-      flag ? `<span class="tag flag">⚑ ${esc(FLAG_REASONS[flag.reason] || 'Flagged')}</span>` : '',
-      r.roaster_confidence === 'medium' ? '<span class="tag warn">Chain, may not roast locally</span>' : '',
-    ].filter(Boolean).join(' ');
-    return `<li class="card${sel ? ' selected' : ''}${r.award_count ? ' awarded' : ''}" data-id="${esc(r.id)}">
-      <div class="card-head">
-        <div>
-          <p class="eyebrow">${esc(r.city)}, ${esc(r.state)}${r.locations > 1 ? ` · ${r.locations} locations` : ''}</p>
-          <h3>${esc(r.name)}</h3>
-        </div>
-        <button type="button" class="star${wish[r.id] ? ' on' : ''}" data-wish="${esc(r.id)}" title="${wish[r.id] ? 'Remove from' : 'Add to'} want to try" aria-label="Want to try">${wish[r.id] ? '★' : '☆'}</button>
+    const sub = [`${esc(r.city)}, ${esc(r.state)}`, roastText(r) && esc(roastText(r)), n ? `<span class="tag tried">Bought ${n}×</span>` : '', flag ? `<span class="tag flag">Flagged</span>` : ''].filter(Boolean).join(' · ');
+    const cred = r.topAward
+      ? `<p class="cred award">${icon('award')}<span>${esc(awardLabel(r.topAward))}${r.award_count > 1 ? ` <span class="more-n">+${r.award_count - 1}</span>` : ''}</span></p>`
+      : !r.bestScore && r.mentions.length ? `<p class="cred">${esc(r.mentions[0])}</p>` : '';
+    return `<li class="card row${r.id === selectedId ? ' selected' : ''}" data-id="${esc(r.id)}">
+      <div class="row-main">
+        <h3>${esc(r.name)}</h3>
+        <p class="sub">${sub}</p>
+        ${cred}
       </div>
-      ${r.topAward ? `<div class="stamp award-badge"><span>${esc(awardLabel(r.topAward))}</span>${r.award_count > 1 ? `<span class="award-more">+${r.award_count - 1} more</span>` : ''}</div>` : ''}
-      ${specHtml([
-        ['Coffee Review', r.bestScore ? `<b>${r.bestScore}</b> pts${r.reviews.length > 1 ? ` · ${r.reviews.length} coffees` : ''}` : ''],
-        ['Press', !r.topAward && !r.bestScore && r.mentions.length ? `${esc(r.mentions[0])}${r.mentions.length > 1 ? ` +${r.mentions.length - 1}` : ''}` : ''],
-        ['Focus', r.focusText ? esc(r.focusText) : ''],
-        ['Roast', r.style ? roastMeter(r.style.roast) : ''],
-        ['Notes', r.style && r.style.families.length ? esc(r.style.families.join(' · ')) : ''],
-        ['Ships', shipText(r.ship) ? esc(shipText(r.ship)) : ''],
-      ])}
-      ${tags ? `<div class="tags">${tags}</div>` : ''}
-      ${sel ? detailHtml(r) : ''}
+      <div class="row-side">
+        ${r.bestScore ? `<span class="pts" title="Best Coffee Review score"><b>${r.bestScore}</b>pts</span>` : ''}
+        <button type="button" class="star${wish[r.id] ? ' on' : ''}" data-wish="${esc(r.id)}" title="${wish[r.id] ? 'Remove from' : 'Add to'} want to try" aria-label="Want to try" aria-pressed="${wish[r.id] ? 'true' : 'false'}">${icon('save')}</button>
+      </div>
     </li>`;
+  }
+
+  function placeHtml(r) {
+    const n = tried(r);
+    return `<div class="place-head">
+        <div>
+          <h2>${esc(r.name)}</h2>
+          <p class="sub">${esc(r.city)}, ${esc(r.state)}${r.locations > 1 ? ` · ${r.locations} locations` : ''}${n ? ` · <span class="tag tried">Bought ${n}×</span>` : ''}</p>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="Close">${icon('close')}</button>
+      </div>
+      <div class="place-actions">
+        ${r.website ? `<a class="action" href="${esc(r.website)}" target="_blank" rel="noopener">${icon('web')}<span>Shop beans</span></a>` : ''}
+        <button type="button" class="action" data-log="${esc(r.id)}">${icon('log')}<span>Log a bag</span></button>
+        <button type="button" class="action${wish[r.id] ? ' on' : ''}" data-wish="${esc(r.id)}">${icon('save')}<span>${wish[r.id] ? 'Saved' : 'Want to try'}</span></button>
+      </div>
+      ${r.focusText ? `<p class="focus">${esc(r.focusText)}</p>` : ''}
+      ${detailHtml(r)}`;
   }
 
   function detailHtml(r) {
@@ -345,6 +361,7 @@
           <div class="a-meta">${esc(c.price)}${c.per_oz ? ` (${money(c.per_oz)}/oz)` : ''} · ${esc(c.date)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">Review ↗</a></div></li>`).join('')}</ul>` : ''}
       ${r.mentions.length ? `<h4>Press mentions</h4><ul>${r.mentions.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
       ${r.offerings ? `<h4>Beans</h4><p>${esc(r.offerings)}</p>` : ''}
+      ${r.style ? `<h4>Roast and flavor</h4><p>${esc([roastText(r), r.style.families.join(', ')].filter(Boolean).join(' · '))}</p>` : ''}
       ${r.style && r.style.source === 'description' ? '<p class="fine">Roast style is read from the roaster\'s description, not from a tasting.</p>' : ''}
       ${r.origins.length ? `<h4>Origins</h4><div class="chips">${r.origins.map((o) => `<span class="chip">${esc(o)}</span>`).join('')}</div>` : ''}
       ${r.ship ? `<h4>Ordering</h4>
@@ -355,11 +372,6 @@
         : r.subscription !== 'unknown' ? `<h4>Subscription</h4><p>${r.subscription === 'yes' ? 'Yes' : 'No'}</p>` : ''}
       ${r.location_note ? `<p class="fine">${esc(r.location_note)}</p>` : ''}
       ${r.foundIn && r.foundIn.length ? `<p class="fine">Found in: ${esc(r.foundIn.join(', '))}</p>` : ''}
-      <div class="actions">
-        ${r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener"><button type="button">Shop beans ↗</button></a>` : ''}
-        <button type="button" class="primary" data-log="${esc(r.id)}">Log a bag</button>
-        <button type="button" data-wish="${esc(r.id)}">${wish[r.id] ? '★ On want-to-try' : '☆ Want to try'}</button>
-      </div>
       <div class="flagrow">
         <span>Something wrong?</span>
         <select data-flag="${esc(r.id)}" aria-label="Flag this roaster">
@@ -398,7 +410,7 @@
   function renderWish() {
     const ids = Object.keys(wish).sort((a, b) => String(wish[b]).localeCompare(String(wish[a])));
     const list = ids.map((id) => byId.get(id)).filter(Boolean);
-    $('wish-count').textContent = list.length;
+    $('wish-count').textContent = list.length || '';
     $('wish-list').innerHTML = list.length ? list.map((r) => cardHtml(r)).join('') : '<li class="note">Nothing here yet.</li>';
   }
 
@@ -445,27 +457,19 @@
     $('top-list').innerHTML = list.length ? list.map((c, i) => {
       const r = c.roaster_id ? byId.get(c.roaster_id) : null;
       const value = c.per_oz && c.per_oz <= medianOz * 0.85 && c.score >= 93;
-      return `<li class="card top-item" data-i="${topCoffees.indexOf(c)}">
-        <div class="body">
-          <div class="card-head">
-            <div>
-              <p class="eyebrow">${r ? `<button type="button" class="roaster-link" data-act="roaster">${esc(r.name)}</button> · ${esc(r.city)}, ${esc(r.state)}` : esc(c.roaster)}</p>
-              <h3>${esc(c.coffee)}</h3>
-            </div>
-            <span class="score" title="Coffee Review score"><b>${c.score}</b><small>pts</small></span>
-          </div>
+      const ship = r && r.ship && deliveredText(c.price_usd, r.ship);
+      return `<li class="card row top-item" data-i="${topCoffees.indexOf(c)}">
+        <span class="score">${c.score}</span>
+        <div class="row-main">
+          <h3>${esc(c.coffee)}</h3>
+          <p class="sub">${r ? `<button type="button" class="roaster-link" data-act="roaster">${esc(r.name)}</button> · ${esc(r.city)}, ${esc(r.state)}` : esc(c.roaster)}</p>
           ${c.notes && c.notes.length ? `<p class="tnotes">${esc(c.notes.join(', '))}</p>` : ''}
-          ${specHtml([
-            ['Roast', roastMeter(c.roast_level ? [c.roast_level] : [])],
-            ['Flavor', c.families && c.families.length ? esc(c.families.join(' · ')) : ''],
-            ['Price', `${esc(c.price)}${c.per_oz ? ` · ${money(c.per_oz)}/oz` : ''}${value ? ' <span class="value-tag">Good value</span>' : ''}`],
-            ['Delivered', r && r.ship && deliveredText(c.price_usd, r.ship) ? esc(deliveredText(c.price_usd, r.ship)) : '<span class="muted">Shipping cost unknown</span>'],
-            ['Reviewed', `${esc(c.date)}${r && tried(r) ? ' <span class="tag tried">Bought before</span>' : ''}`],
-          ])}
+          <p class="sub">${[c.roast_level && `${esc(c.roast_level)} roast`, esc(c.price), c.per_oz && `${money(c.per_oz)}/oz`].filter(Boolean).join(' · ')}${value ? ' · <span class="value-tag">Good value</span>' : ''}</p>
+          <p class="sub">${ship ? esc(ship) : 'Shipping cost unknown'}${r && tried(r) ? ' · <span class="tag tried">Bought before</span>' : ''}</p>
           <div class="btns">
-            <a href="${esc(c.url)}" target="_blank" rel="noopener"><button type="button">Review ↗</button></a>
-            ${r && r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener"><button type="button">Shop ↗</button></a>` : ''}
-            <button type="button" class="primary" data-act="log">Log this bag</button>
+            <a class="chip-btn" href="${esc(c.url)}" target="_blank" rel="noopener">Review</a>
+            ${r && r.website ? `<a class="chip-btn" href="${esc(r.website)}" target="_blank" rel="noopener">Shop</a>` : ''}
+            <button type="button" class="chip-btn" data-act="log">Log this bag</button>
           </div>
         </div>
       </li>`;
@@ -520,6 +524,81 @@
     }
   });
 
+  // ---------- Bottom sheet ----------
+  const sheet = $('sidebar');
+  const sheetBody = $('sheet-body');
+  const desktop = window.matchMedia('(min-width: 900px)');
+  function setSnap(name) { sheet.dataset.snap = name; sheet.style.height = ''; }
+  function sheetTop() { return desktop.matches ? 0 : sheet.getBoundingClientRect().top; }
+  // Center a point in the part of the map the sheet doesn't cover.
+  function flyToVisible(latlng, zoom) {
+    const size = map.getSize();
+    let dx = 0; let dy = 0;
+    if (desktop.matches) {
+      const right = sheet.getBoundingClientRect().right;
+      dx = size.x / 2 - (right + (size.x - right) / 2);
+    } else {
+      const top = sheetTop();
+      dy = size.y / 2 - top / 2;
+    }
+    const p = map.project(latlng, zoom).add([dx, dy]);
+    map.flyTo(map.unproject(p, zoom), zoom, { duration: 0.6 });
+  }
+  (function initSheet() {
+    const g = $('grabber');
+    const order = ['peek', 'half', 'full'];
+    let startY = 0; let startH = 0; let dragging = false; let moved = false;
+    g.addEventListener('pointerdown', (e) => {
+      if (desktop.matches) return;
+      dragging = true; moved = false; startY = e.clientY; startH = sheet.getBoundingClientRect().height;
+      g.setPointerCapture(e.pointerId); sheet.classList.add('dragging');
+    });
+    g.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dy = startY - e.clientY;
+      if (Math.abs(dy) > 4) moved = true;
+      sheet.style.height = `${Math.max(96, Math.min(window.innerHeight - 40, startH + dy))}px`;
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false; sheet.classList.remove('dragging');
+      if (!moved) { const i = order.indexOf(sheet.dataset.snap); setSnap(order[(i + 1) % order.length]); return; }
+      const h = sheet.getBoundingClientRect().height / window.innerHeight;
+      setSnap(h < 0.33 ? 'peek' : h < 0.72 ? 'half' : 'full');
+    };
+    g.addEventListener('pointerup', end);
+    g.addEventListener('pointercancel', end);
+    g.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const i = order.indexOf(sheet.dataset.snap); setSnap(order[(i + 1) % order.length]); }
+    });
+    $('search').addEventListener('focus', () => { if (!desktop.matches && sheet.dataset.snap === 'peek') setSnap('half'); });
+  })();
+
+  let detailFrom = 'roasters';
+  function currentTab() { const t = document.querySelector('.tab.active'); return t ? t.dataset.tab : 'roasters'; }
+  function renderDetail() {
+    const r = selectedId && byId.get(selectedId);
+    if (!r || $('detail-view').hidden) return;
+    $('detail-view').innerHTML = placeHtml(r);
+  }
+  function openDetail(r) {
+    detailFrom = currentTab();
+    ['roasters', 'top', 'wish', 'log', 'stats'].forEach((p) => { $(`panel-${p}`).hidden = true; });
+    $('detail-view').hidden = false;
+    renderDetail();
+    sheetBody.scrollTop = 0;
+    if (!desktop.matches && sheet.dataset.snap !== 'full') setSnap('half');
+  }
+  function closeDetail() {
+    const old = selectedId;
+    selectedId = null;
+    if (old) refreshIcon(old);
+    $('detail-view').hidden = true;
+    showTab(detailFrom);
+    renderList();
+    renderWish();
+  }
+
   function select(id, { fly = true, fromMap = false } = {}) {
     const prev = selectedId;
     selectedId = id;
@@ -527,19 +606,10 @@
     refreshIcon(id);
     const r = byId.get(id);
     if (!r) return;
-    const panel = document.querySelector('.panel:not([hidden])');
-    if (!panel || (panel.id !== 'panel-roasters' && panel.id !== 'panel-wish')) showTab('roasters');
+    openDetail(r);
     renderList();
     renderWish();
-    if (fly) {
-      map.flyTo([r.lat, r.lng], Math.max(map.getZoom(), 12), { duration: 0.6 });
-      map.once('moveend', () => {
-        const m = markers.get(id);
-        if (m && cluster.hasLayer(m)) cluster.zoomToShowLayer(m, () => m.openPopup());
-      });
-    }
-    const card = document.querySelector(`.panel:not([hidden]) .card[data-id="${CSS.escape(id)}"]`);
-    if (card) card.scrollIntoView({ block: fromMap ? 'start' : 'nearest', behavior: 'smooth' });
+    if (fly || fromMap) flyToVisible([r.lat, r.lng], fromMap ? map.getZoom() : Math.max(map.getZoom(), 13));
   }
 
   function toggleWish(id) {
@@ -548,6 +618,7 @@
     refreshIcon(id);
     renderList();
     renderWish();
+    renderDetail();
   }
 
   function setFlag(id, reason) {
@@ -557,6 +628,7 @@
     saveFlags();
     renderList();
     renderWish();
+    renderDetail();
     renderStats();
   }
 
@@ -565,24 +637,18 @@
     if (w) { e.stopPropagation(); toggleWish(w.dataset.wish); return; }
     const lg = e.target.closest('[data-log]');
     if (lg) { startLog(byId.get(lg.dataset.log)); return; }
+    if (e.target.closest('[data-close]')) { closeDetail(); return; }
     if (e.target.closest('a, select, .detail')) return;
     const card = e.target.closest('.card');
-    if (!card) return;
-    if (card.dataset.id === selectedId) {
-      const old = selectedId;
-      selectedId = null;
-      refreshIcon(old);
-      renderList();
-      renderWish();
-    } else {
-      select(card.dataset.id);
-    }
+    if (!card || !card.dataset.id) return;
+    select(card.dataset.id);
   }
   function onListChange(e) {
     const f = e.target.closest('[data-flag]');
     if (f) setFlag(f.dataset.flag, f.value);
   }
-  ['roaster-list', 'wish-list'].forEach((id) => {
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('detail-view').hidden) closeDetail(); });
+  ['roaster-list', 'wish-list', 'detail-view'].forEach((id) => {
     $(id).addEventListener('click', onListClick);
     $(id).addEventListener('change', onListChange);
   });
@@ -611,9 +677,11 @@
   function showTab(name) {
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
     ['roasters', 'top', 'wish', 'log', 'stats'].forEach((p) => { $(`panel-${p}`).hidden = p !== name; });
+    $('detail-view').hidden = true;
     if (name === 'stats') renderStats();
     if (name === 'top') renderTop();
-    $('sidebar').scrollTop = 0;
+    sheetBody.scrollTop = 0;
+    if (!desktop.matches && sheet.dataset.snap === 'peek') setSnap('half');
   }
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
 
@@ -625,22 +693,20 @@
   }
 
   function renderLog() {
-    $('log-count').textContent = log.length;
+    $('log-count').textContent = log.length || '';
     const sorted = [...log].sort((a, b) => String(b.date || b.createdAt).localeCompare(String(a.date || a.createdAt)));
-    $('log-list').innerHTML = sorted.length ? sorted.map((e) => `<li class="card log-item" data-id="${esc(e.id)}">
-      <div class="card-head"><div><p class="eyebrow">${esc(e.roaster)}</p><h3>${esc(e.bean)}</h3></div>${rateHtml(e)}</div>
-      ${specHtml([
-        ['Origin', e.origin ? esc(e.origin) : ''],
-        ['Roast', e.roast ? roastMeter([e.roast]) : ''],
-        ['Bought', e.date ? esc(e.date) : ''],
-        ['Price', `${e.price != null && e.price !== '' ? money(e.price) : ''}${e.size ? `${e.price != null && e.price !== '' ? ' · ' : ''}${esc(e.size)}` : ''}`],
-        ['Notes', e.notes ? esc(e.notes) : ''],
-      ])}
+    $('log-list').innerHTML = sorted.length ? sorted.map((e) => `<li class="card row log-item" data-id="${esc(e.id)}">
+      <div class="row-main">
+        <div class="log-top"><h3>${esc(e.bean)}</h3>${rateHtml(e)}</div>
+        <p class="sub">${[esc(e.roaster), e.origin && esc(e.origin), e.roast && `${esc(e.roast)} roast`].filter(Boolean).join(' · ')}</p>
+        <p class="sub">${[e.date && esc(e.date), e.price != null && e.price !== '' && money(e.price), e.size && esc(e.size)].filter(Boolean).join(' · ')}</p>
+        ${e.notes ? `<p class="tnotes">${esc(e.notes)}</p>` : ''}
       <div class="btns">
-        <button type="button" data-act="edit">Edit</button>
-        <button type="button" data-act="again">Bought again</button>
-        ${e.roasterId && byId.has(e.roasterId) ? '<button type="button" data-act="show">Show on map</button>' : ''}
-        <button type="button" data-act="delete">Delete</button>
+        <button type="button" class="chip-btn" data-act="edit">Edit</button>
+        <button type="button" class="chip-btn" data-act="again">Bought again</button>
+        ${e.roasterId && byId.has(e.roasterId) ? '<button type="button" class="chip-btn" data-act="show">Show on map</button>' : ''}
+        <button type="button" class="chip-btn danger" data-act="delete">Delete</button>
+      </div>
       </div>
     </li>`).join('') : '<li class="note">No beans logged yet. Pick a roaster on the map and tap "Log a bag".</li>';
   }
@@ -729,7 +795,7 @@
       fillForm(e, act === 'edit');
       $('log-form-title').textContent = act === 'edit' ? 'Edit bag' : 'Log the same bean again';
       $('log-cancel').hidden = false;
-      $('sidebar').scrollTop = 0;
+      sheetBody.scrollTop = 0;
     } else if (act === 'show') {
       select(e.roasterId);
     }
@@ -871,8 +937,6 @@
       if (ui.scope) { const el = document.querySelector(`input[name=scope][value="${ui.scope}"]`); if (el) el.checked = true; }
       if (ui.sort) $('sort').value = ui.sort;
       if (typeof ui.hideflag === 'boolean') $('filter-hideflag').checked = ui.hideflag;
-      const picks = roasters.filter((r) => r.pick).length;
-      note(`${roasters.length.toLocaleString()} US roasters, ${picks} of them with awards or press mentions. Pins for award winners sit at city centers.`);
       renderAll();
     })
     .catch((err) => {

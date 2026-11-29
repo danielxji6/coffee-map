@@ -2,41 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
   <title>Coffee Map</title>
   <meta name="description" content="A map of US coffee roasters with their awards, plus a personal log of the beans you bought.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1>Coffee Map</h1>
-      <p class="tagline">US roasters, their awards, and your beans</p>
-    </div>
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="roasters" role="tab">Roasters</button>
-      <button class="tab" data-tab="top" role="tab">Top coffees</button>
-      <button class="tab" data-tab="wish" role="tab">Want to try <span id="wish-count" class="pill">0</span></button>
-      <button class="tab" data-tab="log" role="tab">My beans <span id="log-count" class="pill">0</span></button>
-      <button class="tab" data-tab="stats" role="tab">Stats</button>
-    </nav>
-  </header>
+  <div id="map" class="map" aria-label="Map of roasters"></div>
 
-  <main class="layout">
-    <aside class="sidebar" id="sidebar">
+  <aside class="sheet" id="sidebar" data-snap="half" aria-label="Roasters">
+    <div class="grabber" id="grabber" role="button" tabindex="0" aria-label="Resize panel"><span></span></div>
+    <div class="sheet-body" id="sheet-body">
+
+      <!-- Place detail (shown when a roaster is picked) -->
+      <section id="detail-view" class="panel" hidden></section>
+
       <!-- Roasters -->
       <section id="panel-roasters" class="panel">
         <div class="filters">
-          <input id="search" type="search" placeholder="Search roaster, city, award, origin…" aria-label="Search">
+          <label class="search">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search" type="search" placeholder="Search roasters, cities, awards" aria-label="Search">
+          </label>
           <div class="seg" role="radiogroup" aria-label="Which roasters">
-            <label><input type="radio" name="scope" value="picks" checked><span>Award winners &amp; press picks</span></label>
+            <label><input type="radio" name="scope" value="picks" checked><span>Awards &amp; press</span></label>
             <label><input type="radio" name="scope" value="all"><span>All roasters</span></label>
           </div>
           <details id="more-filters">
@@ -76,12 +74,13 @@
         <p id="data-note" class="note" hidden></p>
         <ul id="roaster-list" class="list"></ul>
         <button type="button" id="more-btn" class="more" hidden>Show more</button>
+        <p class="legend"><span><i class="dot award"></i>Award winner</span><span><i class="dot wish"></i>Want to try</span><span><i class="dot tried"></i>Bought</span><span><i class="dot"></i>Roaster</span></p>
       </section>
 
       <!-- Top coffees -->
       <section id="panel-top" class="panel" hidden>
-        <h2>Top-rated coffees right now</h2>
-        <p class="note">Coffees from US roasters that scored 92+ on <a href="https://www.coffeereview.com" target="_blank" rel="noopener">Coffee Review</a>, a blind-tasting site that scores out of 100 (93+ is excellent). Covers all reviews from Sep–Nov 2026, plus 94+ reviews sampled back to Jul 2025. Tap a roaster to see it on the map. Shipping terms were read from roaster sites on Nov 29, 2026; where unknown, the delivered sort assumes about $8.</p>
+        <h2>Top coffees</h2>
+        <p class="note">US coffees that scored 92 or more in <a href="https://www.coffeereview.com" target="_blank" rel="noopener">Coffee Review</a> blind tastings, July 2025 to now. Shipping terms checked Nov 29, 2026.</p>
         <div class="sortrow">
           <select id="top-sort" aria-label="Sort coffees">
             <option value="score">Highest score</option>
@@ -89,11 +88,11 @@
             <option value="cheap">Lowest price per bag</option>
             <option value="delivered">Lowest price for 1 bag delivered</option>
           </select>
-          <label class="check"><input id="top-untried" type="checkbox"> Roasters I haven't tried</label>
-        </div>
-        <div class="sortrow">
           <select id="top-roast" aria-label="Roast"><option value="">Any roast</option><option>Light</option><option>Medium</option><option>Dark</option></select>
           <select id="top-flavor" aria-label="Flavor"><option value="">Any flavor</option></select>
+        </div>
+        <div class="checks">
+          <label class="check"><input id="top-untried" type="checkbox"> Roasters I haven't tried</label>
           <label class="check"><input id="top-taste" type="checkbox"> My taste</label>
         </div>
         <ul id="top-list" class="list"></ul>
@@ -102,7 +101,7 @@
       <!-- Want to try -->
       <section id="panel-wish" class="panel" hidden>
         <h2>Want to try</h2>
-        <p class="note">Tap the ☆ on any roaster to add it here. These pins show in blue on the map.</p>
+        <p class="note">Roasters you saved. They show in blue on the map.</p>
         <ul id="wish-list" class="list"></ul>
       </section>
 
@@ -116,7 +115,7 @@
             <datalist id="roaster-names"></datalist>
           </label>
           <label>Bean
-            <input id="log-bean" required placeholder="e.g. Ethiopia Guji natural">
+            <input id="log-bean" required placeholder="Ethiopia Guji natural">
           </label>
           <div class="grid2">
             <label>Origin <input id="log-origin" list="origin-names" placeholder="Ethiopia"><datalist id="origin-names"></datalist></label>
@@ -137,12 +136,13 @@
               </select>
             </label>
           </div>
-          <label>Notes <textarea id="log-notes" rows="2" placeholder="Tasting notes, brew method…"></textarea></label>
+          <label>Notes <textarea id="log-notes" rows="2" placeholder="Tasting notes, brew method"></textarea></label>
           <div class="actions">
             <button type="submit" class="primary" id="log-submit">Save</button>
             <button type="button" id="log-cancel" hidden>Cancel edit</button>
           </div>
         </form>
+        <h2 class="list-title">My beans</h2>
         <ul id="log-list" class="list"></ul>
       </section>
 
@@ -150,7 +150,7 @@
       <section id="panel-stats" class="panel" hidden>
         <div id="stats"></div>
         <h3 class="sub">Map progress</h3>
-        <p class="note">We're searching for roasters area by area, moving to the next closest major city each time.</p>
+        <p class="note">Roasters are added area by area, moving to the next closest major city each time.</p>
         <ul id="coverage" class="list"></ul>
         <h3 class="sub">Back up your data</h3>
         <p class="note">Your bean log, want-to-try list and flags are saved only in this browser. Export a backup to keep them or move them to another device.</p>
@@ -159,23 +159,20 @@
           <label class="file-btn">Import backup <input type="file" id="import-file" accept="application/json,.json"></label>
         </div>
         <p id="io-note" class="note"></p>
+        <footer class="credits">
+          Roaster places include data from <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a> (CDLA-Permissive-2.0). Coffee scores from Coffee Review. Awards from Roast Magazine, Good Food Awards, Coffee Review, Global Coffee Awards, U.S. Roasters Championship and USA Today. Map data © OpenStreetMap contributors, map style © CARTO.
+        </footer>
       </section>
-
-      <footer class="credits">
-        Roaster places include data from <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a> (CDLA-Permissive-2.0). Coffee scores from Coffee Review. Awards from Roast Magazine, Good Food Awards, Coffee Review, Global Coffee Awards, U.S. Roasters Championship and USA Today. Map © OpenStreetMap contributors.
-      </footer>
-    </aside>
-
-    <div class="mapwrap">
-      <div id="map" class="map" aria-label="Map of roasters"></div>
-      <div class="legend">
-        <span><i class="dot award"></i>Award winner</span>
-        <span><i class="dot wish"></i>Want to try</span>
-        <span><i class="dot tried"></i>Bought</span>
-        <span><i class="dot"></i>Roaster</span>
-      </div>
     </div>
-  </main>
+  </aside>
+
+  <nav class="tabbar" role="tablist" aria-label="Sections">
+    <button class="tab active" data-tab="roasters" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Roasters</span></button>
+    <button class="tab" data-tab="top" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg><span>Top coffees</span></button>
+    <button class="tab" data-tab="wish" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span>Want to try</span><span id="wish-count" class="pill">0</span></button>
+    <button class="tab" data-tab="log" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span>My beans</span><span id="log-count" class="pill">0</span></button>
+    <button class="tab" data-tab="stats" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Stats</span></button>
+  </nav>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/markercluster/leaflet.markercluster.js"></script>

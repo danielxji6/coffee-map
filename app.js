@@ -18,8 +18,28 @@
   }
   function flavHtml(roasts, fams) {
     const r = (roasts || []).map((x) => `<span class="roast">${esc(x)}</span>`).join('');
-    const f = (fams || []).map((x) => `<span>${FAMILY_ICON[x] || ''} ${esc(x)}</span>`).join('');
+    const f = (fams || []).map((x) => `<span>${esc(x)}</span>`).join('');
     return r || f ? `<div class="flav">${r}${f}</div>` : '';
+  }
+  // A five-step roast scale, like the one printed on a bag label.
+  const ROAST_STEP = { light: 1, 'medium-light': 2, 'medium light': 2, medium: 3, 'medium-dark': 4, 'medium dark': 4, dark: 5 };
+  function roastMeter(levels) {
+    const steps = new Set();
+    (levels || []).forEach((l) => {
+      const k = String(l).toLowerCase().trim();
+      const n = ROAST_STEP[k];
+      if (n) steps.add(n);
+      else if (k.includes('light')) steps.add(1);
+      else if (k.includes('dark')) steps.add(5);
+      else if (k.includes('medium')) steps.add(3);
+    });
+    if (!steps.size) return '';
+    const name = (levels || []).join(', ');
+    return `<span class="meter" role="img" aria-label="Roast: ${esc(name)}">${[1, 2, 3, 4, 5].map((i) => `<i class="r${i}${steps.has(i) ? ' on' : ''}"></i>`).join('')}</span><span class="meter-txt">${esc(name)}</span>`;
+  }
+  function specHtml(rows) {
+    const body = rows.filter((r) => r && r[1]).map(([k, v]) => `<div class="row"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('');
+    return body ? `<dl class="spec">${body}</dl>` : '';
   }
   const KEYS = { log: 'coffee-map.log.v1', wish: 'coffee-map.wish.v1', flags: 'coffee-map.flags.v1', ui: 'coffee-map.ui.v1' };
   const PAGE = 60;
@@ -207,14 +227,16 @@
 
   function popupHtml(r) {
     const n = tried(r);
-    return `<h3>${esc(r.name)}</h3>
-      <div class="meta">${esc(r.city)}, ${esc(r.state)}</div>
-      ${r.topAward ? `<div class="award-badge">🏆 ${esc(awardLabel(r.topAward))}</div>${r.award_count > 1 ? `<span class="award-more">+${r.award_count - 1} more</span>` : ''}` : ''}
-      ${r.bestScore ? `<div class="score-badge">☕ ${r.bestScore} pts on Coffee Review</div>` : ''}
-      ${!r.topAward && !r.bestScore && r.mentions.length ? `<div class="mention">📰 ${esc(r.mentions[0])}</div>` : ''}
-      ${r.focusText ? `<div>${esc(r.focusText)}</div>` : ''}
-      ${n ? `<div class="tag tried">Bought ${n}×</div>` : ''}
-      <div>${r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener">Website</a>` : ''}</div>`;
+    return `<p class="eyebrow">${esc(r.city)}, ${esc(r.state)}</p>
+      <h3>${esc(r.name)}</h3>
+      ${r.topAward ? `<div class="stamp award-badge"><span>${esc(awardLabel(r.topAward))}</span>${r.award_count > 1 ? `<span class="award-more">+${r.award_count - 1}</span>` : ''}</div>` : ''}
+      ${specHtml([
+        ['Coffee Review', r.bestScore ? `<b>${r.bestScore}</b> pts` : ''],
+        ['Press', !r.topAward && !r.bestScore && r.mentions.length ? esc(r.mentions[0]) : ''],
+        ['Roast', r.style ? roastMeter(r.style.roast) : ''],
+        ['Bought', n ? `${n}×` : ''],
+      ])}
+      ${r.website ? `<a class="popup-link" href="${esc(r.website)}" target="_blank" rel="noopener">Website ↗</a>` : ''}`;
   }
 
   let markerKey = '';
@@ -285,22 +307,25 @@
       n ? `<span class="tag tried">Bought ${n}×</span>` : '',
       flag ? `<span class="tag flag">⚑ ${esc(FLAG_REASONS[flag.reason] || 'Flagged')}</span>` : '',
       r.roaster_confidence === 'medium' ? '<span class="tag warn">Chain, may not roast locally</span>' : '',
-      shipText(r.ship) ? `<span class="ship-tag">🚚 ${esc(shipText(r.ship))}</span>` : '',
     ].filter(Boolean).join(' ');
     return `<li class="card${sel ? ' selected' : ''}${r.award_count ? ' awarded' : ''}" data-id="${esc(r.id)}">
       <div class="card-head">
         <div>
+          <p class="eyebrow">${esc(r.city)}, ${esc(r.state)}${r.locations > 1 ? ` · ${r.locations} locations` : ''}</p>
           <h3>${esc(r.name)}</h3>
-          <div class="meta">${esc(r.city)}, ${esc(r.state)}${r.locations > 1 ? ` · ${r.locations} locations` : ''}</div>
         </div>
         <button type="button" class="star${wish[r.id] ? ' on' : ''}" data-wish="${esc(r.id)}" title="${wish[r.id] ? 'Remove from' : 'Add to'} want to try" aria-label="Want to try">${wish[r.id] ? '★' : '☆'}</button>
       </div>
-      ${r.topAward ? `<div><span class="award-badge">🏆 ${esc(awardLabel(r.topAward))}</span>${r.award_count > 1 ? `<span class="award-more">+${r.award_count - 1} more</span>` : ''}</div>` : ''}
-      ${r.bestScore ? `<div><span class="score-badge">☕ ${r.bestScore} pts on Coffee Review${r.reviews.length > 1 ? ` · ${r.reviews.length} coffees` : ''}</span></div>` : ''}
-      ${!r.topAward && !r.bestScore && r.mentions.length ? `<div class="mention">📰 ${esc(r.mentions[0])}${r.mentions.length > 1 ? ` +${r.mentions.length - 1}` : ''}</div>` : ''}
-      ${r.focusText ? `<div>${esc(r.focusText)}</div>` : ''}
-      ${r.style ? flavHtml(r.style.roast, r.style.families) : ''}
-      ${tags ? `<div>${tags}</div>` : ''}
+      ${r.topAward ? `<div class="stamp award-badge"><span>${esc(awardLabel(r.topAward))}</span>${r.award_count > 1 ? `<span class="award-more">+${r.award_count - 1} more</span>` : ''}</div>` : ''}
+      ${specHtml([
+        ['Coffee Review', r.bestScore ? `<b>${r.bestScore}</b> pts${r.reviews.length > 1 ? ` · ${r.reviews.length} coffees` : ''}` : ''],
+        ['Press', !r.topAward && !r.bestScore && r.mentions.length ? `${esc(r.mentions[0])}${r.mentions.length > 1 ? ` +${r.mentions.length - 1}` : ''}` : ''],
+        ['Focus', r.focusText ? esc(r.focusText) : ''],
+        ['Roast', r.style ? roastMeter(r.style.roast) : ''],
+        ['Notes', r.style && r.style.families.length ? esc(r.style.families.join(' · ')) : ''],
+        ['Ships', shipText(r.ship) ? esc(shipText(r.ship)) : ''],
+      ])}
+      ${tags ? `<div class="tags">${tags}</div>` : ''}
       ${sel ? detailHtml(r) : ''}
     </li>`;
   }
@@ -323,7 +348,7 @@
       ${r.style && r.style.source === 'description' ? '<p class="fine">Roast style is read from the roaster\'s description, not from a tasting.</p>' : ''}
       ${r.origins.length ? `<h4>Origins</h4><div class="chips">${r.origins.map((o) => `<span class="chip">${esc(o)}</span>`).join('')}</div>` : ''}
       ${r.ship ? `<h4>Ordering</h4>
-        ${shipText(r.ship) ? `<p>🚚 ${esc(shipText(r.ship))}${r.ship.flat_shipping != null && r.ship.free_shipping_over ? `, otherwise ${dollars(r.ship.flat_shipping)}` : ''}</p>` : ''}
+        ${shipText(r.ship) ? `<p>${esc(shipText(r.ship))}${r.ship.flat_shipping != null && r.ship.free_shipping_over ? `, otherwise ${dollars(r.ship.flat_shipping)}` : ''}</p>` : ''}
         ${r.ship.subscription ? `<p>Subscription${r.ship.subscription_discount ? `: ${esc(r.ship.subscription_discount)}` : ' available'}</p>` : ''}
         ${r.ship.note ? `<p class="meta">${esc(r.ship.note)}</p>` : ''}
         ${r.ship.source_url ? `<p class="fine">From <a href="${esc(r.ship.source_url)}" target="_blank" rel="noopener">their site</a>, checked ${esc(r.ship.checked || '')}. Prices change, so confirm at checkout.</p>` : ''}`
@@ -421,14 +446,22 @@
       const r = c.roaster_id ? byId.get(c.roaster_id) : null;
       const value = c.per_oz && c.per_oz <= medianOz * 0.85 && c.score >= 93;
       return `<li class="card top-item" data-i="${topCoffees.indexOf(c)}">
-        <span class="score">${c.score}</span>
         <div class="body">
-          <h3>${esc(c.coffee)}</h3>
-          ${r ? `<button type="button" class="roaster-link" data-act="roaster">${esc(r.name)}</button> <span class="meta">${esc(r.city)}, ${esc(r.state)}</span>` : `<span class="meta">${esc(c.roaster)}</span>`}
-          ${c.notes && c.notes.length ? `<div class="tnotes">${esc(c.notes.join(', '))}</div>` : ''}
-          ${flavHtml(c.roast_level ? [c.roast_level] : [], c.families)}
-          <div class="meta">${esc(c.price)}${c.per_oz ? ` · ${money(c.per_oz)}/oz` : ''} · ${esc(c.date)} ${value ? '<span class="value-tag">Good value</span>' : ''}${r && tried(r) ? ' <span class="tag tried">Bought before</span>' : ''}</div>
-          <div class="ship-tag">🚚 ${r && r.ship && deliveredText(c.price_usd, r.ship) ? esc(deliveredText(c.price_usd, r.ship)) : 'Shipping cost unknown'}</div>
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">${r ? `<button type="button" class="roaster-link" data-act="roaster">${esc(r.name)}</button> · ${esc(r.city)}, ${esc(r.state)}` : esc(c.roaster)}</p>
+              <h3>${esc(c.coffee)}</h3>
+            </div>
+            <span class="score" title="Coffee Review score"><b>${c.score}</b><small>pts</small></span>
+          </div>
+          ${c.notes && c.notes.length ? `<p class="tnotes">${esc(c.notes.join(', '))}</p>` : ''}
+          ${specHtml([
+            ['Roast', roastMeter(c.roast_level ? [c.roast_level] : [])],
+            ['Flavor', c.families && c.families.length ? esc(c.families.join(' · ')) : ''],
+            ['Price', `${esc(c.price)}${c.per_oz ? ` · ${money(c.per_oz)}/oz` : ''}${value ? ' <span class="value-tag">Good value</span>' : ''}`],
+            ['Delivered', r && r.ship && deliveredText(c.price_usd, r.ship) ? esc(deliveredText(c.price_usd, r.ship)) : '<span class="muted">Shipping cost unknown</span>'],
+            ['Reviewed', `${esc(c.date)}${r && tried(r) ? ' <span class="tag tried">Bought before</span>' : ''}`],
+          ])}
           <div class="btns">
             <a href="${esc(c.url)}" target="_blank" rel="noopener"><button type="button">Review ↗</button></a>
             ${r && r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener"><button type="button">Shop ↗</button></a>` : ''}
@@ -595,10 +628,14 @@
     $('log-count').textContent = log.length;
     const sorted = [...log].sort((a, b) => String(b.date || b.createdAt).localeCompare(String(a.date || a.createdAt)));
     $('log-list').innerHTML = sorted.length ? sorted.map((e) => `<li class="card log-item" data-id="${esc(e.id)}">
-      <div class="card-head"><h3>${esc(e.bean)}</h3>${rateHtml(e)}</div>
-      <div class="meta">${esc(e.roaster)}${e.origin ? ` · ${esc(e.origin)}` : ''}${e.roast ? ` · ${esc(e.roast)}` : ''}</div>
-      <div class="meta">${e.date ? esc(e.date) : ''}${e.price != null && e.price !== '' ? ` · ${money(e.price)}` : ''}${e.size ? ` · ${esc(e.size)}` : ''}</div>
-      ${e.notes ? `<div>${esc(e.notes)}</div>` : ''}
+      <div class="card-head"><div><p class="eyebrow">${esc(e.roaster)}</p><h3>${esc(e.bean)}</h3></div>${rateHtml(e)}</div>
+      ${specHtml([
+        ['Origin', e.origin ? esc(e.origin) : ''],
+        ['Roast', e.roast ? roastMeter([e.roast]) : ''],
+        ['Bought', e.date ? esc(e.date) : ''],
+        ['Price', `${e.price != null && e.price !== '' ? money(e.price) : ''}${e.size ? `${e.price != null && e.price !== '' ? ' · ' : ''}${esc(e.size)}` : ''}`],
+        ['Notes', e.notes ? esc(e.notes) : ''],
+      ])}
       <div class="btns">
         <button type="button" data-act="edit">Edit</button>
         <button type="button" data-act="again">Bought again</button>
@@ -804,7 +841,7 @@
 
   fetch(COVERAGE_URL).then((r) => (r.ok ? r.json() : { areas: [] })).then((c) => {
     const areas = (c && c.areas) || [];
-    $('coverage').innerHTML = areas.length ? areas.map((a) => `<li class="note">✅ <b>${esc(a.area)}</b>, ${esc(a.state)}: ${Number(a.roasters).toLocaleString()} roasters${a.added_this_pass ? ` (+${a.added_this_pass} found in this pass)` : ''} · ${esc(a.date)}</li>`).join('')
+    $('coverage').innerHTML = areas.length ? areas.map((a) => { const place = new RegExp(`,\\s*${a.state}$`).test(a.area) ? a.area : `${a.area}, ${a.state}`; return `<li class="note cov"><b>${esc(place)}</b><span>${Number(a.roasters).toLocaleString()} roasters${a.added_this_pass ? `, ${a.added_this_pass} newly found` : ''}</span></li>`; }).join('')
       : '<li class="note">No areas finished yet.</li>';
   }).catch(() => {});
 

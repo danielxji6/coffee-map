@@ -3,16 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Coffee Map</title>
   <meta name="description" content="A map of US coffee roasters with their awards, plus a personal log of the beans you bought.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650&family=Instrument+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <h1>☕ Coffee Map</h1>
+    <div class="brand">
+      <h1>Coffee Map</h1>
+      <p class="tagline">US roasters, their awards, and your beans</p>
+    </div>
     <nav class="tabs" role="tablist">
       <button class="tab active" data-tab="roasters" role="tab">Roasters</button>
       <button class="tab" data-tab="top" role="tab">Top coffees</button>
@@ -95,7 +102,7 @@
       <!-- Want to try -->
       <section id="panel-wish" class="panel" hidden>
         <h2>Want to try</h2>
-        <p class="note">Tap ☆ on any roaster to add it here. These pins show in blue on the map.</p>
+        <p class="note">Tap the ☆ on any roaster to add it here. These pins show in blue on the map.</p>
         <ul id="wish-list" class="list"></ul>
       </section>
 

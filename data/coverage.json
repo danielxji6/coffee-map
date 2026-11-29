@@ -119,6 +119,54 @@
    "roasters": 118,
    "added_this_pass": 16,
    "status": "pass 1 done"
+  },
+  {
+   "area": "Salt Lake City, UT",
+   "state": "UT",
+   "lat_range": [
+    40.2,
+    41.2
+   ],
+   "date": "2026-11-29",
+   "roasters": 20,
+   "added_this_pass": 3,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Boise, ID",
+   "state": "ID",
+   "lat_range": [
+    43.4,
+    43.8
+   ],
+   "date": "2026-11-29",
+   "roasters": 22,
+   "added_this_pass": 9,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Denver-Boulder, CO",
+   "state": "CO",
+   "lat_range": [
+    39.4,
+    40.2
+   ],
+   "date": "2026-11-29",
+   "roasters": 74,
+   "added_this_pass": 27,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Cheyenne, WY",
+   "state": "WY",
+   "lat_range": [
+    41.0,
+    41.4
+   ],
+   "date": "2026-11-29",
+   "roasters": 2,
+   "added_this_pass": 1,
+   "status": "pass 1 done"
   }
  ]
 }

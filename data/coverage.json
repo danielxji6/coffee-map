@@ -8,8 +8,32 @@
     42.1
    ],
    "date": "2026-11-29",
-   "roasters": 258,
-   "added_this_pass": 60,
+   "roasters": 260,
+   "added_this_pass": 62,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Southern California",
+   "state": "CA",
+   "lat_range": [
+    32.5,
+    35.0
+   ],
+   "date": "2026-11-29",
+   "roasters": 271,
+   "added_this_pass": 64,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Central California",
+   "state": "CA",
+   "lat_range": [
+    35.0,
+    36.5
+   ],
+   "date": "2026-11-29",
+   "roasters": 26,
+   "added_this_pass": 11,
    "status": "pass 1 done"
   }
  ]

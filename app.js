@@ -6,6 +6,7 @@
 
   const DATA_URL = 'data/roasters.json';
   const TOP_URL = 'data/top-coffees.json';
+  const SHIP_URL = 'data/shipping.json';
   const KEYS = { log: 'coffee-map.log.v1', wish: 'coffee-map.wish.v1', flags: 'coffee-map.flags.v1', ui: 'coffee-map.ui.v1' };
   const PAGE = 60;
   const FLAG_REASONS = { 'not-roaster': 'Not a roaster', closed: 'Closed', location: 'Wrong location', info: 'Wrong info' };
@@ -14,6 +15,23 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (s) => String(s ?? '').trim().toLowerCase();
   const money = (n) => '$' + Number(n || 0).toFixed(2);
+  const dollars = (n) => '$' + (Number(n) % 1 ? Number(n).toFixed(2) : Number(n));
+  function shipText(s) {
+    if (!s) return '';
+    if (s.free_shipping_over === 0) return 'Free shipping';
+    if (s.free_shipping_over != null) return `Free shipping over ${dollars(s.free_shipping_over)}`;
+    if (s.flat_shipping != null) return `Shipping ${dollars(s.flat_shipping)}`;
+    return '';
+  }
+  // What one bag costs delivered, and how many bags reach free shipping.
+  function deliveredText(price, s) {
+    if (!s || price == null) return '';
+    if (s.free_shipping_over === 0 || (s.free_shipping_over != null && price >= s.free_shipping_over)) return 'ships free';
+    const parts = [];
+    if (s.flat_shipping != null) parts.push(`${money(price + s.flat_shipping)} delivered`);
+    if (s.free_shipping_over != null) parts.push(`${Math.ceil(s.free_shipping_over / price)} bags ship free`);
+    return parts.join(' · ');
+  }
 
   // ---------- Storage ----------
   function load(key, fallback) {
@@ -78,7 +96,7 @@
       mentions,
       topAward: awards[0] || null,
       latestYear: awards.reduce((m, a) => Math.max(m, a.year || 0), 0),
-      subscription: r.subscription || 'unknown',
+      subscription: r.subscription && r.subscription !== 'unknown' ? r.subscription : (r.ship && r.ship.subscription === true ? 'yes' : r.ship && r.ship.subscription === false ? 'no' : 'unknown'),
       pick: awards.length > 0 || mentions.length > 0 || r.source === 'research' || (r.reviews || []).length > 0,
       reviews: r.reviews || [],
       bestScore: (r.reviews || []).reduce((m, c) => Math.max(m, c.score), 0),
@@ -197,6 +215,7 @@
     const aw = $('filter-award').value;
     const og = $('filter-origin').value;
     const sub = $('filter-sub').checked;
+    const shipMax = $('filter-ship').value;
     const untried = $('filter-untried').checked;
     const hideFlag = $('filter-hideflag').checked;
     const out = roasters.filter((r) => {
@@ -206,6 +225,7 @@
       if (aw && !r.awards.some((a) => a.award === aw)) return false;
       if (og && !r.origins.includes(og)) return false;
       if (sub && r.subscription !== 'yes') return false;
+      if (shipMax !== '' && !(r.ship && r.ship.free_shipping_over != null && r.ship.free_shipping_over <= Number(shipMax))) return false;
       if (untried && tried(r)) return false;
       if (hideFlag && flags[r.id] && r.id !== selectedId) return false;
       if (q && !r.hay.includes(q)) return false;
@@ -223,7 +243,7 @@
   }
 
   function activeFilterCount() {
-    return ['filter-region', 'filter-state', 'filter-award', 'filter-origin'].filter((id) => $(id).value).length
+    return ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship'].filter((id) => $(id).value).length
       + ['filter-sub', 'filter-untried', 'filter-view'].filter((id) => $(id).checked).length;
   }
 
@@ -236,6 +256,7 @@
       n ? `<span class="tag tried">Bought ${n}×</span>` : '',
       flag ? `<span class="tag flag">⚑ ${esc(FLAG_REASONS[flag.reason] || 'Flagged')}</span>` : '',
       r.roaster_confidence === 'medium' ? '<span class="tag warn">Chain, may not roast locally</span>' : '',
+      shipText(r.ship) ? `<span class="ship-tag">🚚 ${esc(shipText(r.ship))}</span>` : '',
     ].filter(Boolean).join(' ');
     return `<li class="card${sel ? ' selected' : ''}${r.award_count ? ' awarded' : ''}" data-id="${esc(r.id)}">
       <div class="card-head">
@@ -269,7 +290,12 @@
       ${r.mentions.length ? `<h4>Press mentions</h4><ul>${r.mentions.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
       ${r.offerings ? `<h4>Beans</h4><p>${esc(r.offerings)}</p>` : ''}
       ${r.origins.length ? `<h4>Origins</h4><div class="chips">${r.origins.map((o) => `<span class="chip">${esc(o)}</span>`).join('')}</div>` : ''}
-      ${r.subscription !== 'unknown' ? `<h4>Subscription</h4><p>${r.subscription === 'yes' ? 'Yes' : 'No'}</p>` : ''}
+      ${r.ship ? `<h4>Ordering</h4>
+        ${shipText(r.ship) ? `<p>🚚 ${esc(shipText(r.ship))}${r.ship.flat_shipping != null && r.ship.free_shipping_over ? `, otherwise ${dollars(r.ship.flat_shipping)}` : ''}</p>` : ''}
+        ${r.ship.subscription ? `<p>Subscription${r.ship.subscription_discount ? `: ${esc(r.ship.subscription_discount)}` : ' available'}</p>` : ''}
+        ${r.ship.note ? `<p class="meta">${esc(r.ship.note)}</p>` : ''}
+        ${r.ship.source_url ? `<p class="fine">From <a href="${esc(r.ship.source_url)}" target="_blank" rel="noopener">their site</a>, checked ${esc(r.ship.checked || '')}. Prices change, so confirm at checkout.</p>` : ''}`
+        : r.subscription !== 'unknown' ? `<h4>Subscription</h4><p>${r.subscription === 'yes' ? 'Yes' : 'No'}</p>` : ''}
       ${r.location_note ? `<p class="fine">${esc(r.location_note)}</p>` : ''}
       <div class="actions">
         ${r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener"><button type="button">Shop beans ↗</button></a>` : ''}
@@ -338,7 +364,16 @@
     const s = $('top-sort').value;
     let list = topCoffees.filter((c) => !untried || !(c.roaster_id && byId.has(c.roaster_id) && tried(byId.get(c.roaster_id))));
     const big = 1e9;
-    if (s === 'value') list.sort((a, b) => (a.per_oz ?? big) - (b.per_oz ?? big) || b.score - a.score);
+    const delivered = (c) => {
+      const r = c.roaster_id && byId.get(c.roaster_id);
+      const sh = r && r.ship;
+      if (c.price_usd == null) return 1e9;
+      if (!sh) return c.price_usd + 8; // unknown shipping: assume a typical ~$8
+      if (sh.free_shipping_over === 0 || (sh.free_shipping_over != null && c.price_usd >= sh.free_shipping_over)) return c.price_usd;
+      return c.price_usd + (sh.flat_shipping ?? 8);
+    };
+    if (s === 'delivered') list.sort((a, b) => delivered(a) - delivered(b) || b.score - a.score);
+    else if (s === 'value') list.sort((a, b) => (a.per_oz ?? big) - (b.per_oz ?? big) || b.score - a.score);
     else if (s === 'cheap') list.sort((a, b) => (a.price_usd ?? big) - (b.price_usd ?? big) || b.score - a.score);
     else list.sort((a, b) => b.score - a.score || (a.per_oz ?? big) - (b.per_oz ?? big));
     const medianOz = (() => { const v = topCoffees.map((c) => c.per_oz).filter(Boolean).sort((a, b) => a - b); return v[Math.floor(v.length / 2)] || 0; })();
@@ -351,6 +386,7 @@
           <h3>${esc(c.coffee)}</h3>
           ${r ? `<button type="button" class="roaster-link" data-act="roaster">${esc(r.name)}</button> <span class="meta">${esc(r.city)}, ${esc(r.state)}</span>` : `<span class="meta">${esc(c.roaster)}</span>`}
           <div class="meta">${esc(c.price)}${c.per_oz ? ` · ${money(c.per_oz)}/oz` : ''} · ${esc(c.date)} ${value ? '<span class="value-tag">Good value</span>' : ''}${r && tried(r) ? ' <span class="tag tried">Bought before</span>' : ''}</div>
+          <div class="ship-tag">🚚 ${r && r.ship && deliveredText(c.price_usd, r.ship) ? esc(deliveredText(c.price_usd, r.ship)) : 'Shipping cost unknown'}</div>
           <div class="btns">
             <a href="${esc(c.url)}" target="_blank" rel="noopener"><button type="button">Review ↗</button></a>
             ${r && r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener"><button type="button">Shop ↗</button></a>` : ''}
@@ -451,11 +487,11 @@
   const onFilter = () => { shown = PAGE; saveUi(); renderRoasters(); };
   let searchTimer;
   $('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(onFilter, 150); });
-  ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-sub', 'filter-untried', 'filter-view', 'filter-hideflag', 'sort']
+  ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-sub', 'filter-untried', 'filter-view', 'filter-hideflag', 'sort']
     .forEach((id) => $(id).addEventListener('change', onFilter));
   document.querySelectorAll('input[name=scope]').forEach((el) => el.addEventListener('change', onFilter));
   $('clear-filters').addEventListener('click', () => {
-    ['filter-region', 'filter-state', 'filter-award', 'filter-origin'].forEach((id) => { $(id).value = ''; });
+    ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship'].forEach((id) => { $(id).value = ''; });
     ['filter-sub', 'filter-untried', 'filter-view'].forEach((id) => { $(id).checked = false; });
     onFilter();
   });
@@ -693,13 +729,15 @@
   renderStats();
 
   const getJson = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
-  Promise.all([getJson(DATA_URL), getJson(TOP_URL).catch(() => ({ coffees: [] }))])
-    .then(([data, top]) => {
+  Promise.all([getJson(DATA_URL), getJson(TOP_URL).catch(() => ({ coffees: [] })), getJson(SHIP_URL).catch(() => ({ roasters: {} }))])
+    .then(([data, top, ship]) => {
+      const shipBy = (ship && ship.roasters) || {};
       topCoffees = top.coffees || [];
       const reviewsBy = new Map();
       topCoffees.forEach((c) => { if (c.roaster_id) reviewsBy.set(c.roaster_id, [...(reviewsBy.get(c.roaster_id) || []), c]); });
       roasters = (Array.isArray(data) ? data : data.roasters || [])
         .map((r) => (reviewsBy.has(r.id) ? { ...r, reviews: reviewsBy.get(r.id).slice().sort((a, b) => b.score - a.score) } : r))
+        .map((r) => (shipBy[r.id] ? { ...r, ship: { ...shipBy[r.id], checked: ship.checked } } : r))
         .map(normalize);
       byId = new Map(roasters.map((r) => [r.id, r]));
       fillSelect('filter-region', [...new Set(roasters.map((r) => r.region).filter(Boolean))].sort(), 'All regions');

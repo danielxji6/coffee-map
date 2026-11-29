@@ -1,0 +1,176 @@
+{
+ "checked": "Nov 29, 2026",
+ "note": "Read from each roaster's website on Nov 29, 2026. Holiday promos are left out. null = not stated.",
+ "roasters": {
+  "onyx-coffee-lab": {
+   "free_shipping_over": 50,
+   "subscription": true,
+   "source_url": "https://onyxcoffeelab.com/"
+  },
+  "greater-goods-coffee": {
+   "free_shipping_over": 50,
+   "subscription": true,
+   "note": "Free shipping counts coffee only.",
+   "source_url": "https://greatergoodsroasting.com/"
+  },
+  "haiku-brew": {
+   "free_shipping_over": 60,
+   "flat_shipping": 6,
+   "subscription": true,
+   "note": "$6 flat rate to the lower 48 states.",
+   "source_url": "https://www.haikubrew.com/"
+  },
+  "360f-coffee-roasters": {
+   "free_shipping_over": 45,
+   "source_url": "https://360fcoffee.com/"
+  },
+  "telluride-coffee-roasters": {
+   "free_shipping_over": 60,
+   "subscription": true,
+   "note": "Free shipping excludes Alaska and Hawaii.",
+   "source_url": "https://telluridecoffeeroasters.net/"
+  },
+  "duluth-coffee-company": {
+   "subscription": true,
+   "note": "Shipping terms not shown on the site.",
+   "source_url": "https://duluthcoffeecompany.com/collections/subscriptions"
+  },
+  "bear-lake-coffee": {
+   "free_shipping_over": 50,
+   "subscription": true,
+   "subscription_discount": "10% off merchandise for subscribers",
+   "source_url": "https://bearlakecoffee.com/pages/subscribe"
+  },
+  "jackrabbit-java": {
+   "flat_shipping": 7,
+   "note": "Flat $7 shipping, no free-shipping minimum stated.",
+   "source_url": "https://jackrabbitjava.com/"
+  },
+  "milk-honey-coffee-roasters": {
+   "subscription": true,
+   "subscription_discount": "save up to 9%",
+   "note": "Free shipping over $40 was a Black Friday promo; usual terms not stated.",
+   "source_url": "https://milkhoney.coffee/pages/subscriptions"
+  },
+  "northbound-coffee-roasters": {
+   "flat_shipping": 5,
+   "note": "Flat $5 per order, no free-shipping minimum.",
+   "source_url": "https://northboundcoffee.com/shipping-policy/"
+  },
+  "heady-cup-coffee-roasters": {
+   "free_shipping_over": 50,
+   "subscription": true,
+   "note": "Subscription from $25.",
+   "source_url": "https://headycup.com/"
+  },
+  "roadmap-coffeeworks-roastery-tasting-room-and-drive-thru": {
+   "free_shipping_over": 50,
+   "subscription": true,
+   "subscription_discount": "10% off every bag",
+   "note": "Free shipping on coffee orders $50+ needs code ROADLESSTRAVELED.",
+   "source_url": "https://roadmapcoffeeworks.com/pages/shipping-returns"
+  },
+  "mystic-monk-coffee": {
+   "free_shipping_over": 49,
+   "subscription": true,
+   "source_url": "https://www.mysticmonkcoffee.com/pages/subscriptions"
+  },
+  "utopian-coffee": {
+   "free_shipping_over": 50,
+   "subscription": true,
+   "subscription_discount": "per-bag discount (amount not stated)",
+   "source_url": "https://utopiancoffee.com/"
+  },
+  "jbc-coffee-roasters": {
+   "subscription": true,
+   "note": "Free shipping on 3+ bags with code FREESHIP.",
+   "source_url": "https://jbccoffeeroasters.com/subscriptions/"
+  },
+  "big-island-coffee-roasters": {
+   "free_shipping_over": 98,
+   "subscription": true,
+   "subscription_discount": "free shipping",
+   "source_url": "https://bigislandcoffeeroasters.com/"
+  },
+  "corvus-coffee-roasters": {
+   "free_shipping_over": 40,
+   "subscription": true,
+   "source_url": "https://corvuscoffee.com/"
+  },
+  "equator-coffees": {
+   "free_shipping_over": 50,
+   "subscription": true,
+   "subscription_discount": "10% off, $5 shipping under $50",
+   "note": "One-time shipping rates vary by region.",
+   "source_url": "https://www.equatorcoffees.com/pages/faq"
+  },
+  "bird-rock-coffee-roasters": {
+   "subscription": true,
+   "subscription_discount": "$25 off for new subscribers",
+   "note": "Shipping terms not shown on the site.",
+   "source_url": "https://birdrockcoffee.com/"
+  },
+  "mostra-coffee": {
+   "subscription": true,
+   "subscription_discount": "subscriptions over 1 lb ship free",
+   "note": "Free-shipping minimum is only shown at checkout.",
+   "source_url": "https://mostracoffee.com/policies/shipping-policy"
+  },
+  "paradise-roasters": {
+   "subscription": true,
+   "subscription_discount": "10% off",
+   "source_url": "https://paradiseroasters.com/"
+  },
+  "red-rooster-coffee-roaster": {
+   "subscription": true,
+   "subscription_discount": "10% off; annual plans ship free",
+   "note": "Has a free-shipping minimum but doesn't say how much.",
+   "source_url": "https://www.redroostercoffee.com/subscribe"
+  },
+  "dean-s-beans-organic-coffee": {
+   "free_shipping_over": 89,
+   "subscription": true,
+   "subscription_discount": "10% off",
+   "note": "Free shipping excludes AK and HI.",
+   "source_url": "https://deansbeans.com/"
+  },
+  "driftaway-coffee": {
+   "subscription": true,
+   "source_url": "https://store.driftaway.coffee/"
+  },
+  "drink-coffee-do-stuff": {
+   "subscription": true,
+   "subscription_discount": "10% off",
+   "note": "Free shipping over $50 was a Black Friday promo; usual terms not stated.",
+   "source_url": "https://drinkcoffeedostuff.com/"
+  },
+  "hula-daddy-kona-coffee": {
+   "free_shipping_over": 55,
+   "note": "Ships FedEx.",
+   "source_url": "https://huladaddy.com/policies/shipping-policy"
+  },
+  "little-waves-coffee-roasters": {
+   "free_shipping_over": 45,
+   "subscription": true,
+   "source_url": "https://littlewaves.coffee/"
+  },
+  "noble-coyote-coffee-roasters": {
+   "free_shipping_over": 65,
+   "flat_shipping": 7,
+   "subscription": true,
+   "source_url": "https://noblecoyotecoffee.com/"
+  },
+  "wonderstate-coffee": {
+   "free_shipping_over": 50,
+   "flat_shipping": 5,
+   "subscription": true,
+   "subscription_discount": "10%+ off and free shipping",
+   "source_url": "https://wonderstate.com/"
+  },
+  "black-white-coffee-roasters": {
+   "free_shipping_over": 40,
+   "subscription": true,
+   "source_url": "https://blackwhiteroasters.com/"
+  }
+ }
+}

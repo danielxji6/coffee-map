@@ -40,6 +40,12 @@
               <select id="filter-award" aria-label="Award"><option value="">Any award</option></select>
               <select id="filter-origin" aria-label="Origin"><option value="">Any origin</option></select>
             </div>
+            <select id="filter-ship" aria-label="Free shipping">
+              <option value="">Any shipping</option>
+              <option value="0">Always free shipping</option>
+              <option value="35">Free shipping at $35 or less</option>
+              <option value="50">Free shipping at $50 or less</option>
+            </select>
             <label class="check"><input id="filter-sub" type="checkbox"> Has a subscription</label>
             <label class="check"><input id="filter-untried" type="checkbox"> Only roasters I haven't tried</label>
             <label class="check"><input id="filter-view" type="checkbox"> Only what's in the map view</label>
@@ -65,12 +71,13 @@
       <!-- Top coffees -->
       <section id="panel-top" class="panel" hidden>
         <h2>Top-rated coffees right now</h2>
-        <p class="note">Coffees from US roasters that scored 92+ on <a href="https://www.coffeereview.com" target="_blank" rel="noopener">Coffee Review</a>, reviewed Sep–Nov 2026. Tap a roaster to see it on the map.</p>
+        <p class="note">Coffees from US roasters that scored 92+ on <a href="https://www.coffeereview.com" target="_blank" rel="noopener">Coffee Review</a>, reviewed Sep–Nov 2026. Tap a roaster to see it on the map. Shipping terms were read from roaster sites on Nov 29, 2026; where unknown, the delivered sort assumes about $8.</p>
         <div class="sortrow">
           <select id="top-sort" aria-label="Sort coffees">
             <option value="score">Highest score</option>
             <option value="value">Best value (price per oz)</option>
             <option value="cheap">Lowest price per bag</option>
+            <option value="delivered">Lowest price for 1 bag delivered</option>
           </select>
           <label class="check"><input id="top-untried" type="checkbox"> Roasters I haven't tried</label>
         </div>

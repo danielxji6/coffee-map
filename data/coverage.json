@@ -71,6 +71,54 @@
    "roasters": 10,
    "added_this_pass": 3,
    "status": "pass 1 done"
+  },
+  {
+   "area": "Las Vegas, NV",
+   "state": "NV",
+   "lat_range": [
+    35.8,
+    36.4
+   ],
+   "date": "2026-11-29",
+   "roasters": 22,
+   "added_this_pass": 4,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Phoenix, AZ",
+   "state": "AZ",
+   "lat_range": [
+    33.1,
+    33.9
+   ],
+   "date": "2026-11-29",
+   "roasters": 37,
+   "added_this_pass": 7,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Tucson, AZ",
+   "state": "AZ",
+   "lat_range": [
+    31.9,
+    32.6
+   ],
+   "date": "2026-11-29",
+   "roasters": 23,
+   "added_this_pass": 11,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Seattle, WA",
+   "state": "WA",
+   "lat_range": [
+    47.1,
+    48.1
+   ],
+   "date": "2026-11-29",
+   "roasters": 118,
+   "added_this_pass": 16,
+   "status": "pass 1 done"
   }
  ]
 }

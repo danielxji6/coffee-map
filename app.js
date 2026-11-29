@@ -8,6 +8,7 @@
   const TOP_URL = 'data/top-coffees.json';
   const SHIP_URL = 'data/shipping.json';
   const STYLE_URL = 'data/styles.json';
+  const COVERAGE_URL = 'data/coverage.json';
   // Same flavor families as scripts/flavors.py, used to read your own tasting notes.
   const FAMILIES = {"Fruity": ["berry", "berries", "cherry", "citrus", "orange", "lemon", "lime", "grapefruit", "tangerine", "mandarin", "peach", "apricot", "plum", "mango", "pineapple", "passion", "tropical", "papaya", "grape", "apple", "pear", "lychee", "raisin", "currant", "pomegranate", "guava", "melon", "nectarine", "kumquat", "fruit", "date", "fig", "cranberry", "yuzu", "persimmon", "banana", "coconut", "kiwi", "tamarind", "zest"], "Floral": ["jasmine", "rose", "lavender", "honeysuckle", "lilac", "magnolia", "hibiscus", "floral", "blossom", "gardenia", "freesia", "violet", "bergamot", "lily", "narcissus", "orchid", "frangipani", "geranium", "neroli", "wisteria", "verbena"], "Chocolate": ["chocolate", "cocoa", "cacao", "mocha", "fudge", "brownie"], "Caramel & nutty": ["caramel", "toffee", "honey", "molasses", "brown sugar", "maple", "butterscotch", "nougat", "almond", "hazelnut", "walnut", "nutty", "nuts", "pecan", "marzipan", "praline", "vanilla", "sugar", "syrup", "baking", "graham", "malt", "pastry", "biscuit", "cookie", "panela", "pistachio", "chestnut", "macadamia", "halvah", "honeycomb", "sugarcane", "cane"], "Spice": ["cinnamon", "clove", "ginger", "nutmeg", "cardamom", "pepper", "anise", "spice", "allspice", "baking spice", "saffron"], "Boozy": ["wine", "winey", "rum", "whiskey", "brandy", "liqueur", "champagne", "sherry", "bourbon barrel", "cognac", "sake", "boozy"], "Woody & earthy": ["cedar", "sandalwood", "tobacco", "oak", "wood", "earthy", "smoky", "smoke", "leather", "incense", "spruce", "myrrh"]};
   const FAMILY_ICON = { Fruity: '🍓', Floral: '🌸', Chocolate: '🍫', 'Caramel & nutty': '🌰', Spice: '🌶️', Boozy: '🍷', 'Woody & earthy': '🌲' };
@@ -791,6 +792,12 @@
   resetForm();
   renderLog();
   renderStats();
+
+  fetch(COVERAGE_URL).then((r) => (r.ok ? r.json() : { areas: [] })).then((c) => {
+    const areas = (c && c.areas) || [];
+    $('coverage').innerHTML = areas.length ? areas.map((a) => `<li class="note">✅ <b>${esc(a.area)}</b>, ${esc(a.state)}: ${Number(a.roasters).toLocaleString()} roasters${a.added_this_pass ? ` (+${a.added_this_pass} found in this pass)` : ''} · ${esc(a.date)}</li>`).join('')
+      : '<li class="note">No areas finished yet.</li>';
+  }).catch(() => {});
 
   const getJson = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
   Promise.all([getJson(DATA_URL), getJson(TOP_URL).catch(() => ({ coffees: [] })), getJson(SHIP_URL).catch(() => ({ roasters: {} })), getJson(STYLE_URL).catch(() => ({ roasters: {} }))])

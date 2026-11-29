@@ -1,0 +1,16 @@
+{
+ "areas": [
+  {
+   "area": "Northern California",
+   "state": "CA",
+   "lat_range": [
+    36.5,
+    42.1
+   ],
+   "date": "2026-11-29",
+   "roasters": 258,
+   "added_this_pass": 60,
+   "status": "pass 1 done"
+  }
+ ]
+}

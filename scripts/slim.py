@@ -1,0 +1,32 @@
+"""Shrink the roaster database for the website.
+
+Usage: python3 scripts/slim.py SOURCE.json data/roasters.json
+Drops empty fields and build-only fields, and rounds coordinates.
+"""
+import json, sys
+
+KEEP = ["id", "name", "city", "state", "region", "lat", "lng", "website", "focus", "offerings",
+        "origins", "subscription", "awards", "award_count", "mentions", "location_note",
+        "unverified", "source", "roaster_confidence", "locations"]
+
+src, dst = sys.argv[1], sys.argv[2]
+data = json.load(open(src))
+out = []
+for r in data["roasters"]:
+    s = {}
+    for k in KEEP:
+        v = r.get(k)
+        if v in (None, "", [], 0) and k not in ("lat", "lng"):
+            continue
+        if k in ("lat", "lng"):
+            v = round(v, 5)
+        if k == "awards":
+            v = [{kk: vv for kk, vv in a.items() if vv not in (None, "")} for a in v]
+        s[k] = v
+    out.append(s)
+meta = {k: data[k] for k in ("generated", "notes", "license", "sources") if k in data}
+meta["count"] = len(out)
+meta["roasters"] = out
+with open(dst, "w") as f:
+    json.dump(meta, f, separators=(",", ":"), ensure_ascii=False)
+print(len(out), "roasters written to", dst)

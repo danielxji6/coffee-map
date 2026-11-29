@@ -1,11 +1,16 @@
 # Coffee Map
 
-A map of US coffee roasters to help pick where to order beans next, plus a personal log of the bags you've bought.
+**Live site:** https://danielxji6.github.io/coffee-map/
 
-- **Roasters tab:** 56 roasters on a map (Leaflet + OpenStreetMap). Search, filter by state, origin and subscription, sort by how many rankings/lists cite them, and hide roasters you've already tried.
-- **My beans tab:** log each bag (roaster, bean, date, price, size, roast, rating, notes). Roasters you've bought from turn green on the map.
+A map of 3,072 US coffee roasters with their awards, to help pick where to order beans next, plus a personal log of the bags you've bought.
 
-The bean log lives in your browser's `localStorage` only. Use **Export log** to back it up and **Import log** to restore it or move it to another device.
+- **Roasters:** by default shows the 217 roasters with awards or press mentions. Switch to *All roasters* for the full list. Award winners have gold pins and show their best award up front, for example "2025 Global Coffee Awards: #1 Overall, US & Canada". Search, filter by region, state, award, origin and subscription, and sort by most awarded or newest award. Nearby pins group into clusters when zoomed out.
+- **Want to try:** tap ☆ on any roaster. These show as blue pins.
+- **My beans:** log each bag (roaster, bean, origin, roast, date, price, size, rating, notes). Rate with one tap, or use "Bought again". Roasters you've bought from turn green.
+- **Stats:** bags, spend, average rating, favorite origins, rating by roaster and spending by month.
+- **Flag bad data:** in a roaster's details, flag it as not a roaster, closed, wrong location or wrong info. Flagged roasters are hidden, and the flags go in your backup so fixes can be added to the data.
+
+Your log, want-to-try list and flags live only in your browser's `localStorage`. Use **Stats → Export backup** to keep them or move them to another device.
 
 ## Run locally
 
@@ -21,6 +26,12 @@ python3 -m http.server 8000
 Settings → Pages → Deploy from a branch → `main` / root.
 
 ## Roaster data
+
+`data/roasters.json` is built from the project's roaster database with `python3 scripts/slim.py SOURCE.json data/roasters.json`. See `data/DATABASE.md` (where the 3,072 places come from, and how a place counts as a roaster) and `data/RESEARCH.md` (award and press sources).
+
+Place data includes [Overture Maps Foundation](https://overturemaps.org) data under CDLA-Permissive-2.0.
+
+### Older schema notes
 
 `data/roasters.json` holds `{ "roasters": [ ... ] }`. Each roaster:
 
@@ -39,4 +50,4 @@ Settings → Pages → Deploy from a branch → `main` / root.
 
 An optional `beans: [{name, origin, process, roast, notes}]` array is also shown if present. See `data/RESEARCH.md` for sources and what's verified versus guessed.
 
-Leaflet 1.9.4 is vendored in `vendor/leaflet` (BSD-2-Clause).
+Leaflet 1.9.4 (BSD-2-Clause) and Leaflet.markercluster 1.5.3 (MIT) are vendored in `vendor/`.

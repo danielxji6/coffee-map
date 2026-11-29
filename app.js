@@ -1,206 +1,444 @@
-// Coffee Map: roasters from data/roasters.json, personal bean log in localStorage.
+// Coffee Map
+// Roasters load from data/roasters.json. Your bean log, want-to-try list and flags
+// are saved in this browser's localStorage.
 (function () {
   'use strict';
 
   const DATA_URL = 'data/roasters.json';
-  const LOG_KEY = 'coffee-map.log.v1';
+  const KEYS = { log: 'coffee-map.log.v1', wish: 'coffee-map.wish.v1', flags: 'coffee-map.flags.v1', ui: 'coffee-map.ui.v1' };
+  const PAGE = 60;
+  const FLAG_REASONS = { 'not-roaster': 'Not a roaster', closed: 'Closed', location: 'Wrong location', info: 'Wrong info' };
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (s) => String(s ?? '').trim().toLowerCase();
+  const money = (n) => '$' + Number(n || 0).toFixed(2);
 
+  // ---------- Storage ----------
+  function load(key, fallback) {
+    try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { note('Could not save in this browser. Export a backup from Stats to keep your data.'); }
+  }
+  let log = load(KEYS.log, []);
+  if (!Array.isArray(log)) log = [];
+  let wish = load(KEYS.wish, {}); // id -> ISO date added
+  let flags = load(KEYS.flags, {}); // id -> {reason, at, name}
+  const saveLog = () => save(KEYS.log, log);
+  const saveWish = () => save(KEYS.wish, wish);
+  const saveFlags = () => save(KEYS.flags, flags);
+
+  // ---------- State ----------
   let roasters = [];
-  let markers = new Map();
+  let byId = new Map();
   let selectedId = null;
+  let shown = PAGE;
+  let lastFiltered = [];
 
-  // ---------- Bean log (localStorage) ----------
-  function loadLog() {
-    try {
-      const raw = localStorage.getItem(LOG_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (e) {
-      return [];
-    }
+  // ---------- Awards ----------
+  function rankText(a) {
+    if (typeof a.rank === 'number') return `#${a.rank}`;
+    const r = String(a.rank || '');
+    return r ? r.charAt(0).toUpperCase() + r.slice(1) : '';
   }
-  function saveLog(entries) {
-    try {
-      localStorage.setItem(LOG_KEY, JSON.stringify(entries));
-    } catch (e) {
-      alertInline('Could not save to this browser (storage may be blocked). Export your log to keep it.');
-    }
+  function awardScore(a) {
+    let s;
+    if (a.rank === 1) s = 100;
+    else if (a.rank === 'winner' || a.rank === 'gold' || a.rank === 'category winner') s = 90;
+    else if (typeof a.rank === 'number') s = a.rank <= 10 ? 75 : 60;
+    else if (a.rank === 'finalist') s = 40;
+    else s = 50;
+    return s + ((a.year || 2000) - 2000) * 0.5;
   }
-  let log = loadLog();
-
-  function triedCount(roaster) {
-    const n = norm(roaster.name);
-    return log.filter((e) => e.roasterId === roaster.id || norm(e.roaster) === n).length;
+  // "2025 Global Coffee Awards: #1 Overall (best roaster in region), US & Canada"
+  function awardLabel(a) {
+    const where = a.region && a.region !== 'US' && a.region !== 'World' ? `, ${a.region}` : '';
+    const cat = a.category ? ` ${a.category}` : '';
+    return `${a.year || ''} ${a.award}: ${rankText(a)}${cat}${where}`.trim();
   }
-
-  // ---------- Map ----------
-  const map = L.map('map', { zoomControl: true }).setView([39.5, -98.35], 4);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  }).addTo(map);
-
-  function icon(tried) {
-    return L.divIcon({ className: '', html: `<div class="marker-dot${tried ? ' tried' : ''}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -8] });
+  function awardTitle(a) {
+    const where = a.region && a.region !== 'US' && a.region !== 'World' ? ` (${a.region})` : '';
+    return `${rankText(a)}${a.category ? ' · ' + a.category : ''}${where}`;
   }
 
-  function popupHtml(r) {
-    const n = triedCount(r);
-    return `<h3>${esc(r.name)}</h3>
-      <div>${esc(r.city)}, ${esc(r.state)}</div>
-      ${r.focusText ? `<div class="meta">${esc(r.focusText)}</div>` : ''}
-      ${r.citation_count ? `<div class="meta">Cited by ${r.citation_count} source${r.citation_count > 1 ? 's' : ''}</div>` : ''}
-      ${n ? `<div class="badge-tried">Bought ${n}×</div>` : ''}
-      ${r.website ? `<div><a href="${esc(r.website)}" target="_blank" rel="noopener">Website</a></div>` : ''}`;
-  }
-
-  function renderMarkers() {
-    markers.forEach((m) => m.remove());
-    markers = new Map();
-    for (const r of filtered()) {
-      if (typeof r.lat !== 'number' || typeof r.lng !== 'number') continue;
-      const m = L.marker([r.lat, r.lng], { icon: icon(triedCount(r) > 0), title: r.name })
-        .bindPopup(popupHtml(r))
-        .on('click', () => select(r.id, false))
-        .addTo(map);
-      markers.set(r.id, m);
-    }
-  }
-
-  // ---------- Roaster list + filters ----------
-  function filtered() {
-    const q = norm($('search').value);
-    const st = $('filter-state').value;
-    const og = $('filter-origin').value;
-    const sub = $('filter-sub').checked;
-    const untried = $('filter-untried').checked;
-    const sort = $('sort').value;
-    const out = roasters.filter((r) => {
-      if (st && r.state !== st) return false;
-      if (og && !r.origins.includes(og)) return false;
-      if (sub && r.subscription !== 'yes') return false;
-      if (untried && triedCount(r) > 0) return false;
-      if (!q) return true;
-      const hay = [r.name, r.city, r.state, r.focusText, r.offerings, ...r.origins, ...r.citations.map((c) => c.source),
-        ...(r.beans || []).flatMap((b) => [b.name, b.origin, b.process, b.notes])].map(norm).join(' ');
-      return hay.includes(q);
-    });
-    const byName = (a, b) => a.name.localeCompare(b.name);
-    if (sort === 'name') out.sort(byName);
-    else if (sort === 'state') out.sort((a, b) => (a.state || '').localeCompare(b.state || '') || byName(a, b));
-    else out.sort((a, b) => b.citation_count - a.citation_count || byName(a, b));
+  // ---------- Normalize data ----------
+  function normalize(r, i) {
+    const awards = (r.awards || []).slice().sort((a, b) => awardScore(b) - awardScore(a));
+    const mentions = r.mentions || (r.citations && !r.awards ? r.citations.map((c) => (typeof c === 'string' ? c : c.source)) : []);
+    const out = {
+      ...r,
+      id: r.id || `r${i}`,
+      focusText: Array.isArray(r.focus) ? r.focus.join(', ') : (r.focus || ''),
+      origins: r.origins || [],
+      awards,
+      award_count: awards.length,
+      mentions,
+      topAward: awards[0] || null,
+      latestYear: awards.reduce((m, a) => Math.max(m, a.year || 0), 0),
+      subscription: r.subscription || 'unknown',
+      pick: awards.length > 0 || mentions.length > 0 || r.source === 'research',
+    };
+    out.hay = norm([out.name, out.city, out.state, out.region, out.focusText, out.offerings, ...out.origins,
+      ...awards.map(awardLabel), ...awards.map((a) => a.item), ...mentions].filter(Boolean).join(' '));
     return out;
   }
 
-  function detailHtml(r) {
-    const beans = r.beans || [];
-    const ranks = r.citations;
-    return `<div class="detail">
-      ${r.description ? `<p>${esc(r.description)}</p>` : ''}
-      <h4>Beans</h4>
-      ${r.offerings ? `<p>${esc(r.offerings)}</p>` : ''}
-      ${beans.length ? `<ul>${beans.map((b) => `<li><strong>${esc(b.name)}</strong>${b.origin ? `, ${esc(b.origin)}` : ''}${b.process ? `, ${esc(b.process)}` : ''}${b.roast ? ` (${esc(b.roast)})` : ''}${b.notes ? `<br><span class="meta">${esc(b.notes)}</span>` : ''}</li>`).join('')}</ul>` : ''}
-      ${!r.offerings && !beans.length ? '<p class="meta">No bean data yet.</p>' : ''}
-      ${r.origins.length ? `<h4>Origins</h4><div class="chips">${r.origins.map((o) => `<span class="chip">${esc(o)}</span>`).join('')}</div>` : ''}
-      <h4>Subscription</h4><p>${r.subscription === 'yes' ? 'Yes' : r.subscription === 'no' ? 'No' : 'Not sure'}</p>
-      <h4>Rankings &amp; mentions</h4>
-      ${ranks.length ? `<ul>${ranks.map((k) => `<li>${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.source)}</a>` : esc(k.source)}${k.detail ? `: ${esc(k.detail)}` : ''}</li>`).join('')}</ul>` : '<p class="meta">No rankings yet.</p>'}
-      ${r.unverified ? `<p class="badge-guess">Not yet checked against the roaster's site: ${esc(r.unverified)}</p>` : ''}
-      <div class="actions">
-        ${r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener"><button type="button">Shop beans</button></a>` : ''}
-        <button type="button" class="primary" data-log="${esc(r.id)}">Log a bag from here</button>
+  const triedCount = (r) => {
+    const n = norm(r.name);
+    return log.filter((e) => e.roasterId === r.id || norm(e.roaster) === n).length;
+  };
+  let triedCache = new Map();
+  function refreshTried() {
+    triedCache = new Map();
+    for (const e of log) {
+      const r = e.roasterId ? byId.get(e.roasterId) : roasters.find((x) => norm(x.name) === norm(e.roaster));
+      if (r) triedCache.set(r.id, (triedCache.get(r.id) || 0) + 1);
+    }
+  }
+  const tried = (r) => triedCache.get(r.id) || 0;
+
+  // ---------- Map ----------
+  const map = L.map('map', { zoomControl: true });
+  map.fitBounds([[24.5, -124.8], [49.4, -66.9]]);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Places: <a href="https://overturemaps.org">Overture Maps Foundation</a>',
+  }).addTo(map);
+
+  const cluster = L.markerClusterGroup({
+    chunkedLoading: true,
+    showCoverageOnHover: false,
+    maxClusterRadius: (z) => (z >= 10 ? 30 : 50),
+    disableClusteringAtZoom: 13,
+    iconCreateFunction: (c) => {
+      const kids = c.getAllChildMarkers();
+      const n = c.getChildCount();
+      const award = kids.some((m) => m.options.awarded);
+      const size = n < 10 ? 30 : n < 100 ? 36 : n < 1000 ? 44 : 52;
+      return L.divIcon({ html: `<div class="cluster${award ? ' has-award' : ''}">${n}</div>`, className: '', iconSize: [size, size] });
+    },
+  });
+  map.addLayer(cluster);
+
+  const iconCache = new Map();
+  function pinKind(r) {
+    if (tried(r)) return 'tried';
+    if (wish[r.id]) return 'wish';
+    if (r.award_count) return 'award';
+    return '';
+  }
+  function pinSize(r) {
+    if (r.award_count) return Math.min(14 + r.award_count * 2, 26);
+    return r.pick ? 13 : 11;
+  }
+  function iconFor(r) {
+    const kind = pinKind(r);
+    const size = pinSize(r);
+    const sel = r.id === selectedId ? ' selected' : '';
+    const key = `${kind}|${size}|${sel}`;
+    if (!iconCache.has(key)) {
+      iconCache.set(key, L.divIcon({ className: '', html: `<div class="pin ${kind}${sel}"></div>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2] }));
+    }
+    return iconCache.get(key);
+  }
+
+  const markers = new Map();
+  function markerFor(r) {
+    let m = markers.get(r.id);
+    if (!m) {
+      m = L.marker([r.lat, r.lng], { icon: iconFor(r), title: r.name, awarded: r.award_count > 0, zIndexOffset: r.award_count * 100 });
+      m.bindPopup(() => popupHtml(r), { maxWidth: 280 });
+      m.on('click', () => select(r.id, { fly: false, fromMap: true }));
+      markers.set(r.id, m);
+    }
+    return m;
+  }
+  function refreshIcon(id) {
+    const r = byId.get(id);
+    const m = markers.get(id);
+    if (r && m) m.setIcon(iconFor(r));
+  }
+
+  function popupHtml(r) {
+    const n = tried(r);
+    return `<h3>${esc(r.name)}</h3>
+      <div class="meta">${esc(r.city)}, ${esc(r.state)}</div>
+      ${r.topAward ? `<div class="award-badge">🏆 ${esc(awardLabel(r.topAward))}</div>${r.award_count > 1 ? `<span class="award-more">+${r.award_count - 1} more</span>` : ''}` : ''}
+      ${!r.topAward && r.mentions.length ? `<div class="mention">📰 ${esc(r.mentions[0])}</div>` : ''}
+      ${r.focusText ? `<div>${esc(r.focusText)}</div>` : ''}
+      ${n ? `<div class="tag tried">Bought ${n}×</div>` : ''}
+      <div>${r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener">Website</a>` : ''}</div>`;
+  }
+
+  let markerKey = '';
+  function renderMarkers(list) {
+    const key = list.map((r) => r.id).join(',');
+    if (key === markerKey) return;
+    markerKey = key;
+    cluster.clearLayers();
+    cluster.addLayers(list.filter((r) => typeof r.lat === 'number' && typeof r.lng === 'number').map(markerFor));
+  }
+
+  // ---------- Filters ----------
+  const ui = load(KEYS.ui, {});
+  function scope() { return document.querySelector('input[name=scope]:checked').value; }
+
+  function filtered() {
+    const q = norm($('search').value);
+    const sc = scope();
+    const rg = $('filter-region').value;
+    const st = $('filter-state').value;
+    const aw = $('filter-award').value;
+    const og = $('filter-origin').value;
+    const sub = $('filter-sub').checked;
+    const untried = $('filter-untried').checked;
+    const hideFlag = $('filter-hideflag').checked;
+    const out = roasters.filter((r) => {
+      if (sc === 'picks' && !r.pick && !q) return false;
+      if (rg && r.region !== rg) return false;
+      if (st && r.state !== st) return false;
+      if (aw && !r.awards.some((a) => a.award === aw)) return false;
+      if (og && !r.origins.includes(og)) return false;
+      if (sub && r.subscription !== 'yes') return false;
+      if (untried && tried(r)) return false;
+      if (hideFlag && flags[r.id] && r.id !== selectedId) return false;
+      if (q && !r.hay.includes(q)) return false;
+      return true;
+    });
+    const byName = (a, b) => a.name.localeCompare(b.name);
+    const s = $('sort').value;
+    const topScore = (r) => (r.topAward ? awardScore(r.topAward) : 0);
+    if (s === 'name') out.sort(byName);
+    else if (s === 'state') out.sort((a, b) => (a.state || '').localeCompare(b.state || '') || byName(a, b));
+    else if (s === 'recent') out.sort((a, b) => b.latestYear - a.latestYear || topScore(b) - topScore(a) || byName(a, b));
+    else out.sort((a, b) => b.award_count - a.award_count || topScore(b) - topScore(a) || b.mentions.length - a.mentions.length || (b.pick - a.pick) || byName(a, b));
+    return out;
+  }
+
+  function activeFilterCount() {
+    return ['filter-region', 'filter-state', 'filter-award', 'filter-origin'].filter((id) => $(id).value).length
+      + ['filter-sub', 'filter-untried', 'filter-view'].filter((id) => $(id).checked).length;
+  }
+
+  // ---------- Cards ----------
+  function cardHtml(r, opts = {}) {
+    const n = tried(r);
+    const sel = r.id === selectedId && !opts.compact;
+    const flag = flags[r.id];
+    const tags = [
+      n ? `<span class="tag tried">Bought ${n}×</span>` : '',
+      flag ? `<span class="tag flag">⚑ ${esc(FLAG_REASONS[flag.reason] || 'Flagged')}</span>` : '',
+      r.roaster_confidence === 'medium' ? '<span class="tag warn">Chain, may not roast locally</span>' : '',
+    ].filter(Boolean).join(' ');
+    return `<li class="card${sel ? ' selected' : ''}${r.award_count ? ' awarded' : ''}" data-id="${esc(r.id)}">
+      <div class="card-head">
+        <div>
+          <h3>${esc(r.name)}</h3>
+          <div class="meta">${esc(r.city)}, ${esc(r.state)}${r.locations > 1 ? ` · ${r.locations} locations` : ''}</div>
+        </div>
+        <button type="button" class="star${wish[r.id] ? ' on' : ''}" data-wish="${esc(r.id)}" title="${wish[r.id] ? 'Remove from' : 'Add to'} want to try" aria-label="Want to try">${wish[r.id] ? '★' : '☆'}</button>
       </div>
+      ${r.topAward ? `<div><span class="award-badge">🏆 ${esc(awardLabel(r.topAward))}</span>${r.award_count > 1 ? `<span class="award-more">+${r.award_count - 1} more</span>` : ''}</div>` : ''}
+      ${!r.topAward && r.mentions.length ? `<div class="mention">📰 ${esc(r.mentions[0])}${r.mentions.length > 1 ? ` +${r.mentions.length - 1}` : ''}</div>` : ''}
+      ${r.focusText ? `<div>${esc(r.focusText)}</div>` : ''}
+      ${tags ? `<div>${tags}</div>` : ''}
+      ${sel ? detailHtml(r) : ''}
+    </li>`;
+  }
+
+  function detailHtml(r) {
+    const flag = flags[r.id];
+    const sourceNote = r.source === 'overture'
+      ? 'Found in Overture Maps place listings and not reviewed by hand. It may be a café that doesn\'t roast.'
+      : r.source === 'press+overture' ? 'Named on a press list, located with Overture Maps.' : '';
+    return `<div class="detail">
+      ${r.awards.length ? `<h4>Awards</h4><ul class="awards">${r.awards.map((a) => `<li>
+          <div class="a-title">${esc(awardTitle(a))}</div>
+          <div class="a-meta">${esc(a.award)} ${esc(a.year || '')}${a.item ? ` · ${esc(a.item)}` : ''}</div></li>`).join('')}</ul>` : ''}
+      ${r.mentions.length ? `<h4>Press mentions</h4><ul>${r.mentions.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+      ${r.offerings ? `<h4>Beans</h4><p>${esc(r.offerings)}</p>` : ''}
+      ${r.origins.length ? `<h4>Origins</h4><div class="chips">${r.origins.map((o) => `<span class="chip">${esc(o)}</span>`).join('')}</div>` : ''}
+      ${r.subscription !== 'unknown' ? `<h4>Subscription</h4><p>${r.subscription === 'yes' ? 'Yes' : 'No'}</p>` : ''}
+      ${r.location_note ? `<p class="fine">${esc(r.location_note)}</p>` : ''}
+      <div class="actions">
+        ${r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener"><button type="button">Shop beans ↗</button></a>` : ''}
+        <button type="button" class="primary" data-log="${esc(r.id)}">Log a bag</button>
+        <button type="button" data-wish="${esc(r.id)}">${wish[r.id] ? '★ On want-to-try' : '☆ Want to try'}</button>
+      </div>
+      <div class="flagrow">
+        <span>Something wrong?</span>
+        <select data-flag="${esc(r.id)}" aria-label="Flag this roaster">
+          <option value="">${flag ? 'Remove flag' : 'Flag it…'}</option>
+          ${Object.entries(FLAG_REASONS).map(([k, v]) => `<option value="${k}"${flag && flag.reason === k ? ' selected' : ''}>${v}</option>`).join('')}
+        </select>
+      </div>
+      ${sourceNote ? `<p class="fine">${esc(sourceNote)}</p>` : ''}
+      ${r.unverified ? `<p class="fine">Not checked yet: ${esc(r.unverified)}</p>` : ''}
     </div>`;
   }
 
   function renderList() {
-    const items = filtered();
-    $('result-count').textContent = `${items.length} of ${roasters.length}`;
-    $('roaster-list').innerHTML = items.length ? items.map((r) => {
-      const n = triedCount(r);
-      return `<li class="card${r.id === selectedId ? ' selected' : ''}" data-id="${esc(r.id)}">
-        <h3><span>${esc(r.name)}</span>${n ? `<span class="badge-tried">Bought ${n}×</span>` : ''}</h3>
-        <div class="meta">${esc(r.city)}, ${esc(r.state)}${r.citation_count ? ` · cited ${r.citation_count}×` : ''}${r.placeholder ? ' · <span class="badge-guess">sample data</span>' : ''}</div>
-        ${r.focusText ? `<div>${esc(r.focusText)}</div>` : ''}
-        ${r.id === selectedId ? detailHtml(r) : ''}
-      </li>`;
-    }).join('') : '<li class="note">No roasters match.</li>';
+    let items = filtered();
+    if ($('filter-view').checked) {
+      const b = map.getBounds();
+      items = items.filter((r) => b.contains([r.lat, r.lng]));
+    }
+    lastFiltered = items;
+    const total = scope() === 'picks' && !$('search').value ? roasters.filter((r) => r.pick).length : roasters.length;
+    $('result-count').textContent = `${items.length.toLocaleString()} of ${total.toLocaleString()} roasters`;
+    const fc = activeFilterCount();
+    $('filter-badge').hidden = !fc;
+    $('filter-badge').textContent = fc;
+    // Keep the selected roaster visible even if it's past the first page.
+    let page = items.slice(0, shown);
+    if (selectedId && !page.some((r) => r.id === selectedId)) {
+      const sel = items.find((r) => r.id === selectedId);
+      if (sel) page = [sel, ...page];
+    }
+    $('roaster-list').innerHTML = page.length ? page.map((r) => cardHtml(r)).join('') : '<li class="note">No roasters match. Try clearing filters or switching to All roasters.</li>';
+    $('more-btn').hidden = items.length <= shown;
+    $('more-btn').textContent = `Show more (${(items.length - shown).toLocaleString()} left)`;
   }
 
-  function renderFilters() {
-    const states = [...new Set(roasters.map((r) => r.state).filter(Boolean))].sort();
-    const origins = [...new Set(roasters.flatMap((r) => r.origins))].filter((o) => o !== 'Unknown').sort();
-    $('filter-state').innerHTML = '<option value="">All states</option>' + states.map((s) => `<option>${esc(s)}</option>`).join('');
-    $('filter-origin').innerHTML = '<option value="">Any origin</option>' + origins.map((o) => `<option>${esc(o)}</option>`).join('');
-    $('roaster-names').innerHTML = roasters.map((r) => `<option value="${esc(r.name)}">`).join('');
+  function renderWish() {
+    const ids = Object.keys(wish).sort((a, b) => String(wish[b]).localeCompare(String(wish[a])));
+    const list = ids.map((id) => byId.get(id)).filter(Boolean);
+    $('wish-count').textContent = list.length;
+    $('wish-list').innerHTML = list.length ? list.map((r) => cardHtml(r)).join('') : '<li class="note">Nothing here yet.</li>';
+  }
+
+  function renderRoasters() {
+    renderList();
+    renderMarkers(filtered());
   }
 
   function renderAll() {
-    renderList();
-    renderMarkers();
+    refreshTried();
+    renderRoasters();
+    renderWish();
     renderLog();
+    renderStats();
   }
 
-  function select(id, fly = true) {
+  function select(id, { fly = true, fromMap = false } = {}) {
+    const prev = selectedId;
     selectedId = id;
-    const r = roasters.find((x) => x.id === id);
+    if (prev) refreshIcon(prev);
+    refreshIcon(id);
+    const r = byId.get(id);
+    if (!r) return;
+    const panel = document.querySelector('.panel:not([hidden])');
+    if (!panel || (panel.id !== 'panel-roasters' && panel.id !== 'panel-wish')) showTab('roasters');
     renderList();
-    if (r && fly && typeof r.lat === 'number') {
-      map.flyTo([r.lat, r.lng], Math.max(map.getZoom(), 9), { duration: 0.6 });
-      markers.get(id)?.openPopup();
+    renderWish();
+    if (fly) {
+      map.flyTo([r.lat, r.lng], Math.max(map.getZoom(), 12), { duration: 0.6 });
+      map.once('moveend', () => {
+        const m = markers.get(id);
+        if (m && cluster.hasLayer(m)) cluster.zoomToShowLayer(m, () => m.openPopup());
+      });
     }
-    showTab('roasters');
-    document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest' });
+    const card = document.querySelector(`.panel:not([hidden]) .card[data-id="${CSS.escape(id)}"]`);
+    if (card) card.scrollIntoView({ block: fromMap ? 'start' : 'nearest', behavior: 'smooth' });
   }
 
-  $('roaster-list').addEventListener('click', (e) => {
-    const logBtn = e.target.closest('[data-log]');
-    if (logBtn) {
-      const r = roasters.find((x) => x.id === logBtn.dataset.log);
-      startLog(r);
-      return;
-    }
-    if (e.target.closest('a')) return;
+  function toggleWish(id) {
+    if (wish[id]) delete wish[id]; else wish[id] = new Date().toISOString();
+    saveWish();
+    refreshIcon(id);
+    renderList();
+    renderWish();
+  }
+
+  function setFlag(id, reason) {
+    const r = byId.get(id);
+    if (reason) flags[id] = { reason, at: new Date().toISOString(), name: r ? r.name : id };
+    else delete flags[id];
+    saveFlags();
+    renderList();
+    renderWish();
+    renderStats();
+  }
+
+  function onListClick(e) {
+    const w = e.target.closest('[data-wish]');
+    if (w) { e.stopPropagation(); toggleWish(w.dataset.wish); return; }
+    const lg = e.target.closest('[data-log]');
+    if (lg) { startLog(byId.get(lg.dataset.log)); return; }
+    if (e.target.closest('a, select, .detail')) return;
     const card = e.target.closest('.card');
     if (!card) return;
-    if (card.dataset.id === selectedId && !e.target.closest('.detail')) {
+    if (card.dataset.id === selectedId) {
+      const old = selectedId;
       selectedId = null;
+      refreshIcon(old);
       renderList();
-    } else if (!e.target.closest('.detail')) {
+      renderWish();
+    } else {
       select(card.dataset.id);
     }
+  }
+  function onListChange(e) {
+    const f = e.target.closest('[data-flag]');
+    if (f) setFlag(f.dataset.flag, f.value);
+  }
+  ['roaster-list', 'wish-list'].forEach((id) => {
+    $(id).addEventListener('click', onListClick);
+    $(id).addEventListener('change', onListChange);
   });
-  ['search', 'filter-state', 'filter-origin', 'filter-sub', 'filter-untried', 'sort'].forEach((id) =>
-    $(id).addEventListener('input', () => { renderList(); renderMarkers(); }));
+
+  const onFilter = () => { shown = PAGE; saveUi(); renderRoasters(); };
+  let searchTimer;
+  $('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(onFilter, 150); });
+  ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-sub', 'filter-untried', 'filter-view', 'filter-hideflag', 'sort']
+    .forEach((id) => $(id).addEventListener('change', onFilter));
+  document.querySelectorAll('input[name=scope]').forEach((el) => el.addEventListener('change', onFilter));
+  $('clear-filters').addEventListener('click', () => {
+    ['filter-region', 'filter-state', 'filter-award', 'filter-origin'].forEach((id) => { $(id).value = ''; });
+    ['filter-sub', 'filter-untried', 'filter-view'].forEach((id) => { $(id).checked = false; });
+    onFilter();
+  });
+  $('more-btn').addEventListener('click', () => { shown += PAGE; renderList(); });
+  map.on('moveend', () => { if ($('filter-view').checked) { shown = PAGE; renderList(); } });
+
+  function saveUi() {
+    save(KEYS.ui, {
+      scope: scope(), sort: $('sort').value, hideflag: $('filter-hideflag').checked,
+    });
+  }
 
   // ---------- Tabs ----------
   function showTab(name) {
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
-    $('panel-roasters').hidden = name !== 'roasters';
-    $('panel-log').hidden = name !== 'log';
+    ['roasters', 'wish', 'log', 'stats'].forEach((p) => { $(`panel-${p}`).hidden = p !== name; });
+    if (name === 'stats') renderStats();
+    $('sidebar').scrollTop = 0;
   }
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
 
-  // ---------- Log UI ----------
-  function stars(n) { return n ? '★'.repeat(n) + '☆'.repeat(5 - n) : ''; }
+  // ---------- Bean log ----------
+  function rateHtml(e) {
+    const v = Number(e.rating) || 0;
+    return `<span class="rate" role="group" aria-label="Rating">${[1, 2, 3, 4, 5].map((i) =>
+      `<button type="button" class="${i <= v ? 'on' : ''}" data-rate="${i}" aria-label="${i} star${i > 1 ? 's' : ''}">★</button>`).join('')}</span>`;
+  }
 
   function renderLog() {
     $('log-count').textContent = log.length;
     const sorted = [...log].sort((a, b) => String(b.date || b.createdAt).localeCompare(String(a.date || a.createdAt)));
     $('log-list').innerHTML = sorted.length ? sorted.map((e) => `<li class="card log-item" data-id="${esc(e.id)}">
-      <div class="row"><h3>${esc(e.bean)}</h3><span class="stars">${stars(Number(e.rating))}</span></div>
-      <div class="meta">${esc(e.roaster)}${e.date ? ` · ${esc(e.date)}` : ''}${e.price ? ` · $${esc(Number(e.price).toFixed(2))}` : ''}${e.size ? ` · ${esc(e.size)}` : ''}${e.roast ? ` · ${esc(e.roast)}` : ''}</div>
+      <div class="card-head"><h3>${esc(e.bean)}</h3>${rateHtml(e)}</div>
+      <div class="meta">${esc(e.roaster)}${e.origin ? ` · ${esc(e.origin)}` : ''}${e.roast ? ` · ${esc(e.roast)}` : ''}</div>
+      <div class="meta">${e.date ? esc(e.date) : ''}${e.price != null && e.price !== '' ? ` · ${money(e.price)}` : ''}${e.size ? ` · ${esc(e.size)}` : ''}</div>
       ${e.notes ? `<div>${esc(e.notes)}</div>` : ''}
       <div class="btns">
         <button type="button" data-act="edit">Edit</button>
+        <button type="button" data-act="again">Bought again</button>
+        ${e.roasterId && byId.has(e.roasterId) ? '<button type="button" data-act="show">Show on map</button>' : ''}
         <button type="button" data-act="delete">Delete</button>
-        ${e.roasterId ? '<button type="button" data-act="show">Show on map</button>' : ''}
       </div>
-    </li>`).join('') : '<li class="note">No beans logged yet. Pick a roaster and log your first bag.</li>';
+    </li>`).join('') : '<li class="note">No beans logged yet. Pick a roaster on the map and tap "Log a bag".</li>';
   }
 
   function resetForm() {
@@ -209,6 +447,19 @@
     $('log-date').value = new Date().toISOString().slice(0, 10);
     $('log-form-title').textContent = 'Log a bag';
     $('log-cancel').hidden = true;
+  }
+
+  function fillForm(e, keepId) {
+    $('log-id').value = keepId ? e.id : '';
+    $('log-roaster').value = e.roaster || '';
+    $('log-bean').value = e.bean || '';
+    $('log-origin').value = e.origin || '';
+    $('log-roast').value = e.roast || '';
+    $('log-date').value = keepId ? (e.date || '') : new Date().toISOString().slice(0, 10);
+    $('log-price').value = e.price ?? '';
+    $('log-size').value = e.size || '';
+    $('log-rating').value = keepId ? (e.rating ?? '') : '';
+    $('log-notes').value = keepId ? (e.notes || '') : '';
   }
 
   function startLog(r) {
@@ -223,61 +474,123 @@
     const roasterName = $('log-roaster').value.trim();
     const match = roasters.find((r) => norm(r.name) === norm(roasterName));
     const id = $('log-id').value;
+    const prev = id ? log.find((e) => e.id === id) : null;
     const entry = {
       id: id || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
       roaster: roasterName,
       roasterId: match ? match.id : null,
       bean: $('log-bean').value.trim(),
-      date: $('log-date').value,
-      price: $('log-price').value ? Number($('log-price').value) : null,
-      size: $('log-size').value.trim(),
+      origin: $('log-origin').value.trim(),
       roast: $('log-roast').value,
+      date: $('log-date').value,
+      price: $('log-price').value !== '' ? Number($('log-price').value) : null,
+      size: $('log-size').value.trim(),
       rating: $('log-rating').value ? Number($('log-rating').value) : null,
       notes: $('log-notes').value.trim(),
-      createdAt: id ? (log.find((e) => e.id === id)?.createdAt || new Date().toISOString()) : new Date().toISOString(),
+      createdAt: prev ? prev.createdAt : new Date().toISOString(),
     };
     log = id ? log.map((e) => (e.id === id ? entry : e)) : [...log, entry];
-    saveLog(log);
+    // Bought it, so it's no longer just "want to try".
+    if (match && wish[match.id]) { delete wish[match.id]; saveWish(); }
+    saveLog();
     resetForm();
     renderAll();
+    if (match) refreshIcon(match.id);
   });
   $('log-cancel').addEventListener('click', resetForm);
 
   $('log-list').addEventListener('click', (ev) => {
+    const item = ev.target.closest('.log-item');
+    if (!item) return;
+    const e = log.find((x) => x.id === item.dataset.id);
+    if (!e) return;
+    const rate = ev.target.closest('[data-rate]');
+    if (rate) {
+      const v = Number(rate.dataset.rate);
+      e.rating = e.rating === v ? null : v;
+      saveLog();
+      renderLog();
+      return;
+    }
     const btn = ev.target.closest('button[data-act]');
     if (!btn) return;
-    const id = btn.closest('.log-item').dataset.id;
-    const e = log.find((x) => x.id === id);
-    if (!e) return;
-    if (btn.dataset.act === 'delete') {
+    const act = btn.dataset.act;
+    if (act === 'delete') {
       if (btn.dataset.confirm !== '1') { btn.dataset.confirm = '1'; btn.textContent = 'Tap again to delete'; return; }
-      log = log.filter((x) => x.id !== id);
-      saveLog(log);
+      log = log.filter((x) => x.id !== e.id);
+      saveLog();
       renderAll();
-    } else if (btn.dataset.act === 'edit') {
-      $('log-id').value = e.id;
-      $('log-roaster').value = e.roaster || '';
-      $('log-bean').value = e.bean || '';
-      $('log-date').value = e.date || '';
-      $('log-price').value = e.price ?? '';
-      $('log-size').value = e.size || '';
-      $('log-roast').value = e.roast || '';
-      $('log-rating').value = e.rating ?? '';
-      $('log-notes').value = e.notes || '';
-      $('log-form-title').textContent = 'Edit bag';
+      if (e.roasterId) refreshIcon(e.roasterId);
+    } else if (act === 'edit' || act === 'again') {
+      fillForm(e, act === 'edit');
+      $('log-form-title').textContent = act === 'edit' ? 'Edit bag' : 'Log the same bean again';
       $('log-cancel').hidden = false;
-      $('log-form').scrollIntoView({ block: 'start' });
-    } else if (btn.dataset.act === 'show') {
+      $('sidebar').scrollTop = 0;
+    } else if (act === 'show') {
       select(e.roasterId);
     }
   });
 
+  // ---------- Stats ----------
+  function bars(rows, fmt = (v) => v) {
+    const max = Math.max(...rows.map((r) => r[1]), 1);
+    return `<div class="bars">${rows.map(([k, v]) => `<div class="bar"><span class="lbl" title="${esc(k)}">${esc(k)}</span><span class="track"><span class="fill" style="display:block;width:${(v / max) * 100}%"></span></span><span class="val">${esc(fmt(v))}</span></div>`).join('')}</div>`;
+  }
+  function countBy(arr, fn) {
+    const m = new Map();
+    arr.forEach((x) => { const k = fn(x); if (k) m.set(k, (m.get(k) || 0) + 1); });
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  }
+
+  function renderStats() {
+    const el = $('stats');
+    const priced = log.filter((e) => e.price != null && e.price !== '');
+    const spend = priced.reduce((s, e) => s + Number(e.price), 0);
+    const rated = log.filter((e) => e.rating);
+    const avg = rated.length ? rated.reduce((s, e) => s + e.rating, 0) / rated.length : 0;
+    const roasterCount = new Set(log.map((e) => e.roasterId || norm(e.roaster))).size;
+    let html = `<h2>My coffee stats</h2>
+      <div class="stat-tiles">
+        <div class="tile"><b>${log.length}</b><span>bags logged</span></div>
+        <div class="tile"><b>${roasterCount}</b><span>roasters tried</span></div>
+        <div class="tile"><b>${money(spend)}</b><span>total spent${priced.length ? `, ${money(spend / priced.length)} per bag` : ''}</span></div>
+        <div class="tile"><b>${avg ? avg.toFixed(1) + ' ★' : '–'}</b><span>average rating</span></div>
+      </div>`;
+    if (!log.length) {
+      html += '<p class="note">Log a few bags to see your favorite origins, roasters and spending here.</p>';
+    } else {
+      const origins = countBy(log, (e) => e.origin && e.origin.trim());
+      if (origins.length) html += `<h3 class="sub">Origins you buy most</h3>${bars(origins.slice(0, 8))}`;
+      const perRoaster = new Map();
+      rated.forEach((e) => { const k = e.roaster; const v = perRoaster.get(k) || [0, 0]; perRoaster.set(k, [v[0] + e.rating, v[1] + 1]); });
+      const best = [...perRoaster.entries()].map(([k, [s, n]]) => [k, s / n, n]).sort((a, b) => b[1] - a[1] || b[2] - a[2]);
+      if (best.length) html += `<h3 class="sub">Average rating by roaster</h3>${bars(best.slice(0, 8).map(([k, v]) => [k, v]), (v) => v.toFixed(1) + '★')}`;
+      const roasts = countBy(log, (e) => e.roast);
+      if (roasts.length) html += `<h3 class="sub">Roast levels</h3>${bars(roasts)}`;
+      const months = new Map();
+      priced.forEach((e) => { const k = (e.date || e.createdAt || '').slice(0, 7); if (k) months.set(k, (months.get(k) || 0) + Number(e.price)); });
+      const mrows = [...months.entries()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 6);
+      if (mrows.length) html += `<h3 class="sub">Spending by month</h3>${bars(mrows, money)}`;
+    }
+    const flagList = Object.entries(flags);
+    if (flagList.length) {
+      html += `<h3 class="sub">Roasters you flagged (${flagList.length})</h3>
+        <p class="note">Export a backup and share it so these fixes can go into the roaster list for everyone.</p>
+        <ul class="list">${flagList.map(([id, f]) => `<li class="note">⚑ ${esc(f.name || id)}: ${esc(FLAG_REASONS[f.reason] || f.reason)}</li>`).join('')}</ul>`;
+    }
+    el.innerHTML = html;
+  }
+
+  // ---------- Backup ----------
   $('export-btn').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), entries: log }, null, 2)], { type: 'application/json' });
+    const payload = { app: 'coffee-map', version: 2, exportedAt: new Date().toISOString(), entries: log, wish, flags };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `coffee-log-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `coffee-map-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
     a.click();
+    a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 
@@ -288,61 +601,57 @@
       const data = JSON.parse(await file.text());
       const entries = Array.isArray(data) ? data : data.entries;
       if (!Array.isArray(entries)) throw new Error('bad file');
-      const byId = new Map(log.map((e) => [e.id, e]));
-      entries.forEach((e) => { if (e && e.id && e.bean) byId.set(e.id, e); });
-      log = [...byId.values()];
-      saveLog(log);
+      const m = new Map(log.map((e) => [e.id, e]));
+      entries.forEach((e) => { if (e && e.id && e.bean) m.set(e.id, e); });
+      log = [...m.values()];
+      if (data.wish && typeof data.wish === 'object') wish = { ...wish, ...data.wish };
+      if (data.flags && typeof data.flags === 'object') flags = { ...flags, ...data.flags };
+      saveLog(); saveWish(); saveFlags();
+      markers.forEach((_, id) => refreshIcon(id));
       renderAll();
-      alertInline(`Imported ${entries.length} entries.`);
+      $('io-note').textContent = `Imported ${entries.length} bags${data.wish ? `, ${Object.keys(data.wish).length} want-to-try` : ''}${data.flags ? `, ${Object.keys(data.flags).length} flags` : ''}.`;
     } catch (e) {
-      alertInline('That file is not a Coffee Map log export.');
+      $('io-note').textContent = 'That file is not a Coffee Map backup.';
     }
     ev.target.value = '';
   });
 
-  function alertInline(msg) {
+  function note(msg) {
     const p = $('data-note');
     p.textContent = msg;
     p.hidden = false;
-    showTab('roasters');
   }
 
-  // ---------- Load data ----------
-  // Accepts either the researched schema (focus string, origins[], citations[] of strings)
-  // or a richer one (focus[], beans[], rankings[] of {source, detail, url}).
-  function normalize(r, i) {
-    const cites = (r.citations || r.rankings || []).map((c) => (typeof c === 'string' ? { source: c } : c));
-    const beans = r.beans || [];
-    return {
-      ...r,
-      id: r.id || `r${i}`,
-      focusText: Array.isArray(r.focus) ? r.focus.join(', ') : (r.focus || ''),
-      origins: r.origins || [...new Set(beans.map((b) => b.origin).filter(Boolean))],
-      citations: cites,
-      citation_count: typeof r.citation_count === 'number' ? r.citation_count : cites.length,
-      subscription: r.subscription || 'unknown',
-    };
+  // ---------- Load ----------
+  function fillSelect(id, values, label) {
+    $(id).innerHTML = `<option value="">${label}</option>` + values.map((v) => `<option>${esc(v)}</option>`).join('');
   }
+
+  resetForm();
+  renderLog();
+  renderStats();
 
   fetch(DATA_URL)
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((data) => {
       roasters = (Array.isArray(data) ? data : data.roasters || []).map(normalize);
-      if (roasters.some((r) => r.placeholder)) {
-        $('data-note').textContent = 'Showing a small sample list. Full researched roaster data is coming.';
-        $('data-note').hidden = false;
-      } else if (data.notes) {
-        $('data-note').textContent = `${roasters.length} roasters. Map pins are approximate city centers, and focus, beans and subscription info are best guesses still to be checked.`;
-        $('data-note').hidden = false;
-      }
-      renderFilters();
-      resetForm();
+      byId = new Map(roasters.map((r) => [r.id, r]));
+      fillSelect('filter-region', [...new Set(roasters.map((r) => r.region).filter(Boolean))].sort(), 'All regions');
+      fillSelect('filter-state', [...new Set(roasters.map((r) => r.state).filter(Boolean))].sort(), 'All states');
+      fillSelect('filter-award', [...new Set(roasters.flatMap((r) => r.awards.map((a) => a.award)))].sort(), 'Any award');
+      const origins = [...new Set(roasters.flatMap((r) => r.origins))].filter((o) => o && o !== 'Unknown').sort();
+      fillSelect('filter-origin', origins, 'Any origin');
+      $('origin-names').innerHTML = origins.map((o) => `<option value="${esc(o)}">`).join('');
+      $('roaster-names').innerHTML = roasters.map((r) => `<option value="${esc(r.name)}">${esc(r.city)}, ${esc(r.state)}</option>`).join('');
+      if (ui.scope) { const el = document.querySelector(`input[name=scope][value="${ui.scope}"]`); if (el) el.checked = true; }
+      if (ui.sort) $('sort').value = ui.sort;
+      if (typeof ui.hideflag === 'boolean') $('filter-hideflag').checked = ui.hideflag;
+      const picks = roasters.filter((r) => r.pick).length;
+      note(`${roasters.length.toLocaleString()} US roasters, ${picks} of them with awards or press mentions. Pins for award winners sit at city centers.`);
       renderAll();
     })
-    .catch(() => {
-      $('data-note').textContent = 'Could not load roaster data. If you opened index.html directly, run a local server (see README).';
-      $('data-note').hidden = false;
-      resetForm();
-      renderLog();
+    .catch((err) => {
+      note('Could not load roaster data. If you opened index.html straight from disk, run a local server instead (see README).');
+      console.error(err);
     });
 })();

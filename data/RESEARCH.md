@@ -1,6 +1,21 @@
 # US coffee roaster research (Nov 29, 2026)
 
-56 US roasters compiled from awards, a cupping-score ranking, and press "best of" lists. Files:
+**v2:** 118 US roasters in 33 states, with 182 structured award entries. The full every-roaster list is being built separately in `/mnt/project-files/roaster-db/`, and this file stays the curated, award-focused set.
+
+## Awards field
+
+Each roaster has an `awards` list. Every entry has `award`, `year`, `category`, `rank` (a number like 1, or `winner`, `finalist` or `gold`), `region` (`US`, `US & Canada` or `World`), and optionally `item` (the winning coffee and score). `citations` holds readable strings such as "2025 Coffee Review Top 50 Coffees: Top 50 #1", and `region` on the roaster is West, Midwest, South or Northeast. Records are sorted by `award_count`.
+
+| Award | Years covered |
+|---|---|
+| Roast Magazine Roaster of the Year (Micro/Macro) | winners 2009–2027 (partial before 2020), finalists 2022–2027 |
+| Good Food Awards (coffee) | winners 2018, 2019, 2023, 2024; finalists 2026 |
+| Coffee Review Top 30 / Top 50 | 2024, 2025 (US roasters only) |
+| U.S. Roasters Championship | 2025 top 6; 2026 top 2 |
+| Global Coffee Awards, US & Canada | 2025 (overall winner: Utopian) |
+| USA Today Reviewed Readers' Choice | 2026 best specialty brand and best subscription |
+
+The original 56 are below. Files:
 
 - `roasters.json`: map-ready (`lat`/`lng`, city, state, website, focus, offerings, origins, subscription, citations)
 - `roasters.csv`: same data, flat

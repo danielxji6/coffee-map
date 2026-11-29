@@ -1,0 +1,13 @@
+{
+  "_comment": "US roasters from Coffee Review (Sep-Nov 2026) that were missing from the database. Locations are as stated on Coffee Review; lat/lng are approximate city centers.",
+  "roasters": [
+    {"id": "bear-lake-coffee", "name": "Bear Lake Coffee", "city": "Barronett", "state": "WI", "region": "Midwest", "lat": 45.6844, "lng": -92.051, "website": "https://bearlakecoffee.com/"},
+    {"id": "intuition-coffee", "name": "Intuition Coffee", "city": "Peoria", "state": "IL", "region": "Midwest", "lat": 40.6936, "lng": -89.589, "website": "https://www.intuitioncoffee.com/"},
+    {"id": "mystic-monk-coffee", "name": "Mystic Monk Coffee", "city": "Clark", "state": "WY", "region": "West", "lat": 44.902, "lng": -109.142, "website": "http://www.mysticmonkcoffee.com"},
+    {"id": "jackrabbit-java", "name": "Jackrabbit Java", "city": "Thermopolis", "state": "WY", "region": "West", "lat": 43.6461, "lng": -108.2121, "website": "https://jackrabbitjava.com/"},
+    {"id": "haiku-brew", "name": "Haiku Brew", "city": "Bristol", "state": "VA", "region": "South", "lat": 36.5951, "lng": -82.1887, "website": "https://www.haikubrew.com"},
+    {"id": "intrinsic-coffee-roasters", "name": "Intrinsic Coffee Roasters", "city": "Murrieta", "state": "CA", "region": "West", "lat": 33.5539, "lng": -117.2139, "website": "https://www.intrinsicroasters.com"},
+    {"id": "duluth-coffee-company", "name": "Duluth Coffee Company", "city": "Duluth", "state": "MN", "region": "Midwest", "lat": 46.7867, "lng": -92.1005, "website": "https://duluthcoffeecompany.com/"},
+    {"id": "milk-honey-coffee-roasters", "name": "Milk & Honey Coffee Roasters", "city": "Yadkinville", "state": "NC", "region": "South", "lat": 36.1346, "lng": -80.6595, "website": "https://www.milkhoney.coffee"}
+  ]
+}

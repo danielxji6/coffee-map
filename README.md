@@ -5,6 +5,7 @@
 A map of 3,072 US coffee roasters with their awards, to help pick where to order beans next, plus a personal log of the bags you've bought.
 
 - **Roasters:** by default shows the 217 roasters with awards or press mentions. Switch to *All roasters* for the full list. Award winners have gold pins and show their best award up front, for example "2025 Global Coffee Awards: #1 Overall, US & Canada". Search, filter by region, state, award, origin and subscription, and sort by most awarded or newest award. Nearby pins group into clusters when zoomed out.
+- **Top coffees:** US coffees that scored 92+ on Coffee Review (Sep–Nov 2026), sortable by score, price per ounce or bag price. Tap the roaster to jump to it on the map, or "Log this bag" to prefill your log. Roasters with a recent score show it on their card. Rebuild with `python3 scripts/build_top.py` after adding lines to `data/top-coffees.src.jsonl`.
 - **Want to try:** tap ☆ on any roaster. These show as blue pins.
 - **My beans:** log each bag (roaster, bean, origin, roast, date, price, size, rating, notes). Rate with one tap, or use "Bought again". Roasters you've bought from turn green.
 - **Stats:** bags, spend, average rating, favorite origins, rating by roaster and spending by month.

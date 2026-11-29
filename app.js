@@ -5,6 +5,7 @@
   'use strict';
 
   const DATA_URL = 'data/roasters.json';
+  const TOP_URL = 'data/top-coffees.json';
   const KEYS = { log: 'coffee-map.log.v1', wish: 'coffee-map.wish.v1', flags: 'coffee-map.flags.v1', ui: 'coffee-map.ui.v1' };
   const PAGE = 60;
   const FLAG_REASONS = { 'not-roaster': 'Not a roaster', closed: 'Closed', location: 'Wrong location', info: 'Wrong info' };
@@ -35,6 +36,7 @@
   let selectedId = null;
   let shown = PAGE;
   let lastFiltered = [];
+  let topCoffees = [];
 
   // ---------- Awards ----------
   function rankText(a) {
@@ -77,10 +79,12 @@
       topAward: awards[0] || null,
       latestYear: awards.reduce((m, a) => Math.max(m, a.year || 0), 0),
       subscription: r.subscription || 'unknown',
-      pick: awards.length > 0 || mentions.length > 0 || r.source === 'research',
+      pick: awards.length > 0 || mentions.length > 0 || r.source === 'research' || (r.reviews || []).length > 0,
+      reviews: r.reviews || [],
+      bestScore: (r.reviews || []).reduce((m, c) => Math.max(m, c.score), 0),
     };
     out.hay = norm([out.name, out.city, out.state, out.region, out.focusText, out.offerings, ...out.origins,
-      ...awards.map(awardLabel), ...awards.map((a) => a.item), ...mentions].filter(Boolean).join(' '));
+      ...awards.map(awardLabel), ...awards.map((a) => a.item), ...mentions, ...out.reviews.map((c) => c.coffee)].filter(Boolean).join(' '));
     return out;
   }
 
@@ -165,7 +169,8 @@
     return `<h3>${esc(r.name)}</h3>
       <div class="meta">${esc(r.city)}, ${esc(r.state)}</div>
       ${r.topAward ? `<div class="award-badge">🏆 ${esc(awardLabel(r.topAward))}</div>${r.award_count > 1 ? `<span class="award-more">+${r.award_count - 1} more</span>` : ''}` : ''}
-      ${!r.topAward && r.mentions.length ? `<div class="mention">📰 ${esc(r.mentions[0])}</div>` : ''}
+      ${r.bestScore ? `<div class="score-badge">☕ ${r.bestScore} pts on Coffee Review</div>` : ''}
+      ${!r.topAward && !r.bestScore && r.mentions.length ? `<div class="mention">📰 ${esc(r.mentions[0])}</div>` : ''}
       ${r.focusText ? `<div>${esc(r.focusText)}</div>` : ''}
       ${n ? `<div class="tag tried">Bought ${n}×</div>` : ''}
       <div>${r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener">Website</a>` : ''}</div>`;
@@ -211,6 +216,7 @@
     const topScore = (r) => (r.topAward ? awardScore(r.topAward) : 0);
     if (s === 'name') out.sort(byName);
     else if (s === 'state') out.sort((a, b) => (a.state || '').localeCompare(b.state || '') || byName(a, b));
+    else if (s === 'score') out.sort((a, b) => b.bestScore - a.bestScore || b.award_count - a.award_count || byName(a, b));
     else if (s === 'recent') out.sort((a, b) => b.latestYear - a.latestYear || topScore(b) - topScore(a) || byName(a, b));
     else out.sort((a, b) => b.award_count - a.award_count || topScore(b) - topScore(a) || b.mentions.length - a.mentions.length || (b.pick - a.pick) || byName(a, b));
     return out;
@@ -240,7 +246,8 @@
         <button type="button" class="star${wish[r.id] ? ' on' : ''}" data-wish="${esc(r.id)}" title="${wish[r.id] ? 'Remove from' : 'Add to'} want to try" aria-label="Want to try">${wish[r.id] ? '★' : '☆'}</button>
       </div>
       ${r.topAward ? `<div><span class="award-badge">🏆 ${esc(awardLabel(r.topAward))}</span>${r.award_count > 1 ? `<span class="award-more">+${r.award_count - 1} more</span>` : ''}</div>` : ''}
-      ${!r.topAward && r.mentions.length ? `<div class="mention">📰 ${esc(r.mentions[0])}${r.mentions.length > 1 ? ` +${r.mentions.length - 1}` : ''}</div>` : ''}
+      ${r.bestScore ? `<div><span class="score-badge">☕ ${r.bestScore} pts on Coffee Review${r.reviews.length > 1 ? ` · ${r.reviews.length} coffees` : ''}</span></div>` : ''}
+      ${!r.topAward && !r.bestScore && r.mentions.length ? `<div class="mention">📰 ${esc(r.mentions[0])}${r.mentions.length > 1 ? ` +${r.mentions.length - 1}` : ''}</div>` : ''}
       ${r.focusText ? `<div>${esc(r.focusText)}</div>` : ''}
       ${tags ? `<div>${tags}</div>` : ''}
       ${sel ? detailHtml(r) : ''}
@@ -256,6 +263,9 @@
       ${r.awards.length ? `<h4>Awards</h4><ul class="awards">${r.awards.map((a) => `<li>
           <div class="a-title">${esc(awardTitle(a))}</div>
           <div class="a-meta">${esc(a.award)} ${esc(a.year || '')}${a.item ? ` · ${esc(a.item)}` : ''}</div></li>`).join('')}</ul>` : ''}
+      ${r.reviews.length ? `<h4>Coffee Review scores</h4><ul class="awards">${r.reviews.map((c) => `<li>
+          <div class="a-title">${c.score} pts · ${esc(c.coffee)}</div>
+          <div class="a-meta">${esc(c.price)}${c.per_oz ? ` (${money(c.per_oz)}/oz)` : ''} · ${esc(c.date)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">Review ↗</a></div></li>`).join('')}</ul>` : ''}
       ${r.mentions.length ? `<h4>Press mentions</h4><ul>${r.mentions.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
       ${r.offerings ? `<h4>Beans</h4><p>${esc(r.offerings)}</p>` : ''}
       ${r.origins.length ? `<h4>Origins</h4><div class="chips">${r.origins.map((o) => `<span class="chip">${esc(o)}</span>`).join('')}</div>` : ''}
@@ -317,9 +327,59 @@
     refreshTried();
     renderRoasters();
     renderWish();
+    renderTop();
     renderLog();
     renderStats();
   }
+
+  // ---------- Top coffees ----------
+  function renderTop() {
+    const untried = $('top-untried').checked;
+    const s = $('top-sort').value;
+    let list = topCoffees.filter((c) => !untried || !(c.roaster_id && byId.has(c.roaster_id) && tried(byId.get(c.roaster_id))));
+    const big = 1e9;
+    if (s === 'value') list.sort((a, b) => (a.per_oz ?? big) - (b.per_oz ?? big) || b.score - a.score);
+    else if (s === 'cheap') list.sort((a, b) => (a.price_usd ?? big) - (b.price_usd ?? big) || b.score - a.score);
+    else list.sort((a, b) => b.score - a.score || (a.per_oz ?? big) - (b.per_oz ?? big));
+    const medianOz = (() => { const v = topCoffees.map((c) => c.per_oz).filter(Boolean).sort((a, b) => a - b); return v[Math.floor(v.length / 2)] || 0; })();
+    $('top-list').innerHTML = list.length ? list.map((c, i) => {
+      const r = c.roaster_id ? byId.get(c.roaster_id) : null;
+      const value = c.per_oz && c.per_oz <= medianOz * 0.85 && c.score >= 93;
+      return `<li class="card top-item" data-i="${topCoffees.indexOf(c)}">
+        <span class="score">${c.score}</span>
+        <div class="body">
+          <h3>${esc(c.coffee)}</h3>
+          ${r ? `<button type="button" class="roaster-link" data-act="roaster">${esc(r.name)}</button> <span class="meta">${esc(r.city)}, ${esc(r.state)}</span>` : `<span class="meta">${esc(c.roaster)}</span>`}
+          <div class="meta">${esc(c.price)}${c.per_oz ? ` · ${money(c.per_oz)}/oz` : ''} · ${esc(c.date)} ${value ? '<span class="value-tag">Good value</span>' : ''}${r && tried(r) ? ' <span class="tag tried">Bought before</span>' : ''}</div>
+          <div class="btns">
+            <a href="${esc(c.url)}" target="_blank" rel="noopener"><button type="button">Review ↗</button></a>
+            ${r && r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener"><button type="button">Shop ↗</button></a>` : ''}
+            <button type="button" class="primary" data-act="log">Log this bag</button>
+          </div>
+        </div>
+      </li>`;
+    }).join('') : '<li class="note">No coffees match.</li>';
+  }
+  $('top-sort').addEventListener('change', renderTop);
+  $('top-untried').addEventListener('change', renderTop);
+  $('top-list').addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-act]');
+    if (!btn) return;
+    const c = topCoffees[Number(btn.closest('.top-item').dataset.i)];
+    const r = c && c.roaster_id ? byId.get(c.roaster_id) : null;
+    if (btn.dataset.act === 'roaster' && r) {
+      document.querySelector('input[name=scope][value=all]').checked = true;
+      select(r.id);
+      renderRoasters();
+    } else if (btn.dataset.act === 'log') {
+      startLog(r);
+      if (!r) $('log-roaster').value = c.roaster;
+      $('log-bean').value = c.coffee;
+      if (c.price_usd != null) $('log-price').value = c.price_usd;
+      const size = (c.price.split('/')[1] || '').replace('ounces', 'oz').replace('grams', 'g').trim();
+      $('log-size').value = size;
+    }
+  });
 
   function select(id, { fly = true, fromMap = false } = {}) {
     const prev = selectedId;
@@ -411,8 +471,9 @@
   // ---------- Tabs ----------
   function showTab(name) {
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
-    ['roasters', 'wish', 'log', 'stats'].forEach((p) => { $(`panel-${p}`).hidden = p !== name; });
+    ['roasters', 'top', 'wish', 'log', 'stats'].forEach((p) => { $(`panel-${p}`).hidden = p !== name; });
     if (name === 'stats') renderStats();
+    if (name === 'top') renderTop();
     $('sidebar').scrollTop = 0;
   }
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
@@ -631,10 +692,15 @@
   renderLog();
   renderStats();
 
-  fetch(DATA_URL)
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((data) => {
-      roasters = (Array.isArray(data) ? data : data.roasters || []).map(normalize);
+  const getJson = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
+  Promise.all([getJson(DATA_URL), getJson(TOP_URL).catch(() => ({ coffees: [] }))])
+    .then(([data, top]) => {
+      topCoffees = top.coffees || [];
+      const reviewsBy = new Map();
+      topCoffees.forEach((c) => { if (c.roaster_id) reviewsBy.set(c.roaster_id, [...(reviewsBy.get(c.roaster_id) || []), c]); });
+      roasters = (Array.isArray(data) ? data : data.roasters || [])
+        .map((r) => (reviewsBy.has(r.id) ? { ...r, reviews: reviewsBy.get(r.id).slice().sort((a, b) => b.score - a.score) } : r))
+        .map(normalize);
       byId = new Map(roasters.map((r) => [r.id, r]));
       fillSelect('filter-region', [...new Set(roasters.map((r) => r.region).filter(Boolean))].sort(), 'All regions');
       fillSelect('filter-state', [...new Set(roasters.map((r) => r.state).filter(Boolean))].sort(), 'All states');

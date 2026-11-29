@@ -11,12 +11,20 @@ KEEP = ["id", "name", "city", "state", "region", "lat", "lng", "website", "focus
 
 src, dst = sys.argv[1], sys.argv[2]
 data = json.load(open(src))
+try:  # hand-added roasters (e.g. from Coffee Review) that the database is missing
+    import os
+    extra = json.load(open(os.path.join(os.path.dirname(dst), "extra-roasters.json")))["roasters"]
+except FileNotFoundError:
+    extra = []
+known = {r["id"] for r in data["roasters"]}
 out = []
-for r in data["roasters"]:
+for r in data["roasters"] + [e for e in extra if e["id"] not in known]:
     s = {}
     for k in KEEP:
         v = r.get(k)
         if v in (None, "", [], 0) and k not in ("lat", "lng"):
+            continue
+        if v is None and k in ("lat", "lng"):
             continue
         if k in ("lat", "lng"):
             v = round(v, 5)

@@ -15,6 +15,7 @@
     <h1>☕ Coffee Map</h1>
     <nav class="tabs" role="tablist">
       <button class="tab active" data-tab="roasters" role="tab">Roasters</button>
+      <button class="tab" data-tab="top" role="tab">Top coffees</button>
       <button class="tab" data-tab="wish" role="tab">Want to try <span id="wish-count" class="pill">0</span></button>
       <button class="tab" data-tab="log" role="tab">My beans <span id="log-count" class="pill">0</span></button>
       <button class="tab" data-tab="stats" role="tab">Stats</button>
@@ -50,6 +51,7 @@
             <select id="sort" aria-label="Sort">
               <option value="awards">Most awarded</option>
               <option value="recent">Newest award</option>
+              <option value="score">Top Coffee Review score</option>
               <option value="name">A to Z</option>
               <option value="state">By state</option>
             </select>
@@ -58,6 +60,21 @@
         <p id="data-note" class="note" hidden></p>
         <ul id="roaster-list" class="list"></ul>
         <button type="button" id="more-btn" class="more" hidden>Show more</button>
+      </section>
+
+      <!-- Top coffees -->
+      <section id="panel-top" class="panel" hidden>
+        <h2>Top-rated coffees right now</h2>
+        <p class="note">Coffees from US roasters that scored 92+ on <a href="https://www.coffeereview.com" target="_blank" rel="noopener">Coffee Review</a>, reviewed Sep–Nov 2026. Tap a roaster to see it on the map.</p>
+        <div class="sortrow">
+          <select id="top-sort" aria-label="Sort coffees">
+            <option value="score">Highest score</option>
+            <option value="value">Best value (price per oz)</option>
+            <option value="cheap">Lowest price per bag</option>
+          </select>
+          <label class="check"><input id="top-untried" type="checkbox"> Roasters I haven't tried</label>
+        </div>
+        <ul id="top-list" class="list"></ul>
       </section>
 
       <!-- Want to try -->
@@ -120,7 +137,7 @@
       </section>
 
       <footer class="credits">
-        Roaster places include data from <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a> (CDLA-Permissive-2.0). Awards from Roast Magazine, Good Food Awards, Coffee Review, Global Coffee Awards, U.S. Roasters Championship and USA Today. Map © OpenStreetMap contributors.
+        Roaster places include data from <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a> (CDLA-Permissive-2.0). Coffee scores from Coffee Review. Awards from Roast Magazine, Good Food Awards, Coffee Review, Global Coffee Awards, U.S. Roasters Championship and USA Today. Map © OpenStreetMap contributors.
       </footer>
     </aside>
 

@@ -105,6 +105,9 @@
     // (e.g. "wweek", "kqed"). Those say where we found it, not that a critic picked it.
     let foundIn = [];
     if (r.source === 'area-list' || r.source === 'overture') { foundIn = mentions; mentions = []; }
+    // Bare source slugs like "tablejourney" are also search sources, not press picks.
+    foundIn = foundIn.concat(mentions.filter((m) => /^[a-z0-9-]+$/.test(m)));
+    mentions = mentions.filter((m) => !/^[a-z0-9-]+$/.test(m)).map((m) => m.replace(/^Colipse /, 'Colipse Coffee blog: '));
     const out = {
       ...r,
       id: r.id || `r${i}`,

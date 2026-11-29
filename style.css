@@ -127,6 +127,10 @@ summary { cursor: pointer; font-size: 14px; }
 .top-item .btns { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
 .top-item .btns button, .top-item .btns a { padding: 3px 8px; font-size: 13px; }
 .ship-tag { color: var(--muted); font-size: 12px; }
+.flav { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.flav span { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--chip); }
+.flav .roast { background: var(--accent); color: var(--accent-ink); }
+.tnotes { font-size: 13px; font-style: italic; color: var(--muted); }
 .value-tag { color: var(--tried); font-size: 12px; font-weight: 600; }
 .mention { display: inline-block; margin-top: 6px; background: var(--chip); border-radius: 6px; padding: 2px 8px; font-size: 12px; }
 .tag { font-size: 12px; white-space: nowrap; }

@@ -13,7 +13,22 @@
    "per_oz": 2.83,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/peru-german-carranza-gesha/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "natural",
+   "notes": [
+    "white nectarine",
+    "passionfruit",
+    "gardenia",
+    "strawberry honey",
+    "pink grapefruit"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 97,
@@ -26,7 +41,22 @@
    "per_oz": 3.0,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/colombia-yessica-parra-pink-bourbon/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "washed",
+   "notes": [
+    "red currant",
+    "white peach",
+    "ruby grapefruit",
+    "jasmine",
+    "wildflower honey"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 97,
@@ -65,7 +95,22 @@
    "per_oz": 25.0,
    "date": "Jun 2026",
    "url": "https://www.coffeereview.com/review/kona-geisha-rose-washed-2/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "double-fermentation",
+   "notes": [
+    "neroli",
+    "silver needle tea",
+    "cantaloupe",
+    "mandarin blossom",
+    "cane honey"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 97,
@@ -104,7 +149,22 @@
    "per_oz": 6.8,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/colombia-geisha-black-honey-experimental/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "black honey",
+   "notes": [
+    "white nectarine",
+    "passionfruit",
+    "pink grapefruit",
+    "gardenia",
+    "wildflower honey"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 96,
@@ -143,7 +203,23 @@
    "per_oz": 3.38,
    "date": "Aug 2026",
    "url": "https://www.coffeereview.com/review/wilton-benitez-yellow-bourbon/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "double-anaerobic thermal shock",
+   "notes": [
+    "pineapple guava",
+    "meyer lemon",
+    "gardenia",
+    "vanilla bean",
+    "cocoa nib"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 96,
@@ -182,7 +258,23 @@
    "per_oz": 12.49,
    "date": "Jul 2026",
    "url": "https://www.coffeereview.com/review/lauras-secret/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": null,
+   "notes": [
+    "white peach",
+    "orange blossom",
+    "vanilla bean",
+    "bergamot",
+    "cocoa nib"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 96,
@@ -221,7 +313,21 @@
    "per_oz": 18.75,
    "date": "Jun 2026",
    "url": "https://www.coffeereview.com/review/kona-laurina-champagne-natural/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "champagne natural",
+   "notes": [
+    "honeydew melon",
+    "wild strawberry",
+    "toasted pistachio",
+    "vanilla bean",
+    "amber oolong"
+   ],
+   "families": [
+    "Fruity",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 96,
@@ -260,7 +366,23 @@
    "per_oz": 3.75,
    "date": "Oct 2025",
    "url": "https://www.coffeereview.com/review/wilton-benitez-geisha-4/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "double-anaerobic thermal shock",
+   "notes": [
+    "passionfruit",
+    "lychee",
+    "bergamot",
+    "cocoa nib",
+    "honey"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 96,
@@ -286,7 +408,22 @@
    "per_oz": 1.67,
    "date": "Nov 2026",
    "url": "https://www.coffeereview.com/review/holiday-blend-2026/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "washed and natural blend",
+   "notes": [
+    "red raspberry",
+    "ripe apricot",
+    "blood orange",
+    "jasmine",
+    "chocolate truffle"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 95,
@@ -299,7 +436,23 @@
    "per_oz": 1.58,
    "date": "Sep 2026",
    "url": "https://www.coffeereview.com/review/mexico-oaxaca/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "washed",
+   "notes": [
+    "red apple",
+    "tangerine",
+    "magnolia",
+    "toasted almond",
+    "milk chocolate"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 95,
@@ -338,7 +491,22 @@
    "per_oz": 1.83,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/organic-ethiopia-ayla-shantawene/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "washed",
+   "notes": [
+    "nectarine",
+    "meyer lemon",
+    "honeysuckle",
+    "black tea",
+    "wild honey"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 95,
@@ -364,7 +532,22 @@
    "per_oz": 1.83,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/kenya-nyeri-gachatha-2/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "washed",
+   "notes": [
+    "black currant",
+    "pomegranate",
+    "ruby grapefruit",
+    "tea rose",
+    "dark chocolate"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 95,
@@ -377,7 +560,22 @@
    "per_oz": 5.38,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/colombia-typica-washed-experimental/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "washed",
+   "notes": [
+    "red currant",
+    "yellow nectarine",
+    "mandarin",
+    "narcissus",
+    "cocoa powder"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 95,
@@ -403,7 +601,22 @@
    "per_oz": 2.0,
    "date": "Sep 2026",
    "url": "https://www.coffeereview.com/review/ethiopia-bombe-kebele-anaerobic/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "anaerobic",
+   "notes": [
+    "blueberry",
+    "pomegranate",
+    "mango",
+    "violet",
+    "cocoa nib"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 95,
@@ -416,7 +629,22 @@
    "per_oz": 3.5,
    "date": "Sep 2026",
    "url": "https://www.coffeereview.com/review/wilton-benitez-tabi-natural/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "natural",
+   "notes": [
+    "black raspberry",
+    "ripe peach",
+    "blood orange",
+    "rose",
+    "cocoa nib"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 95,
@@ -455,7 +683,24 @@
    "per_oz": 2.15,
    "date": "Aug 2026",
    "url": "https://www.coffeereview.com/review/panama-chiriqui/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "washed",
+   "notes": [
+    "bergamot",
+    "guava",
+    "cocoa nib",
+    "nutmeg",
+    "honeysuckle"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty",
+    "Spice"
+   ]
   },
   {
    "score": 95,
@@ -494,7 +739,23 @@
    "per_oz": 5.9,
    "date": "Aug 2026",
    "url": "https://www.coffeereview.com/review/kona-red-bourbon-2/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "washed",
+   "notes": [
+    "red plum",
+    "lilac",
+    "cocoa nib",
+    "lemon verbena",
+    "sugarcane"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 95,
@@ -533,7 +794,23 @@
    "per_oz": 2.36,
    "date": "Oct 2025",
    "url": "https://www.coffeereview.com/review/el-salvador-unicorn-4/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "natural",
+   "notes": [
+    "red currant",
+    "dark chocolate",
+    "brown sugar",
+    "tamarind",
+    "candied violet"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 95,
@@ -572,7 +849,22 @@
    "per_oz": 3.0,
    "date": "Oct 2025",
    "url": "https://www.coffeereview.com/review/peru-oscar-abad-geisha/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "washed",
+   "notes": [
+    "pineapple",
+    "mango",
+    "cocoa nib",
+    "jasmine candy",
+    "meyer lemon zest"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 95,
@@ -611,7 +903,23 @@
    "per_oz": 3.75,
    "date": "Jul 2025",
    "url": "https://www.coffeereview.com/review/colombia-la-esperanza-anaerobic-natural-java/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "anaerobic natural",
+   "notes": [
+    "tangerine",
+    "lemon verbena",
+    "raw honey",
+    "saffron",
+    "toffee"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty",
+    "Spice"
+   ]
   },
   {
    "score": 94,
@@ -624,7 +932,23 @@
    "per_oz": 1.42,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/costa-rica-west-valley-monte-crisol/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "washed",
+   "notes": [
+    "red apple",
+    "yellow plum",
+    "orange blossom",
+    "roasted hazelnut",
+    "milk chocolate"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 94,
@@ -637,7 +961,22 @@
    "per_oz": 1.58,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/popoyan-colombia/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "washed",
+   "notes": [
+    "black cherry",
+    "red apple",
+    "mandarin zest",
+    "toasted walnut",
+    "dark chocolate"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 94,
@@ -650,7 +989,22 @@
    "per_oz": 1.58,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/kenya-kaganda-2/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "washed",
+   "notes": [
+    "black currant",
+    "sour cherry",
+    "pink grapefruit",
+    "hibiscus",
+    "cocoa nib"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 94,
@@ -689,7 +1043,22 @@
    "per_oz": 2.58,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/colombia-la-piragua/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "natural",
+   "notes": [
+    "black raspberry",
+    "ripe plum",
+    "blood orange",
+    "violet",
+    "chocolate truffle"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 94,
@@ -728,7 +1097,22 @@
    "per_oz": 2.5,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/colombia-edinson-argote/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "co-fermented with fruit",
+   "notes": [
+    "black raspberry",
+    "ripe guava",
+    "passionfruit",
+    "hibiscus",
+    "vanilla bean"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 94,
@@ -767,7 +1151,22 @@
    "per_oz": 2.06,
    "date": "Sep 2026",
    "url": "https://www.coffeereview.com/review/andres-martinez-colombia/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "semi-washed",
+   "notes": [
+    "red currant",
+    "yellow plum",
+    "pomelo",
+    "narcissus",
+    "cocoa nib"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 94,
@@ -806,7 +1205,23 @@
    "per_oz": 3.0,
    "date": "Sep 2026",
    "url": "https://www.coffeereview.com/review/cloud-nine/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "washed",
+   "notes": [
+    "red currant",
+    "white peach",
+    "tangerine",
+    "honeysuckle",
+    "cocoa powder"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 94,
@@ -845,7 +1260,22 @@
    "per_oz": 1.9,
    "date": "Aug 2026",
    "url": "https://www.coffeereview.com/review/colombia-el-bombo/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "washed",
+   "notes": [
+    "red currant",
+    "white peach",
+    "cocoa nib",
+    "hibiscus",
+    "mandarin zest"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 94,
@@ -884,7 +1314,22 @@
    "per_oz": 2.7,
    "date": "Aug 2026",
    "url": "https://www.coffeereview.com/review/colombia-rose-panther/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "mosto fermentation and thermal shock",
+   "notes": [
+    "orchid",
+    "red currant",
+    "lychee",
+    "cocoa nib",
+    "blood orange"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 94,
@@ -923,7 +1368,23 @@
    "per_oz": 1.92,
    "date": "Aug 2026",
    "url": "https://www.coffeereview.com/review/colombia-jesus-arbey-iquira-pink-bourbon-2/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "natural",
+   "notes": [
+    "red plum",
+    "raspberry",
+    "honeysuckle",
+    "cocoa nib",
+    "blood orange"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 94,
@@ -962,7 +1423,23 @@
    "per_oz": 2.46,
    "date": "Jul 2026",
    "url": "https://www.coffeereview.com/review/java-mt-ijen-natural-single-origin-espresso/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "natural",
+   "notes": [
+    "dark chocolate",
+    "blackberry preserves",
+    "nutmeg",
+    "tangerine zest",
+    "cedar"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Spice",
+    "Woody & earthy"
+   ]
   },
   {
    "score": 94,
@@ -1001,7 +1478,22 @@
    "per_oz": 1.83,
    "date": "Jun 2026",
    "url": "https://www.coffeereview.com/review/matriarch-espresso/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Dark",
+   "roast": "Dark",
+   "process": "washed and natural blend",
+   "notes": [
+    "dark chocolate",
+    "dried mulberry",
+    "salted caramel",
+    "tangerine",
+    "toasted hazelnut"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 94,
@@ -1040,7 +1532,21 @@
    "per_oz": 2.42,
    "date": "Nov 2025",
    "url": "https://www.coffeereview.com/review/anniversary-sonora-estate/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "natural",
+   "notes": [
+    "raspberry",
+    "dark chocolate",
+    "toffee",
+    "macadamia",
+    "molasses"
+   ],
+   "families": [
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 94,
@@ -1079,7 +1585,21 @@
    "per_oz": 2.04,
    "date": "Aug 2025",
    "url": "https://www.coffeereview.com/review/sume-blend/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "natural and wet-hulled blend",
+   "notes": [
+    "watermelon",
+    "strawberry",
+    "halvah",
+    "cocoa",
+    "candy-cap mushroom"
+   ],
+   "families": [
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 94,
@@ -1118,7 +1638,23 @@
    "per_oz": 1.79,
    "date": "Aug 2025",
    "url": "https://www.coffeereview.com/review/costa-rica-la-guaca-natural/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "natural",
+   "notes": [
+    "dried pineapple",
+    "violet",
+    "raw sugar",
+    "allspice",
+    "hazelnut"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty",
+    "Spice"
+   ]
   },
   {
    "score": 94,
@@ -1157,7 +1693,23 @@
    "per_oz": 2.58,
    "date": "Jul 2025",
    "url": "https://www.coffeereview.com/review/colombia-juan-puerta-peach-osmotic-single-origin/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "anaerobic",
+   "notes": [
+    "white nectarine",
+    "orange blossom",
+    "honeycomb",
+    "saffron",
+    "almond"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty",
+    "Spice"
+   ]
   },
   {
    "score": 93,
@@ -1170,7 +1722,23 @@
    "per_oz": 1.58,
    "date": "Nov 2026",
    "url": "https://www.coffeereview.com/review/guatemala-noe-misael-villatoro/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": "washed",
+   "notes": [
+    "red currant",
+    "yellow plum",
+    "tangerine",
+    "honeysuckle",
+    "milk chocolate"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 93,
@@ -1183,7 +1751,23 @@
    "per_oz": 1.5,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/thanksgiving-blend-espresso/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium-Dark",
+   "roast": "Dark",
+   "process": null,
+   "notes": [
+    "dark chocolate",
+    "caramel",
+    "roasted hazelnut",
+    "black cherry",
+    "clove"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Caramel & nutty",
+    "Spice"
+   ]
   },
   {
    "score": 93,
@@ -1196,7 +1780,22 @@
    "per_oz": 1.42,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/ethiopia-tigest-wako-natural/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "natural",
+   "notes": [
+    "strawberry",
+    "yellow peach",
+    "tangerine",
+    "wisteria",
+    "cocoa powder"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 93,
@@ -1235,7 +1834,22 @@
    "per_oz": 1.54,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/the-v-foundation-victory-blend/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium",
+   "roast": "Medium",
+   "process": null,
+   "notes": [
+    "black cherry",
+    "baked apple",
+    "caramel",
+    "roasted hazelnut",
+    "dark chocolate"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 93,
@@ -1261,7 +1875,22 @@
    "per_oz": 1.42,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/el-salvador-manzano/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "washed",
+   "notes": [
+    "red apple",
+    "yellow nectarine",
+    "orange zest",
+    "magnolia",
+    "praline"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ]
   },
   {
    "score": 93,
@@ -1274,7 +1903,22 @@
    "per_oz": 2.08,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/burundi-masha-kayanza/",
-   "best_value": false
+   "best_value": false,
+   "roast_level": "Medium-Light",
+   "roast": "Light",
+   "process": "washed",
+   "notes": [
+    "red currant",
+    "yellow apricot",
+    "pink grapefruit",
+    "dried hibiscus",
+    "cocoa powder"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ]
   },
   {
    "score": 93,
@@ -1313,7 +1957,23 @@
    "per_oz": 1.5,
    "date": "Oct 2026",
    "url": "https://www.coffeereview.com/review/thanksgiving-blend-5/",
-   "best_value": true
+   "best_value": true,
+   "roast_level": "Medium-Dark",
+   "roast": "Dark",
+   "process": null,
+   "notes": [
+    "dark chocolate",
+    "black cherry",
+    "roasted chestnut",
+    "molasses",
+    "baking spice"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Caramel & nutty",
+    "Spice"
+   ]
   }
  ]
 }

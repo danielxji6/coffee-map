@@ -1,0 +1,491 @@
+{
+ "note": "roast = Light/Medium/Dark. source 'Coffee Review' = from reviewed coffees; 'description' = roast words in the roaster's own description (weaker).",
+ "roasters": {
+  "roadmap-coffeeworks-roastery-tasting-room-and-drive-thru": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty",
+    "Chocolate",
+    "Spice"
+   ],
+   "source": "Coffee Review"
+  },
+  "heady-cup-coffee-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "paradise-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "bear-lake-coffee": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty",
+    "Chocolate"
+   ],
+   "source": "Coffee Review"
+  },
+  "jbc-coffee-roasters": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "hula-daddy-kona-coffee": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "telluride-coffee-roasters": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "northbound-coffee-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "milk-honey-coffee-roasters": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ],
+   "source": "Coffee Review"
+  },
+  "oak-bond-coffee-co": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ],
+   "source": "Coffee Review"
+  },
+  "rusty-dog-coffee": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty",
+    "Spice"
+   ],
+   "source": "Coffee Review"
+  },
+  "big-island-coffee-roasters": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "drink-coffee-do-stuff": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "utopian-coffee": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ],
+   "source": "Coffee Review"
+  },
+  "corvus-coffee-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty",
+    "Spice"
+   ],
+   "source": "Coffee Review"
+  },
+  "jackrabbit-java": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "haiku-brew": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "intrinsic-coffee-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ],
+   "source": "Coffee Review"
+  },
+  "360f-coffee-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "palm-coffee-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ],
+   "source": "Coffee Review"
+  },
+  "happy-coffee": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "intuition-coffee": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "temple-coffee-roasters": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Spice",
+    "Woody & earthy",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "jaunt-coffee-roasters": {
+   "roast": [
+    "Dark"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "revel-coffee": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "mystic-monk-coffee": {
+   "roast": [
+    "Dark"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Caramel & nutty",
+    "Spice"
+   ],
+   "source": "Coffee Review"
+  },
+  "duluth-coffee-company": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ],
+   "source": "Coffee Review"
+  },
+  "magnolia-coffee": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "topeca-coffee-roastery": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "dean-s-beans-organic-coffee": {
+   "roast": [
+    "Dark"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "little-waves-coffee-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "olympia-coffee-roasting-co": {
+   "roast": [
+    "Light"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "black-white-coffee-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "evans-brothers-coffee": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "linea-caffe": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "nossa-familia-coffee": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "stumptown-coffee-roasters": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "sweet-bloom-coffee": {
+   "roast": [
+    "Light"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "partners-coffee": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "george-howell-coffee": {
+   "roast": [
+    "Light"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "sey-coffee": {
+   "roast": [
+    "Light"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "abracadabra-coffee": {
+   "roast": [
+    "Light"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "go-get-em-tiger": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "heart-coffee-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "madcap-coffee": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "metric-coffee": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "oddly-correct": {
+   "roast": [
+    "Light"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "passenger-coffee": {
+   "roast": [
+    "Light"
+   ],
+   "families": [],
+   "source": "description"
+  },
+  "sightglass-coffee": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [],
+   "source": "description"
+  }
+ }
+}

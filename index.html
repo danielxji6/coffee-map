@@ -39,6 +39,8 @@
               <select id="filter-state" aria-label="State"><option value="">All states</option></select>
               <select id="filter-award" aria-label="Award"><option value="">Any award</option></select>
               <select id="filter-origin" aria-label="Origin"><option value="">Any origin</option></select>
+              <select id="filter-roast" aria-label="Roast"><option value="">Any roast</option><option>Light</option><option>Medium</option><option>Dark</option></select>
+              <select id="filter-flavor" aria-label="Flavor"><option value="">Any flavor</option></select>
             </div>
             <select id="filter-ship" aria-label="Free shipping">
               <option value="">Any shipping</option>
@@ -48,6 +50,7 @@
             </select>
             <label class="check"><input id="filter-sub" type="checkbox"> Has a subscription</label>
             <label class="check"><input id="filter-untried" type="checkbox"> Only roasters I haven't tried</label>
+            <label class="check"><input id="filter-taste" type="checkbox"> Matches my taste <span class="note" id="taste-hint"></span></label>
             <label class="check"><input id="filter-view" type="checkbox"> Only what's in the map view</label>
             <label class="check"><input id="filter-hideflag" type="checkbox" checked> Hide roasters I flagged</label>
             <button type="button" id="clear-filters" class="link">Clear filters</button>
@@ -80,6 +83,11 @@
             <option value="delivered">Lowest price for 1 bag delivered</option>
           </select>
           <label class="check"><input id="top-untried" type="checkbox"> Roasters I haven't tried</label>
+        </div>
+        <div class="sortrow">
+          <select id="top-roast" aria-label="Roast"><option value="">Any roast</option><option>Light</option><option>Medium</option><option>Dark</option></select>
+          <select id="top-flavor" aria-label="Flavor"><option value="">Any flavor</option></select>
+          <label class="check"><input id="top-taste" type="checkbox"> My taste</label>
         </div>
         <ul id="top-list" class="list"></ul>
       </section>

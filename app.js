@@ -7,6 +7,19 @@
   const DATA_URL = 'data/roasters.json';
   const TOP_URL = 'data/top-coffees.json';
   const SHIP_URL = 'data/shipping.json';
+  const STYLE_URL = 'data/styles.json';
+  // Same flavor families as scripts/flavors.py, used to read your own tasting notes.
+  const FAMILIES = {"Fruity": ["berry", "berries", "cherry", "citrus", "orange", "lemon", "lime", "grapefruit", "tangerine", "mandarin", "peach", "apricot", "plum", "mango", "pineapple", "passion", "tropical", "papaya", "grape", "apple", "pear", "lychee", "raisin", "currant", "pomegranate", "guava", "melon", "nectarine", "kumquat", "fruit", "date", "fig", "cranberry", "yuzu", "persimmon", "banana", "coconut", "kiwi", "tamarind", "zest"], "Floral": ["jasmine", "rose", "lavender", "honeysuckle", "lilac", "magnolia", "hibiscus", "floral", "blossom", "gardenia", "freesia", "violet", "bergamot", "lily", "narcissus", "orchid", "frangipani", "geranium", "neroli", "wisteria", "verbena"], "Chocolate": ["chocolate", "cocoa", "cacao", "mocha", "fudge", "brownie"], "Caramel & nutty": ["caramel", "toffee", "honey", "molasses", "brown sugar", "maple", "butterscotch", "nougat", "almond", "hazelnut", "walnut", "nutty", "nuts", "pecan", "marzipan", "praline", "vanilla", "sugar", "syrup", "baking", "graham", "malt", "pastry", "biscuit", "cookie", "panela", "pistachio", "chestnut", "macadamia", "halvah", "honeycomb", "sugarcane", "cane"], "Spice": ["cinnamon", "clove", "ginger", "nutmeg", "cardamom", "pepper", "anise", "spice", "allspice", "baking spice", "saffron"], "Boozy": ["wine", "winey", "rum", "whiskey", "brandy", "liqueur", "champagne", "sherry", "bourbon barrel", "cognac", "sake", "boozy"], "Woody & earthy": ["cedar", "sandalwood", "tobacco", "oak", "wood", "earthy", "smoky", "smoke", "leather", "incense", "spruce", "myrrh"]};
+  const FAMILY_ICON = { Fruity: '🍓', Floral: '🌸', Chocolate: '🍫', 'Caramel & nutty': '🌰', Spice: '🌶️', Boozy: '🍷', 'Woody & earthy': '🌲' };
+  function familiesOf(text) {
+    const t = ' ' + String(text || '').toLowerCase() + ' ';
+    return Object.keys(FAMILIES).filter((f) => FAMILIES[f].some((w) => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(t)));
+  }
+  function flavHtml(roasts, fams) {
+    const r = (roasts || []).map((x) => `<span class="roast">${esc(x)}</span>`).join('');
+    const f = (fams || []).map((x) => `<span>${FAMILY_ICON[x] || ''} ${esc(x)}</span>`).join('');
+    return r || f ? `<div class="flav">${r}${f}</div>` : '';
+  }
   const KEYS = { log: 'coffee-map.log.v1', wish: 'coffee-map.wish.v1', flags: 'coffee-map.flags.v1', ui: 'coffee-map.ui.v1' };
   const PAGE = 60;
   const FLAG_REASONS = { 'not-roaster': 'Not a roaster', closed: 'Closed', location: 'Wrong location', info: 'Wrong info' };
@@ -217,6 +230,9 @@
     const og = $('filter-origin').value;
     const sub = $('filter-sub').checked;
     const shipMax = $('filter-ship').value;
+    const roastF = $('filter-roast').value;
+    const flavF = $('filter-flavor').value;
+    const tasteF = $('filter-taste').checked && taste.families.length;
     const untried = $('filter-untried').checked;
     const hideFlag = $('filter-hideflag').checked;
     const out = roasters.filter((r) => {
@@ -226,6 +242,9 @@
       if (aw && !r.awards.some((a) => a.award === aw)) return false;
       if (og && !r.origins.includes(og)) return false;
       if (sub && r.subscription !== 'yes') return false;
+      if (roastF && !(r.style && r.style.roast.includes(roastF))) return false;
+      if (flavF && !(r.style && r.style.families.includes(flavF))) return false;
+      if (tasteF && !matchesTaste(r.style)) return false;
       if (shipMax !== '' && !(r.ship && r.ship.free_shipping_over != null && r.ship.free_shipping_over <= Number(shipMax))) return false;
       if (untried && tried(r)) return false;
       if (hideFlag && flags[r.id] && r.id !== selectedId) return false;
@@ -244,8 +263,8 @@
   }
 
   function activeFilterCount() {
-    return ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship'].filter((id) => $(id).value).length
-      + ['filter-sub', 'filter-untried', 'filter-view'].filter((id) => $(id).checked).length;
+    return ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-flavor'].filter((id) => $(id).value).length
+      + ['filter-sub', 'filter-untried', 'filter-view', 'filter-taste'].filter((id) => $(id).checked).length;
   }
 
   // ---------- Cards ----------
@@ -271,6 +290,7 @@
       ${r.bestScore ? `<div><span class="score-badge">☕ ${r.bestScore} pts on Coffee Review${r.reviews.length > 1 ? ` · ${r.reviews.length} coffees` : ''}</span></div>` : ''}
       ${!r.topAward && !r.bestScore && r.mentions.length ? `<div class="mention">📰 ${esc(r.mentions[0])}${r.mentions.length > 1 ? ` +${r.mentions.length - 1}` : ''}</div>` : ''}
       ${r.focusText ? `<div>${esc(r.focusText)}</div>` : ''}
+      ${r.style ? flavHtml(r.style.roast, r.style.families) : ''}
       ${tags ? `<div>${tags}</div>` : ''}
       ${sel ? detailHtml(r) : ''}
     </li>`;
@@ -287,9 +307,11 @@
           <div class="a-meta">${esc(a.award)} ${esc(a.year || '')}${a.item ? ` · ${esc(a.item)}` : ''}</div></li>`).join('')}</ul>` : ''}
       ${r.reviews.length ? `<h4>Coffee Review scores</h4><ul class="awards">${r.reviews.map((c) => `<li>
           <div class="a-title">${c.score} pts · ${esc(c.coffee)}</div>
+          ${c.notes && c.notes.length ? `<div class="tnotes">${esc(c.roast_level || '')}${c.roast_level ? ' · ' : ''}${esc(c.notes.join(', '))}</div>` : ''}
           <div class="a-meta">${esc(c.price)}${c.per_oz ? ` (${money(c.per_oz)}/oz)` : ''} · ${esc(c.date)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">Review ↗</a></div></li>`).join('')}</ul>` : ''}
       ${r.mentions.length ? `<h4>Press mentions</h4><ul>${r.mentions.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
       ${r.offerings ? `<h4>Beans</h4><p>${esc(r.offerings)}</p>` : ''}
+      ${r.style && r.style.source === 'description' ? '<p class="fine">Roast style is read from the roaster\'s description, not from a tasting.</p>' : ''}
       ${r.origins.length ? `<h4>Origins</h4><div class="chips">${r.origins.map((o) => `<span class="chip">${esc(o)}</span>`).join('')}</div>` : ''}
       ${r.ship ? `<h4>Ordering</h4>
         ${shipText(r.ship) ? `<p>🚚 ${esc(shipText(r.ship))}${r.ship.flat_shipping != null && r.ship.free_shipping_over ? `, otherwise ${dollars(r.ship.flat_shipping)}` : ''}</p>` : ''}
@@ -352,6 +374,7 @@
 
   function renderAll() {
     refreshTried();
+    computeTaste();
     renderRoasters();
     renderWish();
     renderTop();
@@ -363,7 +386,13 @@
   function renderTop() {
     const untried = $('top-untried').checked;
     const s = $('top-sort').value;
-    let list = topCoffees.filter((c) => !untried || !(c.roaster_id && byId.has(c.roaster_id) && tried(byId.get(c.roaster_id))));
+    const tr = $('top-roast').value;
+    const tf = $('top-flavor').value;
+    const tt = $('top-taste').checked && taste.families.length;
+    let list = topCoffees.filter((c) => !untried || !(c.roaster_id && byId.has(c.roaster_id) && tried(byId.get(c.roaster_id))))
+      .filter((c) => !tr || c.roast === tr)
+      .filter((c) => !tf || (c.families || []).includes(tf))
+      .filter((c) => !tt || matchesTaste({ roast: c.roast ? [c.roast] : [], families: c.families || [] }));
     const big = 1e9;
     const delivered = (c) => {
       const r = c.roaster_id && byId.get(c.roaster_id);
@@ -386,6 +415,8 @@
         <div class="body">
           <h3>${esc(c.coffee)}</h3>
           ${r ? `<button type="button" class="roaster-link" data-act="roaster">${esc(r.name)}</button> <span class="meta">${esc(r.city)}, ${esc(r.state)}</span>` : `<span class="meta">${esc(c.roaster)}</span>`}
+          ${c.notes && c.notes.length ? `<div class="tnotes">${esc(c.notes.join(', '))}</div>` : ''}
+          ${flavHtml(c.roast_level ? [c.roast_level] : [], c.families)}
           <div class="meta">${esc(c.price)}${c.per_oz ? ` · ${money(c.per_oz)}/oz` : ''} · ${esc(c.date)} ${value ? '<span class="value-tag">Good value</span>' : ''}${r && tried(r) ? ' <span class="tag tried">Bought before</span>' : ''}</div>
           <div class="ship-tag">🚚 ${r && r.ship && deliveredText(c.price_usd, r.ship) ? esc(deliveredText(c.price_usd, r.ship)) : 'Shipping cost unknown'}</div>
           <div class="btns">
@@ -399,6 +430,34 @@
   }
   $('top-sort').addEventListener('change', renderTop);
   $('top-untried').addEventListener('change', renderTop);
+  ['top-roast', 'top-flavor', 'top-taste'].forEach((id) => $(id).addEventListener('change', renderTop));
+
+  // ---------- Your taste ----------
+  // Built from bags you rated 4★ or 5★: their roast, plus flavor families from your notes,
+  // the bean name, and Coffee Review's notes when the bean is one of the top coffees.
+  let taste = { families: [], roast: [], count: 0 };
+  function computeTaste() {
+    const fam = new Map();
+    const roast = new Map();
+    const liked = log.filter((e) => Number(e.rating) >= 4);
+    liked.forEach((e) => {
+      const cr = topCoffees.find((c) => norm(c.coffee) === norm(e.bean));
+      const fs = new Set([...familiesOf(`${e.notes || ''} ${e.bean || ''}`), ...((cr && cr.families) || [])]);
+      fs.forEach((f) => fam.set(f, (fam.get(f) || 0) + 1));
+      const rb = e.roast || (cr && cr.roast);
+      if (rb) roast.set(rb, (roast.get(rb) || 0) + 1);
+    });
+    const top = (m, n) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map((x) => x[0]);
+    taste = { families: top(fam, 2), roast: top(roast, 1), count: liked.length };
+    const hint = taste.families.length ? `(${[...taste.roast, ...taste.families].join(', ')})` : '(rate bags 4★+ with tasting notes first)';
+    $('taste-hint').textContent = hint;
+  }
+  function matchesTaste(style) {
+    if (!style || !taste.families.length) return false;
+    const famOk = taste.families.some((f) => style.families.includes(f));
+    const roastOk = !taste.roast.length || !style.roast.length || style.roast.some((x) => taste.roast.includes(x));
+    return famOk && roastOk;
+  }
   $('top-list').addEventListener('click', (ev) => {
     const btn = ev.target.closest('[data-act]');
     if (!btn) return;
@@ -488,12 +547,12 @@
   const onFilter = () => { shown = PAGE; saveUi(); renderRoasters(); };
   let searchTimer;
   $('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(onFilter, 150); });
-  ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-sub', 'filter-untried', 'filter-view', 'filter-hideflag', 'sort']
+  ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-flavor', 'filter-taste', 'filter-sub', 'filter-untried', 'filter-view', 'filter-hideflag', 'sort']
     .forEach((id) => $(id).addEventListener('change', onFilter));
   document.querySelectorAll('input[name=scope]').forEach((el) => el.addEventListener('change', onFilter));
   $('clear-filters').addEventListener('click', () => {
-    ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship'].forEach((id) => { $(id).value = ''; });
-    ['filter-sub', 'filter-untried', 'filter-view'].forEach((id) => { $(id).checked = false; });
+    ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-flavor'].forEach((id) => { $(id).value = ''; });
+    ['filter-sub', 'filter-untried', 'filter-view', 'filter-taste'].forEach((id) => { $(id).checked = false; });
     onFilter();
   });
   $('more-btn').addEventListener('click', () => { shown += PAGE; renderList(); });
@@ -654,6 +713,10 @@
         <div class="tile"><b>${money(spend)}</b><span>total spent${priced.length ? `, ${money(spend / priced.length)} per bag` : ''}</span></div>
         <div class="tile"><b>${avg ? avg.toFixed(1) + ' ★' : '–'}</b><span>average rating</span></div>
       </div>`;
+    if (taste.families.length) {
+      html += `<h3 class="sub">Your taste</h3><p>From ${taste.count} bag${taste.count > 1 ? 's' : ''} you rated 4★ or higher:</p>${flavHtml(taste.roast, taste.families)}
+        <p class="note">Use "Matches my taste" in Filters or "My taste" in Top coffees to find more like these.</p>`;
+    }
     if (!log.length) {
       html += '<p class="note">Log a few bags to see your favorite origins, roasters and spending here.</p>';
     } else {
@@ -730,8 +793,9 @@
   renderStats();
 
   const getJson = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
-  Promise.all([getJson(DATA_URL), getJson(TOP_URL).catch(() => ({ coffees: [] })), getJson(SHIP_URL).catch(() => ({ roasters: {} }))])
-    .then(([data, top, ship]) => {
+  Promise.all([getJson(DATA_URL), getJson(TOP_URL).catch(() => ({ coffees: [] })), getJson(SHIP_URL).catch(() => ({ roasters: {} })), getJson(STYLE_URL).catch(() => ({ roasters: {} }))])
+    .then(([data, top, ship, styles]) => {
+      const styleBy = (styles && styles.roasters) || {};
       const shipBy = (ship && ship.roasters) || {};
       topCoffees = top.coffees || [];
       const reviewsBy = new Map();
@@ -739,6 +803,7 @@
       roasters = (Array.isArray(data) ? data : data.roasters || [])
         .map((r) => (reviewsBy.has(r.id) ? { ...r, reviews: reviewsBy.get(r.id).slice().sort((a, b) => b.score - a.score) } : r))
         .map((r) => (shipBy[r.id] ? { ...r, ship: { ...shipBy[r.id], checked: ship.checked } } : r))
+        .map((r) => (styleBy[r.id] ? { ...r, style: styleBy[r.id] } : r))
         .map(normalize);
       byId = new Map(roasters.map((r) => [r.id, r]));
       fillSelect('filter-region', [...new Set(roasters.map((r) => r.region).filter(Boolean))].sort(), 'All regions');
@@ -746,6 +811,8 @@
       fillSelect('filter-award', [...new Set(roasters.flatMap((r) => r.awards.map((a) => a.award)))].sort(), 'Any award');
       const origins = [...new Set(roasters.flatMap((r) => r.origins))].filter((o) => o && o !== 'Unknown').sort();
       fillSelect('filter-origin', origins, 'Any origin');
+      fillSelect('filter-flavor', Object.keys(FAMILIES), 'Any flavor');
+      fillSelect('top-flavor', Object.keys(FAMILIES), 'Any flavor');
       $('origin-names').innerHTML = origins.map((o) => `<option value="${esc(o)}">`).join('');
       $('roaster-names').innerHTML = roasters.map((r) => `<option value="${esc(r.name)}">${esc(r.city)}, ${esc(r.state)}</option>`).join('');
       if (ui.scope) { const el = document.querySelector(`input[name=scope][value="${ui.scope}"]`); if (el) el.checked = true; }

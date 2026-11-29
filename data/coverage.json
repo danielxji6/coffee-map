@@ -1,18 +1,6 @@
 {
  "areas": [
   {
-   "area": "Northern California",
-   "state": "CA",
-   "lat_range": [
-    36.5,
-    42.1
-   ],
-   "date": "2026-11-29",
-   "roasters": 260,
-   "added_this_pass": 62,
-   "status": "pass 1 done"
-  },
-  {
    "area": "Southern California",
    "state": "CA",
    "lat_range": [
@@ -34,6 +22,54 @@
    "date": "2026-11-29",
    "roasters": 26,
    "added_this_pass": 11,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Northern California",
+   "state": "CA",
+   "lat_range": [
+    36.5,
+    42.1
+   ],
+   "date": "2026-11-29",
+   "roasters": 264,
+   "added_this_pass": 66,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Reno-Tahoe, NV",
+   "state": "NV",
+   "lat_range": [
+    38.7,
+    40.0
+   ],
+   "date": "2026-11-29",
+   "roasters": 26,
+   "added_this_pass": 8,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Portland, OR",
+   "state": "OR",
+   "lat_range": [
+    45.2,
+    45.8
+   ],
+   "date": "2026-11-29",
+   "roasters": 93,
+   "added_this_pass": 32,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Vancouver, WA",
+   "state": "WA",
+   "lat_range": [
+    45.5,
+    45.9
+   ],
+   "date": "2026-11-29",
+   "roasters": 10,
+   "added_this_pass": 3,
    "status": "pass 1 done"
   }
  ]

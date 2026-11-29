@@ -6,10 +6,11 @@ Usage: python3 scripts/build_top.py
 """
 import json, re, unicodedata
 
-NON_US = {"El Gran Café", "El Gran Cafe"}
+NON_US = {"El Gran Café", "El Gran Cafe", "DeerFriend Coffee Company", "Euphora Coffee"}  # Guatemala, Taiwan
 ALIASES = {  # Coffee Review name -> roaster id in the database
     "Roadmap CoffeeWorks": "roadmap-coffeeworks-roastery-tasting-room-and-drive-thru",
     "Topeca Coffee": "topeca-coffee-roastery",
+    "Indaba Coffee Roasters": "indaba-coffee-roasters",
 }
 
 def key(s):
@@ -49,6 +50,6 @@ for line in open("data/top-coffees.src.jsonl"):
     if not rid:
         print("no roaster match:", c["roaster"])
 out.sort(key=lambda x: -x["score"])
-json.dump({"source": "Coffee Review (coffeereview.com), reviews Sep-Nov 2026", "updated": "2026-11-29", "coffees": out},
+json.dump({"source": "Coffee Review (coffeereview.com), US roasters, reviews Jul 2025 - Nov 2026", "updated": "2026-11-29", "coffees": out},
           open("data/top-coffees.json", "w"), indent=1, ensure_ascii=False)
 print(len(out), "coffees")

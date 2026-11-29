@@ -1,0 +1,252 @@
+{
+ "sources": [
+  "https://goodfoodfdn.org/awards/winners/2026/coffee/"
+ ],
+ "remove": [
+  {
+   "id": "boxcar-coffee-roasters",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "crimson-cup-coffee-tea",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "driftaway-coffee",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "drink-coffee-do-stuff",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "equator-coffees",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "evermore-coffee-roasters",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "keia-martyns-coffee",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "linea-caffe",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "little-waves-coffee-roasters",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "magnolia-coffee",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "mikava",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "noble-coyote-coffee-roasters",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  },
+  {
+   "id": "partners-coffee",
+   "award": "Good Food Awards",
+   "year": 2026,
+   "rank": "finalist"
+  }
+ ],
+ "add": [
+  {
+   "id": "boxcar-coffee-roasters",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Ethiopia - Chelbesa Danche"
+   }
+  },
+  {
+   "id": "crimson-cup-coffee-tea",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Wayfarer Blend"
+   }
+  },
+  {
+   "id": "crimson-cup-coffee-tea",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Loud Mouth Blend"
+   }
+  },
+  {
+   "id": "driftaway-coffee",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Ethiopia Layo Teraga"
+   }
+  },
+  {
+   "id": "drink-coffee-do-stuff",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Ethiopia Yirgacheffe Banko Chelchele SuperNatural"
+   }
+  },
+  {
+   "id": "equator-coffees",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Colombia Las Flores Thermal Shock Pink Bourbon"
+   }
+  },
+  {
+   "id": "evermore-coffee-roasters",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Rwanda Butare Bagaragaza Deo"
+   }
+  },
+  {
+   "id": "keia-martyns-coffee",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Ethiopia Guji Shakiso Gigesa Natural"
+   }
+  },
+  {
+   "id": "linea-caffe",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Organic Ethiopia Gotiti Yirgacheffe Reserve"
+   }
+  },
+  {
+   "id": "little-waves-coffee-roasters",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Rio Dulce Gesha, Cafe 1959, Colombia"
+   }
+  },
+  {
+   "id": "magnolia-coffee",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Las Lajas Double Diamond Anaerobic Natural"
+   }
+  },
+  {
+   "id": "magnolia-coffee",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Ethiopia Gera Estate Anaerobic Natural"
+   }
+  },
+  {
+   "id": "mikava",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Gesha Marsella"
+   }
+  },
+  {
+   "id": "noble-coyote-coffee-roasters",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Ethiopia Guji Kayon Mountain Natural Process Organic"
+   }
+  },
+  {
+   "id": "partners-coffee",
+   "award": {
+    "award": "Good Food Awards",
+    "year": 2026,
+    "category": "Coffee",
+    "rank": "winner",
+    "region": "US",
+    "item": "Suke Quto"
+   }
+  }
+ ]
+}

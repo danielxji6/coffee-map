@@ -11,14 +11,27 @@ KEEP = ["id", "name", "city", "state", "region", "lat", "lng", "website", "focus
 
 src, dst = sys.argv[1], sys.argv[2]
 data = json.load(open(src))
+import os
 try:  # hand-added roasters (e.g. from Coffee Review) that the database is missing
     import os
     extra = json.load(open(os.path.join(os.path.dirname(dst), "extra-roasters.json")))["roasters"]
 except FileNotFoundError:
     extra = []
 known = {r["id"] for r in data["roasters"]}
+try:  # award corrections/additions built by scripts/build_awards.py
+    updates = json.load(open(os.path.join(os.path.dirname(dst), "award-updates.json")))
+except FileNotFoundError:
+    updates = {"remove": [], "add": []}
+
+def apply_awards(r):
+    awards = [a for a in (r.get("awards") or []) if not any(
+        u["id"] == r["id"] and a.get("award") == u["award"] and a.get("year") == u["year"] and a.get("rank") == u["rank"]
+        for u in updates["remove"])]
+    awards += [u["award"] for u in updates["add"] if u["id"] == r["id"]]
+    r = dict(r, awards=awards, award_count=len(awards))
+    return r
 out = []
-for r in data["roasters"] + [e for e in extra if e["id"] not in known]:
+for r in [apply_awards(x) for x in data["roasters"] + [e for e in extra if e["id"] not in known]]:
     s = {}
     for k in KEEP:
         v = r.get(k)

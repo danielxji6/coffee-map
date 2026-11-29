@@ -74,12 +74,13 @@
   // "2025 Global Coffee Awards: #1 Overall (best roaster in region), US & Canada"
   function awardLabel(a) {
     const where = a.region && a.region !== 'US' && a.region !== 'World' ? `, ${a.region}` : '';
-    const cat = a.category ? ` ${a.category}` : '';
-    return `${a.year || ''} ${a.award}: ${rankText(a)}${cat}${where}`.trim();
+    const cat = a.category && a.category !== 'Coffee' ? ` ${a.category}` : '';
+    const item = !cat && a.item ? ` · ${a.item}` : '';
+    return `${a.year || ''} ${a.award}: ${rankText(a)}${cat}${where}${item}`.trim();
   }
   function awardTitle(a) {
     const where = a.region && a.region !== 'US' && a.region !== 'World' ? ` (${a.region})` : '';
-    return `${rankText(a)}${a.category ? ' · ' + a.category : ''}${where}`;
+    return `${rankText(a)}${a.category && a.category !== 'Coffee' ? ' · ' + a.category : ''}${where}`;
   }
 
   // ---------- Normalize data ----------

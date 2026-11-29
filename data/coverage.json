@@ -167,6 +167,82 @@
    "roasters": 2,
    "added_this_pass": 1,
    "status": "pass 1 done"
+  },
+  {
+   "area": "Albuquerque-Santa Fe, NM",
+   "state": "NM",
+   "lat_range": [
+    34.9,
+    35.8
+   ],
+   "date": "2026-11-29",
+   "roasters": 20,
+   "added_this_pass": 9,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Austin, TX",
+   "state": "TX",
+   "lat_range": [
+    30.0,
+    30.75
+   ],
+   "lng_range": [
+    -98.2,
+    -97.4
+   ],
+   "date": "2026-11-29",
+   "roasters": 43,
+   "added_this_pass": 18,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "San Antonio, TX",
+   "state": "TX",
+   "lat_range": [
+    29.2,
+    29.8
+   ],
+   "lng_range": [
+    -98.9,
+    -98.2
+   ],
+   "date": "2026-11-29",
+   "roasters": 33,
+   "added_this_pass": 21,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Dallas-Fort Worth, TX",
+   "state": "TX",
+   "lat_range": [
+    32.5,
+    33.3
+   ],
+   "lng_range": [
+    -97.6,
+    -96.5
+   ],
+   "date": "2026-11-29",
+   "roasters": 63,
+   "added_this_pass": 16,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Houston, TX",
+   "state": "TX",
+   "lat_range": [
+    29.4,
+    30.2
+   ],
+   "lng_range": [
+    -95.9,
+    -95.0
+   ],
+   "date": "2026-11-29",
+   "roasters": 52,
+   "added_this_pass": 8,
+   "status": "pass 1 done"
   }
  ]
 }

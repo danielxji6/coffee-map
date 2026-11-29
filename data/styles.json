@@ -22,24 +22,16 @@
    "families": [
     "Fruity",
     "Floral",
-    "Caramel & nutty"
+    "Caramel & nutty",
+    "Spice",
+    "Chocolate"
    ],
    "source": "Coffee Review"
   },
   "paradise-roasters": {
    "roast": [
-    "Light"
-   ],
-   "families": [
-    "Fruity",
-    "Floral",
-    "Caramel & nutty"
-   ],
-   "source": "Coffee Review"
-  },
-  "bear-lake-coffee": {
-   "roast": [
-    "Light"
+    "Light",
+    "Medium"
    ],
    "families": [
     "Fruity",
@@ -50,6 +42,58 @@
    "source": "Coffee Review"
   },
   "jbc-coffee-roasters": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty",
+    "Spice"
+   ],
+   "source": "Coffee Review"
+  },
+  "mostra-coffee": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty",
+    "Chocolate",
+    "Woody & earthy"
+   ],
+   "source": "Coffee Review"
+  },
+  "bear-lake-coffee": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty",
+    "Chocolate",
+    "Spice"
+   ],
+   "source": "Coffee Review"
+  },
+  "steel-oak-coffee": {
+   "roast": [
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate"
+   ],
+   "source": "Coffee Review"
+  },
+  "utopian-coffee": {
    "roast": [
     "Light",
     "Medium"
@@ -74,6 +118,18 @@
    ],
    "source": "Coffee Review"
   },
+  "corvus-coffee-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty",
+    "Spice"
+   ],
+   "source": "Coffee Review"
+  },
   "telluride-coffee-roasters": {
    "roast": [
     "Medium"
@@ -86,14 +142,43 @@
    ],
    "source": "Coffee Review"
   },
-  "northbound-coffee-roasters": {
+  "revel-coffee": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty",
+    "Spice"
+   ],
+   "source": "Coffee Review"
+  },
+  "palm-coffee-roasters": {
    "roast": [
     "Light"
    ],
    "families": [
     "Fruity",
     "Floral",
-    "Caramel & nutty"
+    "Caramel & nutty",
+    "Chocolate"
+   ],
+   "source": "Coffee Review"
+  },
+  "northbound-coffee-roasters": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty",
+    "Chocolate"
    ],
    "source": "Coffee Review"
   },
@@ -121,14 +206,16 @@
   },
   "rusty-dog-coffee": {
    "roast": [
-    "Light"
+    "Light",
+    "Medium"
    ],
    "families": [
     "Fruity",
     "Floral",
     "Chocolate",
     "Caramel & nutty",
-    "Spice"
+    "Spice",
+    "Woody & earthy"
    ],
    "source": "Coffee Review"
   },
@@ -146,6 +233,7 @@
   },
   "drink-coffee-do-stuff": {
    "roast": [
+    "Light",
     "Medium"
    ],
    "families": [
@@ -156,26 +244,17 @@
    ],
    "source": "Coffee Review"
   },
-  "utopian-coffee": {
+  "jaunt-coffee-roasters": {
    "roast": [
-    "Medium"
-   ],
-   "families": [
-    "Fruity",
-    "Floral",
-    "Chocolate"
-   ],
-   "source": "Coffee Review"
-  },
-  "corvus-coffee-roasters": {
-   "roast": [
-    "Light"
+    "Light",
+    "Dark"
    ],
    "families": [
     "Fruity",
     "Floral",
     "Caramel & nutty",
-    "Spice"
+    "Spice",
+    "Chocolate"
    ],
    "source": "Coffee Review"
   },
@@ -213,6 +292,19 @@
    ],
    "source": "Coffee Review"
   },
+  "intuition-coffee": {
+   "roast": [
+    "Light",
+    "Medium"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
   "360f-coffee-roasters": {
    "roast": [
     "Light"
@@ -220,17 +312,7 @@
    "families": [
     "Fruity",
     "Floral",
-    "Caramel & nutty"
-   ],
-   "source": "Coffee Review"
-  },
-  "palm-coffee-roasters": {
-   "roast": [
-    "Light"
-   ],
-   "families": [
-    "Fruity",
-    "Floral",
+    "Caramel & nutty",
     "Chocolate"
    ],
    "source": "Coffee Review"
@@ -247,9 +329,33 @@
    ],
    "source": "Coffee Review"
   },
-  "intuition-coffee": {
+  "mystic-monk-coffee": {
    "roast": [
-    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [
+    "Fruity",
+    "Chocolate",
+    "Caramel & nutty",
+    "Spice"
+   ],
+   "source": "Coffee Review"
+  },
+  "indaba-coffee-roasters": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "magnolia-coffee": {
+   "roast": [
     "Medium"
    ],
    "families": [
@@ -274,39 +380,6 @@
    ],
    "source": "Coffee Review"
   },
-  "jaunt-coffee-roasters": {
-   "roast": [
-    "Dark"
-   ],
-   "families": [
-    "Fruity",
-    "Chocolate",
-    "Caramel & nutty"
-   ],
-   "source": "Coffee Review"
-  },
-  "revel-coffee": {
-   "roast": [
-    "Light"
-   ],
-   "families": [
-    "Chocolate",
-    "Caramel & nutty"
-   ],
-   "source": "Coffee Review"
-  },
-  "mystic-monk-coffee": {
-   "roast": [
-    "Dark"
-   ],
-   "families": [
-    "Fruity",
-    "Chocolate",
-    "Caramel & nutty",
-    "Spice"
-   ],
-   "source": "Coffee Review"
-  },
   "duluth-coffee-company": {
    "roast": [
     "Light"
@@ -318,13 +391,35 @@
    ],
    "source": "Coffee Review"
   },
-  "magnolia-coffee": {
+  "durango-coffee-company": {
    "roast": [
     "Medium"
    ],
    "families": [
     "Fruity",
     "Chocolate",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "elevator-coffee": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
+    "Caramel & nutty"
+   ],
+   "source": "Coffee Review"
+  },
+  "speedwell-coffee": {
+   "roast": [
+    "Light"
+   ],
+   "families": [
+    "Fruity",
+    "Floral",
     "Caramel & nutty"
    ],
    "source": "Coffee Review"

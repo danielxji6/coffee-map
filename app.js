@@ -10,7 +10,7 @@
   const STYLE_URL = 'data/styles.json';
   const COVERAGE_URL = 'data/coverage.json';
   // Same flavor families as scripts/flavors.py, used to read your own tasting notes.
-  const FAMILIES = {"Fruity": ["berry", "berries", "cherry", "citrus", "orange", "lemon", "lime", "grapefruit", "tangerine", "mandarin", "peach", "apricot", "plum", "mango", "pineapple", "passion", "tropical", "papaya", "grape", "apple", "pear", "lychee", "raisin", "currant", "pomegranate", "guava", "melon", "nectarine", "kumquat", "fruit", "date", "fig", "cranberry", "yuzu", "persimmon", "banana", "coconut", "kiwi", "tamarind", "zest"], "Floral": ["jasmine", "rose", "lavender", "honeysuckle", "lilac", "magnolia", "hibiscus", "floral", "blossom", "gardenia", "freesia", "violet", "bergamot", "lily", "narcissus", "orchid", "frangipani", "geranium", "neroli", "wisteria", "verbena"], "Chocolate": ["chocolate", "cocoa", "cacao", "mocha", "fudge", "brownie"], "Caramel & nutty": ["caramel", "toffee", "honey", "molasses", "brown sugar", "maple", "butterscotch", "nougat", "almond", "hazelnut", "walnut", "nutty", "nuts", "pecan", "marzipan", "praline", "vanilla", "sugar", "syrup", "baking", "graham", "malt", "pastry", "biscuit", "cookie", "panela", "pistachio", "chestnut", "macadamia", "halvah", "honeycomb", "sugarcane", "cane"], "Spice": ["cinnamon", "clove", "ginger", "nutmeg", "cardamom", "pepper", "anise", "spice", "allspice", "baking spice", "saffron"], "Boozy": ["wine", "winey", "rum", "whiskey", "brandy", "liqueur", "champagne", "sherry", "bourbon barrel", "cognac", "sake", "boozy"], "Woody & earthy": ["cedar", "sandalwood", "tobacco", "oak", "wood", "earthy", "smoky", "smoke", "leather", "incense", "spruce", "myrrh"]};
+  const FAMILIES = {"Fruity": ["berry", "berries", "cherry", "citrus", "orange", "lemon", "lime", "grapefruit", "tangerine", "mandarin", "peach", "apricot", "plum", "mango", "pineapple", "passion", "tropical", "papaya", "grape", "apple", "pear", "lychee", "raisin", "currant", "pomegranate", "guava", "melon", "nectarine", "kumquat", "fruit", "date", "fig", "cranberry", "yuzu", "persimmon", "banana", "coconut", "kiwi", "tamarind", "zest"], "Floral": ["jasmine", "rose", "lavender", "honeysuckle", "lilac", "magnolia", "hibiscus", "floral", "blossom", "gardenia", "freesia", "violet", "bergamot", "lily", "narcissus", "orchid", "frangipani", "geranium", "neroli", "wisteria", "verbena", "plumeria", "elderflower", "chamomile", "lemongrass"], "Chocolate": ["chocolate", "cocoa", "cacao", "mocha", "fudge", "brownie"], "Caramel & nutty": ["caramel", "toffee", "honey", "molasses", "brown sugar", "maple", "butterscotch", "nougat", "almond", "hazelnut", "walnut", "nutty", "nuts", "pecan", "marzipan", "praline", "vanilla", "sugar", "syrup", "baking", "graham", "malt", "pastry", "biscuit", "cookie", "panela", "pistachio", "chestnut", "macadamia", "halvah", "honeycomb", "sugarcane", "cane", "cashew", "brittle", "muscovado"], "Spice": ["cinnamon", "clove", "ginger", "nutmeg", "cardamom", "pepper", "anise", "spice", "allspice", "baking spice", "saffron", "turmeric", "coriander", "thyme", "basil"], "Boozy": ["wine", "winey", "rum", "whiskey", "brandy", "liqueur", "champagne", "sherry", "bourbon barrel", "cognac", "sake", "boozy"], "Woody & earthy": ["cedar", "sandalwood", "tobacco", "oak", "wood", "earthy", "smoky", "smoke", "leather", "incense", "spruce", "myrrh"]};
   const FAMILY_ICON = { Fruity: '🍓', Floral: '🌸', Chocolate: '🍫', 'Caramel & nutty': '🌰', Spice: '🌶️', Boozy: '🍷', 'Woody & earthy': '🌲' };
   function familiesOf(text) {
     const t = ' ' + String(text || '').toLowerCase() + ' ';
@@ -100,7 +100,11 @@
   // ---------- Normalize data ----------
   function normalize(r, i) {
     const awards = (r.awards || []).slice().sort((a, b) => awardScore(b) - awardScore(a));
-    const mentions = r.mentions || (r.citations && !r.awards ? r.citations.map((c) => (typeof c === 'string' ? c : c.source)) : []);
+    let mentions = r.mentions || (r.citations && !r.awards ? r.citations.map((c) => (typeof c === 'string' ? c : c.source)) : []);
+    // Records from the area-by-area search carry the local sources they were found in
+    // (e.g. "wweek", "kqed"). Those say where we found it, not that a critic picked it.
+    let foundIn = [];
+    if (r.source === 'area-list' || r.source === 'overture') { foundIn = mentions; mentions = []; }
     const out = {
       ...r,
       id: r.id || `r${i}`,
@@ -109,10 +113,11 @@
       awards,
       award_count: awards.length,
       mentions,
+      foundIn,
       topAward: awards[0] || null,
       latestYear: awards.reduce((m, a) => Math.max(m, a.year || 0), 0),
       subscription: r.subscription && r.subscription !== 'unknown' ? r.subscription : (r.ship && r.ship.subscription === true ? 'yes' : r.ship && r.ship.subscription === false ? 'no' : 'unknown'),
-      pick: awards.length > 0 || mentions.length > 0 || r.source === 'research' || (r.reviews || []).length > 0,
+      pick: awards.length > 0 || mentions.length > 0 || r.source === 'research' || r.source === 'press+overture' || (r.reviews || []).length > 0,
       reviews: r.reviews || [],
       bestScore: (r.reviews || []).reduce((m, c) => Math.max(m, c.score), 0),
     };
@@ -321,6 +326,7 @@
         ${r.ship.source_url ? `<p class="fine">From <a href="${esc(r.ship.source_url)}" target="_blank" rel="noopener">their site</a>, checked ${esc(r.ship.checked || '')}. Prices change, so confirm at checkout.</p>` : ''}`
         : r.subscription !== 'unknown' ? `<h4>Subscription</h4><p>${r.subscription === 'yes' ? 'Yes' : 'No'}</p>` : ''}
       ${r.location_note ? `<p class="fine">${esc(r.location_note)}</p>` : ''}
+      ${r.foundIn && r.foundIn.length ? `<p class="fine">Found in: ${esc(r.foundIn.join(', '))}</p>` : ''}
       <div class="actions">
         ${r.website ? `<a href="${esc(r.website)}" target="_blank" rel="noopener"><button type="button">Shop beans ↗</button></a>` : ''}
         <button type="button" class="primary" data-log="${esc(r.id)}">Log a bag</button>

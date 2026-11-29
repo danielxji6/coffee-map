@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee Map</title>
+  <meta name="description" content="A map of US coffee roasters, plus a personal log of the beans you bought.">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Coffee Map</h1>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="roasters" role="tab">Roasters</button>
+      <button class="tab" data-tab="log" role="tab">My beans <span id="log-count" class="pill">0</span></button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section id="panel-roasters" class="panel">
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search roaster, city, bean…" aria-label="Search">
+          <div class="filter-row">
+            <select id="filter-state" aria-label="State"><option value="">All states</option></select>
+            <select id="filter-origin" aria-label="Origin"><option value="">Any origin</option></select>
+          </div>
+          <div class="filter-row">
+            <select id="sort" aria-label="Sort">
+              <option value="cited">Most cited first</option>
+              <option value="name">A to Z</option>
+              <option value="state">By state</option>
+            </select>
+            <span class="note" id="result-count"></span>
+          </div>
+          <label class="check"><input id="filter-sub" type="checkbox"> Has a subscription</label>
+          <label class="check"><input id="filter-untried" type="checkbox"> Only roasters I haven't tried</label>
+        </div>
+        <p id="data-note" class="note" hidden></p>
+        <ul id="roaster-list" class="list"></ul>
+      </section>
+
+      <section id="panel-log" class="panel" hidden>
+        <form id="log-form" class="log-form">
+          <h2 id="log-form-title">Log a bag</h2>
+          <input type="hidden" id="log-id">
+          <label>Roaster
+            <input id="log-roaster" list="roaster-names" required placeholder="Pick or type a roaster">
+            <datalist id="roaster-names"></datalist>
+          </label>
+          <label>Bean
+            <input id="log-bean" required placeholder="e.g. Ethiopia Guji">
+          </label>
+          <div class="grid2">
+            <label>Date bought <input id="log-date" type="date"></label>
+            <label>Price ($) <input id="log-price" type="number" min="0" step="0.01"></label>
+            <label>Bag size <input id="log-size" placeholder="12 oz"></label>
+            <label>Roast
+              <select id="log-roast"><option value=""></option><option>Light</option><option>Medium</option><option>Dark</option></select>
+            </label>
+          </div>
+          <label>Rating
+            <select id="log-rating">
+              <option value="">Not rated</option>
+              <option value="5">★★★★★ Loved it</option>
+              <option value="4">★★★★ Great</option>
+              <option value="3">★★★ Fine</option>
+              <option value="2">★★ Meh</option>
+              <option value="1">★ Wouldn't buy again</option>
+            </select>
+          </label>
+          <label>Notes <textarea id="log-notes" rows="2" placeholder="Tasting notes, brew method…"></textarea></label>
+          <div class="actions">
+            <button type="submit" class="primary" id="log-submit">Save</button>
+            <button type="button" id="log-cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <ul id="log-list" class="list"></ul>
+        <div class="io">
+          <button type="button" id="export-btn">Export log</button>
+          <label class="file-btn">Import log <input type="file" id="import-file" accept="application/json"></label>
+        </div>
+        <p class="note">Your log is saved only in this browser. Export it to back it up or move it to another device.</p>
+      </section>
+    </aside>
+
+    <div id="map" class="map" aria-label="Map of roasters"></div>
+  </main>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

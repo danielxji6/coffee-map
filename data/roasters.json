@@ -1,0 +1,1331 @@
+{
+  "generated": "2026-11-29",
+  "count": 56,
+  "notes": "lat/lng are approximate city centers. Fields in 'unverified' are from general knowledge and need checking against each roaster's site.",
+  "roasters": [
+    {
+      "id": "blue-bottle-coffee",
+      "name": "Blue Bottle Coffee",
+      "city": "Oakland",
+      "state": "CA",
+      "lat": 37.8044,
+      "lng": -122.2712,
+      "website": "https://bluebottlecoffee.com",
+      "focus": "Approachable specialty; large chain",
+      "offerings": "Blends, single-origin assortment, cold brew cans, instant",
+      "origins": [
+        "Ethiopia",
+        "Colombia",
+        "Guatemala",
+        "Honduras"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025",
+        "Gear Patrol 2022",
+        "America's Test Kitchen 2025 (Recommended)",
+        "Saveur (Best Value subscription)"
+      ],
+      "citation_count": 4,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "black-white-coffee-roasters",
+      "name": "Black & White Coffee Roasters",
+      "city": "Wake Forest",
+      "state": "NC",
+      "lat": 35.9799,
+      "lng": -78.5097,
+      "website": "https://blackwhiteroasters.com",
+      "focus": "Light, fruit-forward, experimental processing; founded by US Barista Champions",
+      "offerings": "The Classic, rotating single origins",
+      "origins": [
+        "Colombia",
+        "Ethiopia",
+        "Kenya",
+        "Ecuador"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Gear Patrol 2022",
+        "Saveur (Best Single-Origin subscription)",
+        "Wirecutter 2025 (per Craft Coffee summary)"
+      ],
+      "citation_count": 3,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "corvus-coffee-roasters",
+      "name": "Corvus Coffee Roasters",
+      "city": "Denver",
+      "state": "CO",
+      "lat": 39.7392,
+      "lng": -104.9903,
+      "website": "https://corvuscoffee.com",
+      "focus": "Light roast, rare and experimental lots",
+      "offerings": "Geshas, anaerobic and co-fermented single origins",
+      "origins": [
+        "Panama",
+        "Colombia",
+        "Ethiopia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Roast finalist 2026 and 2027",
+        "Good Food Awards 2026 finalist",
+        "Coffee Review Top 50 2025 (#33)"
+      ],
+      "citation_count": 3,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "counter-culture-coffee",
+      "name": "Counter Culture Coffee",
+      "city": "Durham",
+      "state": "NC",
+      "lat": 35.994,
+      "lng": -78.8986,
+      "website": "https://counterculturecoffee.com",
+      "focus": "Specialty, sustainability, broad range incl. organic and decaf",
+      "offerings": "Blends (Big Trouble, Hologram), Even Keel Half-Caff, single origins",
+      "origins": [
+        "Ethiopia",
+        "Kenya",
+        "Guatemala",
+        "Nicaragua",
+        "Colombia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025",
+        "Gear Patrol 2022",
+        "America's Test Kitchen 2025 (Highly Recommended subscription)"
+      ],
+      "citation_count": 3,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "driftaway-coffee",
+      "name": "Driftaway Coffee",
+      "city": "Brooklyn",
+      "state": "NY",
+      "lat": 40.6782,
+      "lng": -73.9442,
+      "website": "https://driftaway.coffee",
+      "focus": "Subscription-first, flavor-profile matching, price transparency",
+      "offerings": "Taste-profile subscriptions, single origins",
+      "origins": [
+        "Ethiopia",
+        "Colombia",
+        "Brazil",
+        "Guatemala"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Roast Macro Roaster of the Year 2026",
+        "Roast finalist 2025",
+        "Good Food Awards 2026 finalist"
+      ],
+      "citation_count": 3,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "equator-coffees",
+      "name": "Equator Coffees",
+      "city": "San Rafael",
+      "state": "CA",
+      "lat": 37.9735,
+      "lng": -122.5311,
+      "website": "https://equatorcoffees.com",
+      "focus": "Organic and Regenerative Organic Certified program; wide menu",
+      "offerings": "About 19 single origins, 8 decafs; experimental Pink Bourbon lots",
+      "origins": [
+        "Colombia",
+        "Ethiopia",
+        "Panama",
+        "Peru"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025",
+        "Gear Patrol 2022",
+        "Good Food Awards 2026 finalist"
+      ],
+      "citation_count": 3,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "intelligentsia",
+      "name": "Intelligentsia",
+      "city": "Chicago",
+      "state": "IL",
+      "lat": 41.8781,
+      "lng": -87.6298,
+      "website": "https://intelligentsia.com",
+      "focus": "Specialty; separate filter and espresso roast profiles",
+      "offerings": "Black Cat espresso, House Blend, single origins with farm info",
+      "origins": [
+        "Ethiopia",
+        "Colombia",
+        "Kenya",
+        "Guatemala"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025",
+        "Gear Patrol 2022",
+        "America's Test Kitchen 2025 (Recommended subscription)"
+      ],
+      "citation_count": 3,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "onyx-coffee-lab",
+      "name": "Onyx Coffee Lab",
+      "city": "Rogers",
+      "state": "AR",
+      "lat": 36.332,
+      "lng": -94.1185,
+      "website": "https://onyxcoffeelab.com",
+      "focus": "Specialty, competition-driven, price transparency",
+      "offerings": "Southern Weather and Monarch blends, rare single origins, Geshas",
+      "origins": [
+        "Colombia",
+        "Ethiopia",
+        "Kenya",
+        "Panama"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025",
+        "Gear Patrol 2022",
+        "Saveur (Best Specialty subscription)"
+      ],
+      "citation_count": 3,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "utopian-coffee",
+      "name": "Utopian Coffee",
+      "city": "Fort Wayne",
+      "state": "IN",
+      "lat": 41.0793,
+      "lng": -85.1394,
+      "website": "https://utopiancoffee.com",
+      "focus": "Regenerative Organic Certified; light microlots to dark",
+      "offerings": "Geshas, ROC coffees, blends",
+      "origins": [
+        "Ecuador",
+        "Peru",
+        "Colombia",
+        "Ethiopia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Roast Macro Roaster of the Year 2027",
+        "Roast finalist 2025",
+        "Coffee Review Top 50 2025 (#8 and #27)"
+      ],
+      "citation_count": 3,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "verve-coffee-roasters",
+      "name": "Verve Coffee Roasters",
+      "city": "Santa Cruz",
+      "state": "CA",
+      "lat": 36.9741,
+      "lng": -122.0308,
+      "website": "https://vervecoffee.com",
+      "focus": "Specialty, direct trade, regenerative; solar roasting",
+      "offerings": "Streetlevel and Sermon blends, single origins, robust subscription",
+      "origins": [
+        "Ethiopia",
+        "Colombia",
+        "Guatemala",
+        "Kenya"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Roast Macro Roaster of the Year 2024",
+        "Chowhound 2025",
+        "Gear Patrol 2022"
+      ],
+      "citation_count": 3,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "crimson-cup-coffee-tea",
+      "name": "Crimson Cup Coffee & Tea",
+      "city": "Columbus",
+      "state": "OH",
+      "lat": 39.9612,
+      "lng": -82.9988,
+      "website": "https://crimsoncup.com",
+      "focus": "Specialty wholesale and retail",
+      "offerings": "Single origins and blends",
+      "origins": [
+        "Ethiopia",
+        "Guatemala"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Good Food Awards 2024 winner",
+        "Good Food Awards 2026 finalist"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "dessert-oasis-coffee-roasters",
+      "name": "Dessert Oasis Coffee Roasters",
+      "city": "Ferndale",
+      "state": "MI",
+      "lat": 42.4606,
+      "lng": -83.1346,
+      "website": "https://docrcoffee.com",
+      "focus": "Specialty, long-term producer relationships",
+      "offerings": "Single origins and blends",
+      "origins": [
+        "Ethiopia",
+        "Colombia",
+        "Central America"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Roast Micro Roaster of the Year 2027",
+        "Roast finalist 2026"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "drink-coffee-do-stuff",
+      "name": "Drink Coffee Do Stuff",
+      "city": "Las Vegas",
+      "state": "NV",
+      "lat": 36.1699,
+      "lng": -115.1398,
+      "website": "https://drinkcoffeedostuff.com",
+      "focus": "Experimental processing, high scores",
+      "offerings": "Unicorn/super-natural single origins",
+      "origins": [
+        "El Salvador",
+        "Ethiopia"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Coffee Review Top 50 2025 (#28)",
+        "Good Food Awards 2026 finalist"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "george-howell-coffee",
+      "name": "George Howell Coffee",
+      "city": "Acton",
+      "state": "MA",
+      "lat": 42.4851,
+      "lng": -71.4328,
+      "website": "https://georgehowellcoffee.com",
+      "focus": "Light roast terroir focus; freezes green coffee",
+      "offerings": "Single-estate and single-variety lots",
+      "origins": [
+        "Kenya",
+        "Ethiopia",
+        "Colombia",
+        "Guatemala"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025",
+        "Gear Patrol 2022"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "jbc-coffee-roasters",
+      "name": "JBC Coffee Roasters",
+      "city": "Madison",
+      "state": "WI",
+      "lat": 43.0731,
+      "lng": -89.4012,
+      "website": "https://jbccoffeeroasters.com",
+      "focus": "High-scoring light roasts; frequent Coffee Review 94+",
+      "offerings": "Geshas, rare single origins",
+      "origins": [
+        "Colombia",
+        "Panama",
+        "Ethiopia",
+        "Kenya"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Coffee Review Top 50 2025 (#1 and #14)",
+        "Gear Patrol 2022"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "klatch-coffee",
+      "name": "Klatch Coffee",
+      "city": "Rancho Cucamonga",
+      "state": "CA",
+      "lat": 34.1064,
+      "lng": -117.5931,
+      "website": "https://klatchcoffee.com",
+      "focus": "High-scoring specialty, competition roots",
+      "offerings": "Geshas, thermo-shock lots, World Best Espresso blend",
+      "origins": [
+        "Colombia",
+        "Panama",
+        "Ethiopia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Coffee Review Top 50 2025 (#41)",
+        "Gear Patrol 2022 (unverified section)"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "linea-caffe",
+      "name": "Linea Caffe",
+      "city": "San Francisco",
+      "state": "CA",
+      "lat": 37.7749,
+      "lng": -122.4194,
+      "website": "https://lineacaffe.com",
+      "focus": "Organic, light-medium, espresso heritage",
+      "offerings": "Organic Ethiopian reserves, espresso",
+      "origins": [
+        "Ethiopia",
+        "Colombia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Good Food Awards 2024 winner",
+        "Good Food Awards 2026 finalist"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "magnolia-coffee",
+      "name": "Magnolia Coffee",
+      "city": "Charlotte",
+      "state": "NC",
+      "lat": 35.2271,
+      "lng": -80.8431,
+      "website": "https://magnoliacoffee.com",
+      "focus": "High-scoring anaerobic and natural lots",
+      "offerings": "Single origins incl. anaerobic naturals",
+      "origins": [
+        "Ethiopia",
+        "Costa Rica"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Coffee Review Top 50 2025 (#10)",
+        "Good Food Awards 2026 finalist"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "mostra-coffee",
+      "name": "Mostra Coffee",
+      "city": "San Diego",
+      "state": "CA",
+      "lat": 32.7157,
+      "lng": -117.1611,
+      "website": "https://mostracoffee.com",
+      "focus": "Specialty, Filipino-American owned, high scores",
+      "offerings": "Geshas, single origins, ube/flavored specials",
+      "origins": [
+        "Panama",
+        "Ethiopia",
+        "Philippines"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Coffee Review Top 50 2025 (#17)",
+        "Gear Patrol 2022 (unverified section)"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "noble-coyote-coffee-roasters",
+      "name": "Noble Coyote Coffee Roasters",
+      "city": "Dallas",
+      "state": "TX",
+      "lat": 32.7767,
+      "lng": -96.797,
+      "website": "https://noblecoyotecoffee.com",
+      "focus": "Specialty, organic Ethiopian naturals",
+      "offerings": "Single origins",
+      "origins": [
+        "Ethiopia"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Good Food Awards 2024 winner",
+        "Good Food Awards 2026 finalist"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "paradise-roasters",
+      "name": "Paradise Roasters",
+      "city": "Hilo",
+      "state": "HI",
+      "lat": 19.7071,
+      "lng": -155.0885,
+      "website": "https://paradiseroasters.com",
+      "focus": "High-scoring, rare and Hawaiian coffees",
+      "offerings": "Ka'u Geisha, Jamaica Blue Mountain, rare lots",
+      "origins": [
+        "Hawaii",
+        "Jamaica",
+        "Panama",
+        "Ethiopia"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Coffee Review Top 50 2025 (#22 and #40)",
+        "Gear Patrol 2022 (unverified section)"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "red-rooster-coffee-roaster",
+      "name": "Red Rooster Coffee Roaster",
+      "city": "Floyd",
+      "state": "VA",
+      "lat": 36.9112,
+      "lng": -80.32,
+      "website": "https://redroostercoffee.com",
+      "focus": "High-scoring specialty, experimental lots",
+      "offerings": "Single origins incl. carbonic maceration lots",
+      "origins": [
+        "Ethiopia",
+        "Rwanda",
+        "Papua New Guinea"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Coffee Review Top 50 2025 (#2 and #12)",
+        "Gear Patrol 2022 (3 Good Food Awards)"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "sey-coffee",
+      "name": "Sey Coffee",
+      "city": "Brooklyn",
+      "state": "NY",
+      "lat": 40.6782,
+      "lng": -73.9442,
+      "website": "https://seycoffee.com",
+      "focus": "Very light Nordic-style roast, washed-only",
+      "offerings": "Rotating single origins (often Colombia Pink Bourbon)",
+      "origins": [
+        "Colombia",
+        "Ethiopia",
+        "Kenya"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025",
+        "Gear Patrol 2022"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "stumptown-coffee-roasters",
+      "name": "Stumptown Coffee Roasters",
+      "city": "Portland",
+      "state": "OR",
+      "lat": 45.5152,
+      "lng": -122.6784,
+      "website": "https://stumptowncoffee.com",
+      "focus": "Classic specialty, medium; large brand",
+      "offerings": "Hair Bender, Holler Mountain, French roast, cold brew",
+      "origins": [
+        "Guatemala",
+        "Ethiopia",
+        "Colombia",
+        "Indonesia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025",
+        "America's Test Kitchen 2025 (Winner, best subscription)"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "treeline-coffee-roasters",
+      "name": "Treeline Coffee Roasters",
+      "city": "Bozeman",
+      "state": "MT",
+      "lat": 45.677,
+      "lng": -111.0429,
+      "website": "https://treelinecoffee.com",
+      "focus": "Specialty, experimental processing",
+      "offerings": "Thermal-shock and rare single origins",
+      "origins": [
+        "Colombia",
+        "Ethiopia"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Good Food Awards 2026 finalist",
+        "Gear Patrol 2022 (unverified section)"
+      ],
+      "citation_count": 2,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "abracadabra-coffee",
+      "name": "Abracadabra Coffee",
+      "city": "Woodstock",
+      "state": "VT",
+      "lat": 43.6242,
+      "lng": -72.5185,
+      "website": "https://abracadabracoffee.com",
+      "focus": "Small-batch light roast, transparent sourcing",
+      "offerings": "Rotating single origins",
+      "origins": [
+        "Costa Rica",
+        "Ethiopia",
+        "Colombia"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Gear Patrol 2022"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "big-island-coffee-roasters",
+      "name": "Big Island Coffee Roasters",
+      "city": "Mountain View",
+      "state": "HI",
+      "lat": 19.549,
+      "lng": -155.108,
+      "website": "https://bigislandcoffeeroasters.com",
+      "focus": "Hawaiian estate coffee",
+      "offerings": "Ka'u and Puna coffees, espresso blend",
+      "origins": [
+        "Hawaii"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Coffee Review Top 50 2025 (#6 and #30)"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "big-shoulders-coffee",
+      "name": "Big Shoulders Coffee",
+      "city": "Chicago",
+      "state": "IL",
+      "lat": 41.8781,
+      "lng": -87.6298,
+      "website": "https://bigshoulderscoffee.com",
+      "focus": "Specialty, experimental lots",
+      "offerings": "Single origins, blends",
+      "origins": [
+        "Colombia",
+        "Ethiopia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Coffee Review Top 50 2025 (#29)"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "bird-rock-coffee-roasters",
+      "name": "Bird Rock Coffee Roasters",
+      "city": "San Diego",
+      "state": "CA",
+      "lat": 32.7157,
+      "lng": -117.1611,
+      "website": "https://birdrockcoffee.com",
+      "focus": "Direct trade specialty",
+      "offerings": "Single origins, espresso blends",
+      "origins": [
+        "Ecuador",
+        "Colombia",
+        "Ethiopia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Gear Patrol 2022 (Roast Roaster of the Year 2012)"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "bridge-city-coffee",
+      "name": "Bridge City Coffee",
+      "city": "Greenville",
+      "state": "SC",
+      "lat": 34.8526,
+      "lng": -82.394,
+      "website": null,
+      "focus": "Specialty; community and barista training",
+      "offerings": "Single origins and blends",
+      "origins": [
+        "Unknown"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Roast Micro Roaster of the Year 2024"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "cafe-kreyol",
+      "name": "Cafe Kreyol",
+      "city": "Manassas",
+      "state": "VA",
+      "lat": 38.7509,
+      "lng": -77.4753,
+      "website": "https://cafekreyol.com",
+      "focus": "Direct trade with Haitian farmers; social impact",
+      "offerings": "Haitian and other single origins",
+      "origins": [
+        "Haiti",
+        "Ethiopia",
+        "Peru"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Roast Macro Roaster of the Year 2023"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "dean-s-beans-organic-coffee",
+      "name": "Dean's Beans Organic Coffee",
+      "city": "Orange",
+      "state": "MA",
+      "lat": 42.5904,
+      "lng": -72.3098,
+      "website": "https://deansbeans.com",
+      "focus": "Organic, fair trade, activism",
+      "offerings": "Organic blends and single origins, darker options",
+      "origins": [
+        "Peru",
+        "Ethiopia",
+        "Mexico",
+        "Sumatra"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Roast finalist 2023 and 2027"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "dragonfly-coffee-roasters",
+      "name": "Dragonfly Coffee Roasters",
+      "city": "Henderson",
+      "state": "NV",
+      "lat": 36.0395,
+      "lng": -114.9817,
+      "website": "https://dragonflycoffeeroasters.com",
+      "focus": "High-scoring specialty, many Coffee Review 95+",
+      "offerings": "Rare Geshas, Kona, single origins",
+      "origins": [
+        "Panama",
+        "Ethiopia",
+        "Hawaii",
+        "Colombia"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Gear Patrol 2022 (Roast Micro Roaster of the Year 2019)"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "evans-brothers-coffee",
+      "name": "Evans Brothers Coffee",
+      "city": "Sandpoint",
+      "state": "ID",
+      "lat": 48.2766,
+      "lng": -116.5535,
+      "website": "https://evansbrotherscoffee.com",
+      "focus": "Specialty light-medium",
+      "offerings": "Single origins incl. Kenya",
+      "origins": [
+        "Kenya",
+        "Colombia",
+        "Ethiopia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Good Food Awards 2024 winner"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "go-get-em-tiger",
+      "name": "Go Get Em Tiger",
+      "city": "Los Angeles",
+      "state": "CA",
+      "lat": 34.0522,
+      "lng": -118.2437,
+      "website": "https://gogetemtiger.com",
+      "focus": "Specialty, light-medium",
+      "offerings": "Single origins, espresso blends",
+      "origins": [
+        "Ethiopia",
+        "Colombia",
+        "Kenya"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Gear Patrol 2022 (unverified section)"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "greater-goods-coffee",
+      "name": "Greater Goods Coffee",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.2672,
+      "lng": -97.7431,
+      "website": "https://greatergoodsroasting.com",
+      "focus": "Specialty; SCA training campus",
+      "offerings": "Pick-Me-Up blend, single origins",
+      "origins": [
+        "Colombia",
+        "Ethiopia",
+        "Central America"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Gear Patrol 2022"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "heart-coffee-roasters",
+      "name": "Heart Coffee Roasters",
+      "city": "Portland",
+      "state": "OR",
+      "lat": 45.5152,
+      "lng": -122.6784,
+      "website": "https://heartroasters.com",
+      "focus": "Light roast, washed-only single origins",
+      "offerings": "Single origins; one 'omni' roast for filter or espresso",
+      "origins": [
+        "Colombia",
+        "Kenya",
+        "Ethiopia",
+        "Honduras"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "hula-daddy-kona-coffee",
+      "name": "Hula Daddy Kona Coffee",
+      "city": "Holualoa",
+      "state": "HI",
+      "lat": 19.62,
+      "lng": -155.95,
+      "website": "https://huladaddy.com",
+      "focus": "Estate-grown Kona",
+      "offerings": "Kona Pointu and estate lots",
+      "origins": [
+        "Hawaii (Kona)"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Coffee Review Top 50 2025 (#4)"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "kafiex-roasters",
+      "name": "Kafiex Roasters",
+      "city": "Vancouver",
+      "state": "WA",
+      "lat": 45.6387,
+      "lng": -122.6615,
+      "website": "https://kafiex.com",
+      "focus": "Specialty; zero-waste specialty instant line",
+      "offerings": "Single origins, specialty instant",
+      "origins": [
+        "Latin America"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Roast Micro Roaster of the Year 2026"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "lightwave-coffee",
+      "name": "Lightwave Coffee",
+      "city": "Los Angeles",
+      "state": "CA",
+      "lat": 34.0522,
+      "lng": -118.2437,
+      "website": null,
+      "focus": "Specialty, experimental lots",
+      "offerings": "Natural Sidra and similar single origins",
+      "origins": [
+        "Colombia"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Good Food Awards 2024 winner"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "little-waves-coffee-roasters",
+      "name": "Little Waves Coffee Roasters",
+      "city": "Durham",
+      "state": "NC",
+      "lat": 35.994,
+      "lng": -78.8986,
+      "website": "https://littlewavescoffee.com",
+      "focus": "Specialty light roast",
+      "offerings": "Gesha and single origins",
+      "origins": [
+        "Colombia",
+        "Guatemala"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Good Food Awards 2026 finalist"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "madcap-coffee",
+      "name": "Madcap Coffee",
+      "city": "Grand Rapids",
+      "state": "MI",
+      "lat": 42.9634,
+      "lng": -85.6681,
+      "website": "https://madcapcoffee.com",
+      "focus": "Light-medium specialty",
+      "offerings": "About 8 single origins, 8 blends, cascara",
+      "origins": [
+        "Colombia",
+        "Ethiopia",
+        "Kenya",
+        "Rwanda"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "metric-coffee",
+      "name": "Metric Coffee",
+      "city": "Chicago",
+      "state": "IL",
+      "lat": 41.8781,
+      "lng": -87.6298,
+      "website": "https://metriccoffee.com",
+      "focus": "Clean, expressive light-medium",
+      "offerings": "Washed, natural and honey single origins",
+      "origins": [
+        "Colombia",
+        "Ethiopia",
+        "Peru"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "nossa-familia-coffee",
+      "name": "Nossa Familia Coffee",
+      "city": "Portland",
+      "state": "OR",
+      "lat": 45.5152,
+      "lng": -122.6784,
+      "website": "https://nossacoffee.com",
+      "focus": "Family farms in Brazil; approachable medium",
+      "offerings": "Brazilian and Latin American coffees, blends",
+      "origins": [
+        "Brazil",
+        "Guatemala",
+        "Peru"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Roast finalist 2024 and 2026"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "oddly-correct",
+      "name": "Oddly Correct",
+      "city": "Kansas City",
+      "state": "MO",
+      "lat": 39.0997,
+      "lng": -94.5786,
+      "website": "https://oddlycorrect.com",
+      "focus": "Small-batch light roast",
+      "offerings": "Rotating single origins",
+      "origins": [
+        "Kenya",
+        "Ethiopia",
+        "Colombia"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Gear Patrol 2022"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "olympia-coffee-roasting-co",
+      "name": "Olympia Coffee Roasting Co.",
+      "city": "Olympia",
+      "state": "WA",
+      "lat": 47.0379,
+      "lng": -122.9007,
+      "website": "https://olympiacoffee.com",
+      "focus": "Light roast, direct trade, transparency reports",
+      "offerings": "Little Buddy blend, single origins",
+      "origins": [
+        "Colombia",
+        "Ethiopia",
+        "Kenya",
+        "Burundi"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Good Food Awards 2024 winner (2 awards)"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "partners-coffee",
+      "name": "Partners Coffee",
+      "city": "Brooklyn",
+      "state": "NY",
+      "lat": 40.6782,
+      "lng": -73.9442,
+      "website": "https://partnerscoffee.com",
+      "focus": "Specialty, medium-light",
+      "offerings": "Single origins and blends",
+      "origins": [
+        "Ethiopia",
+        "Colombia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Good Food Awards 2026 finalist"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "passenger-coffee",
+      "name": "Passenger Coffee",
+      "city": "Lancaster",
+      "state": "PA",
+      "lat": 40.0379,
+      "lng": -76.3055,
+      "website": "https://passengercoffee.com",
+      "focus": "Light roast; frozen green 'reserve' lots",
+      "offerings": "Seasonal single origins, reserve lots back to 2022",
+      "origins": [
+        "Colombia",
+        "Ethiopia",
+        "Kenya",
+        "Peru"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "press-coffee",
+      "name": "Press Coffee",
+      "city": "Phoenix",
+      "state": "AZ",
+      "lat": 33.4484,
+      "lng": -112.074,
+      "website": "https://presscoffee.com",
+      "focus": "Specialty, rare lots",
+      "offerings": "Gesha and single origins",
+      "origins": [
+        "Panama",
+        "Colombia",
+        "Ethiopia"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Coffee Review Top 50 2025 (#24)"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "sightglass-coffee",
+      "name": "Sightglass Coffee",
+      "city": "San Francisco",
+      "state": "CA",
+      "lat": 37.7749,
+      "lng": -122.4194,
+      "website": "https://sightglasscoffee.com",
+      "focus": "Specialty, medium-light",
+      "offerings": "About 9 single origins incl. Mexican coffees; Owl's Howl espresso",
+      "origins": [
+        "Mexico",
+        "Ethiopia",
+        "Colombia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "speckled-ax",
+      "name": "Speckled Ax",
+      "city": "Portland",
+      "state": "ME",
+      "lat": 43.6591,
+      "lng": -70.2568,
+      "website": "https://speckledax.com",
+      "focus": "Wood-roasted coffee",
+      "offerings": "Single origins",
+      "origins": [
+        "Costa Rica",
+        "Guatemala",
+        "Ethiopia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Good Food Awards 2024 winner (2 awards)"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "sweet-bloom-coffee",
+      "name": "Sweet Bloom Coffee",
+      "city": "Lakewood",
+      "state": "CO",
+      "lat": 39.7047,
+      "lng": -105.0814,
+      "website": "https://sweetbloomcoffee.com",
+      "focus": "Light roast, clarity-focused; founder 2x US Brewers Cup champion",
+      "offerings": "Rotating single origins",
+      "origins": [
+        "Ethiopia",
+        "Kenya",
+        "Colombia",
+        "Central America"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Chowhound 2025"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "tandem-coffee-roasters",
+      "name": "Tandem Coffee Roasters",
+      "city": "Portland",
+      "state": "ME",
+      "lat": 43.6591,
+      "lng": -70.2568,
+      "website": "https://tandemcoffee.com",
+      "focus": "Specialty, rotating",
+      "offerings": "Single origins and blends",
+      "origins": [
+        "Colombia",
+        "Ethiopia",
+        "Central America"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Gear Patrol 2022"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "temple-coffee-roasters",
+      "name": "Temple Coffee Roasters",
+      "city": "Sacramento",
+      "state": "CA",
+      "lat": 38.5816,
+      "lng": -121.4944,
+      "website": "https://templecoffee.com",
+      "focus": "Specialty, light-medium",
+      "offerings": "Single origins and blends",
+      "origins": [
+        "Burundi",
+        "Ethiopia",
+        "Colombia"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Gear Patrol 2022"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "three-keys-coffee",
+      "name": "Three Keys Coffee",
+      "city": "Houston",
+      "state": "TX",
+      "lat": 29.7604,
+      "lng": -95.3698,
+      "website": "https://threekeyscoffee.com",
+      "focus": "Specialty micro roaster",
+      "offerings": "Single origins",
+      "origins": [
+        "Unknown"
+      ],
+      "subscription": "unknown",
+      "citations": [
+        "Roast finalist 2024, 2025, 2026"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    },
+    {
+      "id": "wonderstate-coffee",
+      "name": "Wonderstate Coffee",
+      "city": "Viroqua",
+      "state": "WI",
+      "lat": 43.5569,
+      "lng": -90.889,
+      "website": "https://wonderstate.com",
+      "focus": "Organic, solar-powered, values-driven",
+      "offerings": "Single origins and blends",
+      "origins": [
+        "Peru",
+        "Colombia",
+        "Ethiopia",
+        "Honduras"
+      ],
+      "subscription": "yes",
+      "citations": [
+        "Roast Macro Roaster of the Year 2025"
+      ],
+      "citation_count": 1,
+      "verified": "name and citations (from sources read Nov 2026)",
+      "unverified": "website; focus; offerings; origins; subscription; lat/lng (city centroid)"
+    }
+  ]
+}

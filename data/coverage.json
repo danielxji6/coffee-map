@@ -320,8 +320,8 @@
     -92.8
    ],
    "date": "2026-11-30",
-   "roasters": 40,
-   "added_this_pass": 9,
+   "roasters": 44,
+   "added_this_pass": 4,
    "status": "pass 1 done"
   },
   {
@@ -384,8 +384,8 @@
     -82.8
    ],
    "date": "2026-11-30",
-   "roasters": 34,
-   "added_this_pass": 6,
+   "roasters": 37,
+   "added_this_pass": 3,
    "status": "pass 1 done"
   },
   {
@@ -448,7 +448,7 @@
     -84.2
    ],
    "date": "2026-11-30",
-   "roasters": 14,
+   "roasters": 15,
    "added_this_pass": 1,
    "status": "pass 1 done"
   },
@@ -848,7 +848,7 @@
     -79.7
    ],
    "date": "2026-11-30",
-   "roasters": 18,
+   "roasters": 22,
    "added_this_pass": 4,
    "status": "pass 1 done"
   },
@@ -864,8 +864,8 @@
     -73.7
    ],
    "date": "2026-11-30",
-   "roasters": 98,
-   "added_this_pass": 13,
+   "roasters": 99,
+   "added_this_pass": 1,
    "status": "pass 1 done"
   },
   {
@@ -993,8 +993,8 @@
    ],
    "date": "2026-11-30",
    "status": "pass 1 done",
-   "roasters": 15,
-   "added_this_pass": 3
+   "roasters": 22,
+   "added_this_pass": 7
   },
   {
    "area": "Sioux Falls",

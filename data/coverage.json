@@ -432,8 +432,8 @@
     -82.7
    ],
    "date": "2026-11-30",
-   "roasters": 27,
-   "added_this_pass": 11,
+   "roasters": 28,
+   "added_this_pass": 1,
    "status": "pass 1 done"
   },
   {
@@ -560,8 +560,8 @@
     -86.5
    ],
    "date": "2026-11-30",
-   "roasters": 12,
-   "added_this_pass": 7,
+   "roasters": 16,
+   "added_this_pass": 4,
    "status": "pass 1 done"
   },
   {
@@ -592,8 +592,8 @@
     -80.0
    ],
    "date": "2026-11-30",
-   "roasters": 38,
-   "added_this_pass": 5,
+   "roasters": 39,
+   "added_this_pass": 1,
    "status": "pass 1 done"
   },
   {
@@ -640,8 +640,8 @@
     -81.0
    ],
    "date": "2026-11-30",
-   "roasters": 20,
-   "added_this_pass": 3,
+   "roasters": 21,
+   "added_this_pass": 1,
    "status": "pass 1 done"
   },
   {
@@ -688,8 +688,8 @@
     -80.5
    ],
    "date": "2026-11-30",
-   "roasters": 24,
-   "added_this_pass": 4,
+   "roasters": 26,
+   "added_this_pass": 2,
    "status": "pass 1 done"
   },
   {
@@ -704,7 +704,7 @@
     -78.4
    ],
    "date": "2026-11-30",
-   "roasters": 24,
+   "roasters": 25,
    "added_this_pass": 1,
    "status": "pass 1 done"
   },
@@ -1491,6 +1491,214 @@
    "status": "pass 1 done",
    "roasters": 3,
    "added_this_pass": 1
+  },
+  {
+   "area": "Greensboro-Winston-Salem, NC",
+   "state": "NC",
+   "lat_range": [
+    35.95,
+    36.2
+   ],
+   "lng_range": [
+    -80.4,
+    -79.7
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 6,
+   "added_this_pass": 1
+  },
+  {
+   "area": "Wilmington, NC",
+   "state": "NC",
+   "lat_range": [
+    34.1,
+    34.35
+   ],
+   "lng_range": [
+    -78.0,
+    -77.75
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 9,
+   "added_this_pass": 0
+  },
+  {
+   "area": "Huntsville, AL",
+   "state": "AL",
+   "lat_range": [
+    34.6,
+    34.85
+   ],
+   "lng_range": [
+    -86.8,
+    -86.4
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 3,
+   "added_this_pass": 0
+  },
+  {
+   "area": "Mobile Bay, AL",
+   "state": "AL",
+   "lat_range": [
+    30.2,
+    30.85
+   ],
+   "lng_range": [
+    -88.3,
+    -87.5
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 4,
+   "added_this_pass": 1
+  },
+  {
+   "area": "Pensacola, FL",
+   "state": "FL",
+   "lat_range": [
+    30.3,
+    30.6
+   ],
+   "lng_range": [
+    -87.4,
+    -87.0
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 9,
+   "added_this_pass": 0
+  },
+  {
+   "area": "Tallahassee, FL",
+   "state": "FL",
+   "lat_range": [
+    30.35,
+    30.6
+   ],
+   "lng_range": [
+    -84.45,
+    -84.1
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 4,
+   "added_this_pass": 0
+  },
+  {
+   "area": "Baton Rouge, LA",
+   "state": "LA",
+   "lat_range": [
+    30.3,
+    30.6
+   ],
+   "lng_range": [
+    -91.3,
+    -90.9
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 5,
+   "added_this_pass": 2
+  },
+  {
+   "area": "Shreveport, LA",
+   "state": "LA",
+   "lat_range": [
+    32.35,
+    32.6
+   ],
+   "lng_range": [
+    -93.9,
+    -93.6
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 4,
+   "added_this_pass": 0
+  },
+  {
+   "area": "Lubbock, TX",
+   "state": "TX",
+   "lat_range": [
+    33.45,
+    33.7
+   ],
+   "lng_range": [
+    -102.0,
+    -101.7
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 4,
+   "added_this_pass": 0
+  },
+  {
+   "area": "Corpus Christi, TX",
+   "state": "TX",
+   "lat_range": [
+    27.6,
+    28.1
+   ],
+   "lng_range": [
+    -97.6,
+    -97.0
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 5,
+   "added_this_pass": 1
+  },
+  {
+   "area": "Dayton, OH",
+   "state": "OH",
+   "lat_range": [
+    39.6,
+    39.9
+   ],
+   "lng_range": [
+    -84.4,
+    -84.0
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 5,
+   "added_this_pass": 0
+  },
+  {
+   "area": "Toledo, OH",
+   "state": "OH",
+   "lat_range": [
+    41.55,
+    41.75
+   ],
+   "lng_range": [
+    -83.75,
+    -83.45
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 4,
+   "added_this_pass": 0
+  },
+  {
+   "area": "Akron-Canton, OH",
+   "state": "OH",
+   "lat_range": [
+    40.75,
+    41.2
+   ],
+   "lng_range": [
+    -81.65,
+    -81.3
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 6,
+   "added_this_pass": 0
   }
  ]
 }

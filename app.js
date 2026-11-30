@@ -500,6 +500,7 @@
   // Shop links: use an affiliate link when data/monetize.json has one for this roaster,
   // otherwise the roaster's own site tagged so they can see visits came from here.
   let affiliates = {};
+  let claimUrl = '';
   function shopLink(r) {
     const a = affiliates[r.id];
     if (a && a.url) return { href: a.url, rel: 'sponsored noopener', aff: true };
@@ -585,6 +586,7 @@
         : r.subscription !== 'unknown' ? `<h4>Subscription</h4><p>${r.subscription === 'yes' ? 'Yes' : 'No'}</p>` : ''}
       ${r.location_note ? `<p class="fine">${esc(r.location_note)}</p>` : ''}
       ${r.foundIn && r.foundIn.length ? `<p class="fine">Found in: ${esc(r.foundIn.join(', '))}</p>` : ''}
+      ${claimUrl ? `<p class="fine">Own ${esc(r.name)}? <a href="${esc(claimUrl)}" target="_blank" rel="noopener">Claim this listing</a></p>` : ''}
       <div class="flagrow">
         <span>Something wrong?</span>
         <select data-flag="${esc(r.id)}" aria-label="Flag this roaster">
@@ -749,6 +751,7 @@
   }
   function openDetail(r) {
     detailFrom = currentTab();
+    try { history.replaceState(null, '', `#r=${encodeURIComponent(r.id)}`); } catch (e) { /* ignore */ }
     ['roasters', 'top', 'wish', 'log', 'stats'].forEach((p) => { $(`panel-${p}`).hidden = true; });
     $('detail-view').hidden = false;
     document.body.dataset.view = 'detail';
@@ -760,6 +763,7 @@
     selectedId = null;
     if (old) refreshIcon(old);
     $('detail-view').hidden = true;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
     showTab(detailFrom);
     renderList();
     renderWish();
@@ -1107,6 +1111,7 @@
   Promise.all([getJson(DATA_URL), getJson(TOP_URL).catch(() => ({ coffees: [] })), getJson(SHIP_URL).catch(() => ({ roasters: {} })), getJson(STYLE_URL).catch(() => ({ roasters: {} })), getJson(MONETIZE_URL).catch(() => ({}))])
     .then(([data, top, ship, styles, money]) => {
       affiliates = (money && money.affiliates) || {};
+      claimUrl = (money && money.listings && money.listings.claim_url) || '';
       setupNewsletter(money && money.newsletter);
       const styleBy = (styles && styles.roasters) || {};
       const shipBy = (ship && ship.roasters) || {};
@@ -1132,7 +1137,14 @@
       if (ui.sort) $('sort').value = ui.sort;
       if (typeof ui.hideflag === 'boolean') $('filter-hideflag').checked = ui.hideflag;
       buildCityLabels();
+      // Links from the static pages: #r=<roaster id> opens a roaster, #s=<state> filters to a state.
+      const hash = new URLSearchParams(location.hash.slice(1));
+      if (hash.get('s') && [...$('filter-state').options].some((o) => o.value === hash.get('s'))) {
+        $('filter-state').value = hash.get('s');
+        document.querySelector('input[name=scope][value="all"]').checked = true;
+      }
       renderAll();
+      if (hash.get('r') && byId.has(hash.get('r'))) select(hash.get('r'));
     })
     .catch((err) => {
       note('Could not load roaster data. If you opened index.html straight from disk, run a local server instead (see README).');

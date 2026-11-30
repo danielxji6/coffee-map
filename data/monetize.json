@@ -1,5 +1,5 @@
 {
-  "_readme": "Paste affiliate links into affiliates.<roaster id>.url once a program approves you. Empty url = the Shop link goes to the roaster's own site. For the newsletter, paste your provider's form action (see MONETIZE.md). Empty action = signup box stays hidden.",
+  "_readme": "Paste affiliate links into affiliates.<roaster id>.url once a program approves you. Empty url = the Shop link goes to the roaster's own site. For the newsletter, paste your provider's form action (see MONETIZE.md). Empty action = signup box stays hidden. listings.claim_url: a form link (Tally, Google Forms) or mailto: shown as 'Claim this listing' on roaster pages; empty = hidden.",
   "newsletter": {
     "provider": "kit",
     "action": "",
@@ -37,5 +37,8 @@
       "program": "Canyon Coffee (Los Angeles) via Awin",
       "rate": "not published, 30-day cookie"
     }
+  },
+  "listings": {
+    "claim_url": ""
   }
 }

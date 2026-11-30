@@ -6,3 +6,4 @@ python3 scripts/build_awards.py
 python3 scripts/slim.py "$SRC/roasters.json" data/roasters.json
 python3 scripts/build_top.py
 [ -f "$SRC/coverage.json" ] && cp "$SRC/coverage.json" data/coverage.json
+python3 scripts/build_pages.py

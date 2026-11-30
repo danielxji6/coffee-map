@@ -18,7 +18,7 @@ Your log, want-to-try list and flags live only in your browser's `localStorage`.
 
 ## Affiliate links and newsletter
 
-See [MONETIZE.md](MONETIZE.md). Both are off until `data/monetize.json` is filled in.
+See [MONETIZE.md](MONETIZE.md). Both are off until `data/monetize.json` is filled in. The same file covers the per-roaster search pages (`roasters/`, `states/`, `cities/`, built by `scripts/build_pages.py`) and the "Claim this listing" link.
 
 ## Run locally
 

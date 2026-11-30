@@ -20,6 +20,16 @@ A roaster's id is the last part of its entry in `data/roasters.json` (for exampl
 3. For each approved program, make a deep link to the roaster's coffee page in the network dashboard and paste it into `affiliates.<roaster id>.url`. Commit. GitHub Pages updates in about a minute.
 4. **Email roasters directly.** Many small roasters run in-house programs (UpPromote, Refersion, GoAffPro on Shopify) that aren't on any network. Award winners are the best ask: "Coffee Map lists your 2026 Good Food Award. Do you have an affiliate or referral program?"
 
+## Search pages (SEO)
+
+`scripts/build_pages.py` writes a plain HTML page for every roaster (`roasters/<id>.html`), every state (`states/`) and every city with 5+ roasters (`cities/`), plus `sitemap.xml`. Each page has its own title, description, share tags and LocalBusiness data, links to nearby roasters, and an "Open on the map" button (`#r=<id>` opens that roaster in the app; `#s=CA` filters to a state). `scripts/rebuild.sh` runs it, so pages stay in step with the data. Don't edit the generated folders by hand.
+
+To get indexed: add the site in [Google Search Console](https://search.google.com/search-console) (URL prefix `https://danielxji6.github.io/coffee-map/`, verify with the HTML-file method), then submit `sitemap.xml`. Do the same in Bing Webmaster Tools. A custom domain later would help (and lets a `robots.txt` work, which it can't under `github.io/coffee-map/`); if you buy one, change `SITE` at the top of `build_pages.py`.
+
+## Claim your listing
+
+Set `listings.claim_url` in `data/monetize.json` to a form link and every roaster page (static and in the app) shows "Own <roaster>? Claim this listing". Empty = hidden. A free [Tally](https://tally.so) or Google Form works: ask for roaster name, their role, a work email, the page URL, and what they want changed (photos, details, new releases). No payments yet; once a few roasters claim, we can offer a paid featured spot.
+
 ## Programs found (Nov 30, 2026)
 
 Rates come from network listings and roundup articles and change often. Confirm in the network after you're approved.

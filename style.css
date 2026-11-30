@@ -293,3 +293,6 @@ h3.sub { font-size: 17px; font-weight: 600; margin: 28px 0 6px; }
 .chiprow .chip-clear { background: none; color: var(--accent); padding-left: 4px; }
 .sortsel { display: inline-flex; gap: 2px; min-width: 0; }
 .sortsel select { max-width: 150px; }
+.filters .sortrow { flex-wrap: nowrap; }
+.filters .sortrow .note { white-space: nowrap; }
+.sortsel select { padding: 6px 4px; font-size: 14px; max-width: 130px; }

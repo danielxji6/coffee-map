@@ -46,14 +46,7 @@
             <label><input type="radio" name="scope" value="all"><span>All roasters</span></label>
           </div>
           <div class="chiprow" id="style-chips" role="group" aria-label="Filters">
-            <button type="button" data-f="filter-roast" data-v="Light" aria-pressed="false">Light</button>
-            <button type="button" data-f="filter-roast" data-v="Medium" aria-pressed="false">Medium</button>
-            <button type="button" data-f="filter-roast" data-v="Dark" aria-pressed="false">Dark</button>
-            <button type="button" data-f="filter-offer" data-v="Single origin" aria-pressed="false">Single origin</button>
-            <button type="button" data-f="filter-offer" data-v="Blends" aria-pressed="false">Blends</button>
-            <button type="button" data-f="filter-ship" data-v="50" aria-pressed="false">Free shipping</button>
-            <button type="button" data-c="filter-untried" aria-pressed="false">Haven't tried</button>
-            <button type="button" data-c="filter-taste" id="chip-taste" aria-pressed="false" hidden>My taste</button>
+            <button type="button" data-c="filter-untried" id="chip-untried" aria-pressed="false" hidden>Haven't tried</button>
             <button type="button" id="clear-filters" class="chip-clear" hidden>Clear</button>
           </div>
           <!-- Filter state behind the chips (kept as plain form fields so saved settings and logic stay simple). -->

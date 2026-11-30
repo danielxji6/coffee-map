@@ -470,10 +470,11 @@
     document.querySelectorAll('#style-chips [data-c]').forEach((b) => {
       b.setAttribute('aria-pressed', $(b.dataset.c).checked ? 'true' : 'false');
     });
-    // "My taste" only makes sense once you've rated a few bags.
-    $('chip-taste').hidden = !taste.families.length;
-    if (!taste.families.length) $('filter-taste').checked = false;
+    // "Haven't tried" only matters once you've logged a bag.
+    $('chip-untried').hidden = !log.length;
+    if (!log.length) $('filter-untried').checked = false;
     $('clear-filters').hidden = !activeFilterCount();
+    $('style-chips').hidden = $('chip-untried').hidden && !activeFilterCount();
   }
   $('style-chips').addEventListener('click', (e) => {
     const b = e.target.closest('[data-f], [data-c]');
@@ -586,7 +587,7 @@
     if (inView) items = items.filter((r) => inMapView(r) || r.id === selectedId);
     lastFiltered = items;
     const total = scope() === 'picks' && !$('search').value ? roasters.filter((r) => r.pick).length : roasters.length;
-    $('result-count').textContent = inView ? `${items.length.toLocaleString()} in map view` : `${items.length.toLocaleString()} of ${total.toLocaleString()} roasters`;
+    $('result-count').textContent = inView ? `${items.length.toLocaleString()} in view` : (items.length === total ? `${total.toLocaleString()} roasters` : `${items.length.toLocaleString()} of ${total.toLocaleString()}`);
     syncChips();
     const fc = activeFilterCount();
     $('filter-badge').hidden = !fc;
@@ -980,7 +981,7 @@
       </div>`;
     if (taste.families.length) {
       html += `<h3 class="sub">Your taste</h3><p>From ${taste.count} bag${taste.count > 1 ? 's' : ''} you rated 4★ or higher:</p>${flavHtml(taste.roast, taste.families)}
-        <p class="note">Use "Matches my taste" in Filters or "My taste" in Top coffees to find more like these.</p>`;
+        <p class="note">Use "My taste" in Top coffees to find more like these.</p>`;
     }
     if (!log.length) {
       html += '<p class="note">Log a few bags to see your favorite origins, roasters and spending here.</p>';

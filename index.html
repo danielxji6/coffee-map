@@ -45,45 +45,43 @@
             <label><input type="radio" name="scope" value="picks" checked><span>Awards &amp; press</span></label>
             <label><input type="radio" name="scope" value="all"><span>All roasters</span></label>
           </div>
-          <div class="chiprow" id="style-chips" role="group" aria-label="Roast style">
+          <div class="chiprow" id="style-chips" role="group" aria-label="Filters">
             <button type="button" data-f="filter-roast" data-v="Light" aria-pressed="false">Light</button>
             <button type="button" data-f="filter-roast" data-v="Medium" aria-pressed="false">Medium</button>
             <button type="button" data-f="filter-roast" data-v="Dark" aria-pressed="false">Dark</button>
             <button type="button" data-f="filter-offer" data-v="Single origin" aria-pressed="false">Single origin</button>
             <button type="button" data-f="filter-offer" data-v="Blends" aria-pressed="false">Blends</button>
+            <button type="button" data-f="filter-ship" data-v="50" aria-pressed="false">Free shipping</button>
+            <button type="button" data-c="filter-untried" aria-pressed="false">Haven't tried</button>
+            <button type="button" data-c="filter-taste" id="chip-taste" aria-pressed="false" hidden>My taste</button>
+            <button type="button" id="clear-filters" class="chip-clear" hidden>Clear</button>
           </div>
-          <details id="more-filters">
-            <summary>Filters <span id="filter-badge" class="pill" hidden></span></summary>
-            <div class="filter-grid">
-              <select id="filter-region" aria-label="Region"><option value="">All regions</option></select>
-              <select id="filter-state" aria-label="State"><option value="">All states</option></select>
-              <select id="filter-award" aria-label="Award"><option value="">Any award</option></select>
-              <select id="filter-origin" aria-label="Origin"><option value="">Any origin</option></select>
-              <select id="filter-roast" aria-label="Roast"><option value="">Any roast</option><option>Light</option><option>Medium</option><option>Dark</option><option value="unknown">Roast unknown</option></select>
-              <select id="filter-offer" aria-label="Single origin or blends"><option value="">Single origins or blends</option><option>Single origin</option><option>Blends</option><option value="unknown">Unknown</option></select>
-              <select id="filter-flavor" aria-label="Flavor"><option value="">Any flavor</option></select>
-            </div>
-            <select id="filter-ship" aria-label="Free shipping">
-              <option value="">Any shipping</option>
-              <option value="0">Always free shipping</option>
-              <option value="35">Free shipping at $35 or less</option>
-              <option value="50">Free shipping at $50 or less</option>
-            </select>
-            <label class="check"><input id="filter-sub" type="checkbox"> Has a subscription</label>
-            <label class="check"><input id="filter-untried" type="checkbox"> Only roasters I haven't tried</label>
-            <label class="check"><input id="filter-taste" type="checkbox"> Matches my taste <span class="note" id="taste-hint"></span></label>
-            <label class="check"><input id="filter-hideflag" type="checkbox" checked> Hide roasters I flagged</label>
-            <button type="button" id="clear-filters" class="link">Clear filters</button>
-          </details>
+          <!-- Filter state behind the chips (kept as plain form fields so saved settings and logic stay simple). -->
+          <div id="more-filters" hidden>
+            <span id="filter-badge"></span>
+            <select id="filter-region"><option value="">All regions</option></select>
+            <select id="filter-award"><option value="">Any award</option></select>
+            <select id="filter-origin"><option value="">Any origin</option></select>
+            <select id="filter-flavor"><option value="">Any flavor</option></select>
+            <select id="filter-roast"><option value="">Any roast</option><option>Light</option><option>Medium</option><option>Dark</option></select>
+            <select id="filter-offer"><option value="">Any</option><option>Single origin</option><option>Blends</option></select>
+            <select id="filter-ship"><option value="">Any shipping</option><option value="50">Free shipping at $50 or less</option></select>
+            <input id="filter-sub" type="checkbox"><input id="filter-untried" type="checkbox"><input id="filter-taste" type="checkbox">
+            <input id="filter-hideflag" type="checkbox" checked>
+            <span id="taste-hint"></span>
+          </div>
           <div class="sortrow">
             <span id="result-count" class="note"></span>
-            <select id="sort" aria-label="Sort">
-              <option value="awards">Most awarded</option>
-              <option value="recent">Newest award</option>
-              <option value="score">Top Coffee Review score</option>
-              <option value="name">A to Z</option>
-              <option value="state">By state</option>
-            </select>
+            <span class="sortsel">
+              <select id="filter-state" aria-label="State"><option value="">All states</option></select>
+              <select id="sort" aria-label="Sort">
+                <option value="awards">Most awarded</option>
+                <option value="recent">Newest award</option>
+                <option value="score">Top score</option>
+                <option value="name">A to Z</option>
+                <option value="state">By state</option>
+              </select>
+            </span>
           </div>
         </div>
         <p id="data-note" class="note" hidden></p>

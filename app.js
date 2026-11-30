@@ -467,12 +467,18 @@
     document.querySelectorAll('#style-chips [data-f]').forEach((b) => {
       b.setAttribute('aria-pressed', $(b.dataset.f).value === b.dataset.v ? 'true' : 'false');
     });
+    document.querySelectorAll('#style-chips [data-c]').forEach((b) => {
+      b.setAttribute('aria-pressed', $(b.dataset.c).checked ? 'true' : 'false');
+    });
+    // "My taste" only makes sense once you've rated a few bags.
+    $('chip-taste').hidden = !taste.families.length;
+    if (!taste.families.length) $('filter-taste').checked = false;
+    $('clear-filters').hidden = !activeFilterCount();
   }
   $('style-chips').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-f]');
+    const b = e.target.closest('[data-f], [data-c]');
     if (!b) return;
-    const sel = $(b.dataset.f);
-    sel.value = sel.value === b.dataset.v ? '' : b.dataset.v;
+    if (b.dataset.f) { const sel = $(b.dataset.f); sel.value = sel.value === b.dataset.v ? '' : b.dataset.v; } else { $(b.dataset.c).checked = !$(b.dataset.c).checked; }
     shown = PAGE; saveUi(); renderRoasters();
   });
 
@@ -490,7 +496,7 @@
     log: '<path d="M12 5v14M5 12h14"/>',
   };
   const icon = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
-  const roastText = (r) => (r.style && r.style.roast.length ? `${r.style.roast.join('–')} roast` : '');
+  const roastText = (r) => (r.style && r.style.roast.length ? (r.style.roast.length === 3 ? 'Light to dark roasts' : `${r.style.roast.join('–')} roast`) : '');
   const offerText = (r) => (r.style && r.style.offer && r.style.offer.length ? (r.style.offer.length === 2 ? 'Single origins & blends' : r.style.offer[0] === 'Blends' ? 'Blends' : 'Single origins') : '');
 
   // One list row per roaster: name, place, and the single best credential.
@@ -576,7 +582,7 @@
   function renderList() {
     let items = filtered();
     // When the map is zoomed in, the list shows only what's in view.
-    const inView = mapZoomed();
+    const inView = mapZoomed() && !$('filter-state').value && !$('search').value.trim();
     if (inView) items = items.filter((r) => inMapView(r) || r.id === selectedId);
     lastFiltered = items;
     const total = scope() === 'picks' && !$('search').value ? roasters.filter((r) => r.pick).length : roasters.length;

@@ -579,6 +579,198 @@
    "roasters": 12,
    "added_this_pass": 4,
    "status": "pass 1 done"
+  },
+  {
+   "area": "Miami-Fort Lauderdale, FL",
+   "state": "FL",
+   "lat_range": [
+    25.4,
+    26.4
+   ],
+   "lng_range": [
+    -80.6,
+    -80.0
+   ],
+   "date": "2026-11-30",
+   "roasters": 38,
+   "added_this_pass": 5,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Palm Beach, FL",
+   "state": "FL",
+   "lat_range": [
+    26.4,
+    27.0
+   ],
+   "lng_range": [
+    -80.4,
+    -79.9
+   ],
+   "date": "2026-11-30",
+   "roasters": 11,
+   "added_this_pass": 2,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Tampa-St. Petersburg, FL",
+   "state": "FL",
+   "lat_range": [
+    27.6,
+    28.3
+   ],
+   "lng_range": [
+    -82.9,
+    -82.2
+   ],
+   "date": "2026-11-30",
+   "roasters": 30,
+   "added_this_pass": 3,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Orlando, FL",
+   "state": "FL",
+   "lat_range": [
+    28.3,
+    28.9
+   ],
+   "lng_range": [
+    -81.7,
+    -81.0
+   ],
+   "date": "2026-11-30",
+   "roasters": 20,
+   "added_this_pass": 3,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Jacksonville-St. Augustine, FL",
+   "state": "FL",
+   "lat_range": [
+    29.8,
+    30.7
+   ],
+   "lng_range": [
+    -81.9,
+    -81.2
+   ],
+   "date": "2026-11-30",
+   "roasters": 28,
+   "added_this_pass": 17,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Gainesville, FL",
+   "state": "FL",
+   "lat_range": [
+    29.5,
+    29.8
+   ],
+   "lng_range": [
+    -82.5,
+    -82.2
+   ],
+   "date": "2026-11-30",
+   "roasters": 9,
+   "added_this_pass": 5,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Charlotte, NC",
+   "state": "NC/SC",
+   "lat_range": [
+    34.9,
+    35.6
+   ],
+   "lng_range": [
+    -81.2,
+    -80.5
+   ],
+   "date": "2026-11-30",
+   "roasters": 24,
+   "added_this_pass": 4,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Raleigh-Durham, NC",
+   "state": "NC",
+   "lat_range": [
+    35.6,
+    36.2
+   ],
+   "lng_range": [
+    -79.2,
+    -78.4
+   ],
+   "date": "2026-11-30",
+   "roasters": 24,
+   "added_this_pass": 1,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Asheville, NC",
+   "state": "NC",
+   "lat_range": [
+    35.4,
+    35.8
+   ],
+   "lng_range": [
+    -82.8,
+    -82.4
+   ],
+   "date": "2026-11-30",
+   "roasters": 7,
+   "added_this_pass": 0,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Charleston, SC",
+   "state": "SC",
+   "lat_range": [
+    32.6,
+    33.1
+   ],
+   "lng_range": [
+    -80.3,
+    -79.7
+   ],
+   "date": "2026-11-30",
+   "roasters": 14,
+   "added_this_pass": 4,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Greenville, SC",
+   "state": "SC",
+   "lat_range": [
+    34.6,
+    35.1
+   ],
+   "lng_range": [
+    -82.6,
+    -82.1
+   ],
+   "date": "2026-11-30",
+   "roasters": 9,
+   "added_this_pass": 1,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Columbia, SC",
+   "state": "SC",
+   "lat_range": [
+    33.8,
+    34.2
+   ],
+   "lng_range": [
+    -81.3,
+    -80.8
+   ],
+   "date": "2026-11-30",
+   "roasters": 5,
+   "added_this_pass": 2,
+   "status": "pass 1 done"
   }
  ]
 }

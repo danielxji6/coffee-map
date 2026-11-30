@@ -164,53 +164,84 @@
   const tried = (r) => triedCache.get(r.id) || 0;
 
   // ---------- Map ----------
-  // A plain US map drawn from a local file (state shapes from the US Census via us-atlas).
-  // No tile server: tap a state to zoom in and filter the list.
+  // A US map drawn from local files (US Census shapes via us-atlas), no tile server.
+  // Pinch, scroll or drag to zoom down to city level; county lines and city names
+  // fade in as you zoom.
   const SVGNS = 'http://www.w3.org/2000/svg';
   const W = 975; const H = 610;
+  const MIN_W = W / 80;
   const svg = $('map');
   const proj = d3.geoAlbersUsa().scale(1300).translate([W / 2, H / 2]);
-  const statesG = document.createElementNS(SVGNS, 'g'); statesG.setAttribute('class', 'states');
-  const dotsG = document.createElementNS(SVGNS, 'g'); dotsG.setAttribute('class', 'dots');
-  svg.append(statesG, dotsG);
-  let stateShapes = new Map();
+  const layer = (cls) => { const g = document.createElementNS(SVGNS, 'g'); g.setAttribute('class', cls); svg.append(g); return g; };
+  const statesG = layer('states');
+  const countiesG = layer('counties');
+  const bordersG = layer('borders');
+  const labelsG = layer('labels');
+  const dotsG = layer('dots');
+  const stateShapes = new Map();
   let view = [0, 0, W, H];
   let focusedState = '';
   let dotList = [];
+  let cityLabels = [];
+  let countiesLoaded = false;
 
   function xyOf(r) {
     if (r.xy === undefined) r.xy = typeof r.lat === 'number' && typeof r.lng === 'number' ? proj([r.lng, r.lat]) : null;
     return r.xy;
   }
+  const zoomK = () => W / view[2];
+  const pxPerUnit = () => svg.getBoundingClientRect().width / view[2];
+  function clampView([x, y, w]) {
+    w = Math.max(MIN_W, Math.min(W, w));
+    const h = w * H / W;
+    x = Math.max(-w * 0.25, Math.min(W - w * 0.75, x));
+    y = Math.max(-h * 0.25, Math.min(H - h * 0.75, y));
+    return [x, y, w, h];
+  }
   function boxFor(abbr) {
     const s = stateShapes.get(abbr);
     if (!s) return [0, 0, W, H];
-    let [x0, y0, x1, y1] = s.bbox;
-    const pad = 0.12;
-    let w = Math.max(x1 - x0, 60) * (1 + pad * 2); let h = Math.max(y1 - y0, 40) * (1 + pad * 2);
+    const [x0, y0, x1, y1] = s.bbox;
+    let w = Math.max(x1 - x0, 60) * 1.24; let h = Math.max(y1 - y0, 40) * 1.24;
     if (w / h > W / H) h = w * H / W; else w = h * W / H;
     return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h];
   }
+  let redrawTimer = 0;
+  function applyView(v, { now = false } = {}) {
+    view = clampView(v);
+    svg.setAttribute('viewBox', view.map((n) => n.toFixed(2)).join(' '));
+    $('map-reset').hidden = zoomK() < 1.05 && !focusedState;
+    clearTimeout(redrawTimer);
+    if (now) redraw(); else redrawTimer = setTimeout(redraw, 90);
+  }
   let anim = 0;
-  function setView(target) {
+  function animateTo(target) {
     const from = view.slice();
     const t0 = performance.now();
     cancelAnimationFrame(anim);
     const step = (t) => {
       const k = Math.min(1, (t - t0) / 320);
       const e = 1 - Math.pow(1 - k, 3);
-      view = from.map((v, i) => v + (target[i] - v) * e);
-      svg.setAttribute('viewBox', view.map((v) => v.toFixed(1)).join(' '));
-      if (k < 1) anim = requestAnimationFrame(step); else drawDots();
+      applyView(from.map((v, i) => v + (target[i] - v) * e), { now: k === 1 });
+      if (k < 1) anim = requestAnimationFrame(step);
     };
     anim = requestAnimationFrame(step);
   }
-  function focusState(abbr) {
+  function zoomAt(ux, uy, factor) {
+    const w = Math.max(MIN_W, Math.min(W, view[2] / factor));
+    const f = w / view[2];
+    applyView([ux - (ux - view[0]) * f, uy - (uy - view[1]) * f, w]);
+  }
+  function toUnits(clientX, clientY) {
+    const b = svg.getBoundingClientRect();
+    return [view[0] + (clientX - b.left) / b.width * view[2], view[1] + (clientY - b.top) / b.height * view[3]];
+  }
+  function markFocused(abbr) {
     focusedState = abbr || '';
     statesG.querySelectorAll('path').forEach((p) => p.classList.toggle('on', p.dataset.abbr === focusedState));
-    $('map-reset').hidden = !focusedState;
-    setView(boxFor(focusedState));
   }
+  function focusState(abbr) { markFocused(abbr); animateTo(boxFor(focusedState)); }
+
   function pinKind(r) {
     if (r.id === selectedId) return 'sel';
     if (tried(r)) return 'tried';
@@ -218,13 +249,60 @@
     if (r.award_count) return 'award';
     return '';
   }
+  function redraw() { drawDots(); drawLabels(); drawCounties(); }
   function drawDots() {
-    const k = W / view[2];
-    const base = { sel: 7, tried: 4, wish: 4, award: 3.6, '': 2.2 };
+    const ppu = pxPerUnit();
+    if (!ppu) return;
+    const grow = 1 + 0.18 * Math.log2(zoomK());
+    const base = { sel: 6, tried: 3.6, wish: 3.6, award: 3.2, '': 2.1 };
     const rank = { '': 0, award: 1, wish: 2, tried: 3, sel: 4 };
-    const items = dotList.map((r) => [r, xyOf(r), pinKind(r)]).filter((d) => d[1]).sort((a, b) => rank[a[2]] - rank[b[2]]);
+    const [vx, vy, vw, vh] = view;
+    const items = dotList.map((r) => [r, xyOf(r), pinKind(r)])
+      .filter(([, xy]) => xy && xy[0] > vx - 5 && xy[0] < vx + vw + 5 && xy[1] > vy - 5 && xy[1] < vy + vh + 5)
+      .sort((a, b) => rank[a[2]] - rank[b[2]]);
     dotsG.innerHTML = items.map(([r, [x, y], kind]) =>
-      `<circle class="dot ${kind}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(base[kind] / Math.sqrt(k)).toFixed(2)}" data-id="${esc(r.id)}"></circle>`).join('');
+      `<circle class="dot ${kind}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(base[kind] * grow / ppu).toFixed(3)}"><title>${esc(r.name)}</title></circle>`).join('');
+  }
+  function drawLabels() {
+    const k = zoomK();
+    const ppu = pxPerUnit();
+    if (k < 2.5 || !ppu) { labelsG.innerHTML = ''; return; }
+    const min = k >= 30 ? 1 : Math.max(2, Math.round(36 / k));
+    const [vx, vy, vw, vh] = view;
+    const placed = [];
+    const out = [];
+    for (const c of cityLabels) {
+      if (c.n < min || out.length >= 40) continue;
+      const [x, y] = c.xy;
+      if (x < vx || x > vx + vw || y < vy || y > vy + vh) continue;
+      const sx = (x - vx) * ppu; const sy = (y - vy) * ppu;
+      if (placed.some(([px, py]) => Math.abs(px - sx) < 80 && Math.abs(py - sy) < 18)) continue;
+      placed.push([sx, sy]);
+      out.push(`<text x="${x.toFixed(2)}" y="${(y - 7 / ppu).toFixed(2)}" font-size="${(12 / ppu).toFixed(3)}" stroke-width="${(3 / ppu).toFixed(3)}">${esc(c.city)}</text>`);
+    }
+    labelsG.innerHTML = out.join('');
+  }
+  function drawCounties() {
+    const show = zoomK() >= 3;
+    countiesG.classList.toggle('show', show);
+    if (show && !countiesLoaded) {
+      countiesLoaded = true;
+      fetch('data/us-counties.json').then((r) => r.json()).then((c) => {
+        countiesG.innerHTML = `<path d="${c.d}"></path>`;
+      }).catch(() => { countiesLoaded = false; });
+    }
+  }
+  function buildCityLabels() {
+    const m = new Map();
+    roasters.forEach((r) => {
+      const xy = xyOf(r);
+      if (!xy || !r.city) return;
+      const key = `${r.city}|${r.state}`;
+      const v = m.get(key) || { city: r.city, n: 0, x: 0, y: 0 };
+      v.n += 1; v.x += xy[0]; v.y += xy[1];
+      m.set(key, v);
+    });
+    cityLabels = [...m.values()].map((v) => ({ city: v.city, n: v.n, xy: [v.x / v.n, v.y / v.n] })).sort((a, b) => b.n - a.n);
   }
   function refreshIcon() { drawDots(); }
   function renderMarkers(list) {
@@ -232,31 +310,95 @@
     drawDots();
     const st = $('filter-state').value;
     if (st !== focusedState) focusState(st);
-    $('map-caption').textContent = `${list.length.toLocaleString()} roaster${list.length === 1 ? '' : 's'}${st && stateShapes.get(st) ? ` in ${stateShapes.get(st).name}` : ''}. Tap a state to zoom in.`;
+    $('map-caption').textContent = `${list.length.toLocaleString()} roaster${list.length === 1 ? '' : 's'}${st && stateShapes.get(st) ? ` in ${stateShapes.get(st).name}` : ''}. Pinch or scroll to zoom.`;
   }
-  // Taps: a dot within reach wins, otherwise the state under the finger.
-  svg.addEventListener('click', (e) => {
-    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-    const pxPerUnit = svg.getBoundingClientRect().width / view[2];
-    let best = null; let bestD = 14 / pxPerUnit;
+
+  // Gestures: drag to pan, pinch or wheel to zoom, double-tap to zoom in, tap a dot to open it.
+  const pointers = new Map();
+  let gesture = null;
+  let lastTap = 0;
+  const startGesture = () => ({ moved: false, view: view.slice(), start: [...pointers.values()].map((p) => p.slice()) });
+  svg.addEventListener('pointerdown', (e) => {
+    svg.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    cancelAnimationFrame(anim);
+    const wasMoved = gesture && gesture.moved;
+    gesture = startGesture();
+    if (pointers.size > 1 || wasMoved) gesture.moved = true;
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId) || !gesture) return;
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    const pts = [...pointers.values()];
+    const b = svg.getBoundingClientRect();
+    const scale = gesture.view[2] / b.width;
+    if (pts.length === 1 && gesture.start.length === 1) {
+      const dx = pts[0][0] - gesture.start[0][0]; const dy = pts[0][1] - gesture.start[0][1];
+      if (!gesture.moved && Math.hypot(dx, dy) < 5) return;
+      gesture.moved = true;
+      applyView([gesture.view[0] - dx * scale, gesture.view[1] - dy * scale, gesture.view[2]]);
+    } else if (pts.length >= 2 && gesture.start.length >= 2) {
+      gesture.moved = true;
+      const [a0, b0] = gesture.start; const [a1, b1] = pts;
+      const d0 = Math.hypot(a0[0] - b0[0], a0[1] - b0[1]);
+      const d1 = Math.hypot(a1[0] - b1[0], a1[1] - b1[1]);
+      const m0 = [(a0[0] + b0[0]) / 2, (a0[1] + b0[1]) / 2];
+      const m1 = [(a1[0] + b1[0]) / 2, (a1[1] + b1[1]) / 2];
+      const w = Math.max(MIN_W, Math.min(W, gesture.view[2] * d0 / Math.max(d1, 1)));
+      const ux = gesture.view[0] + (m0[0] - b.left) * scale; const uy = gesture.view[1] + (m0[1] - b.top) * scale;
+      const s1 = w / b.width;
+      applyView([ux - (m1[0] - b.left) * s1, uy - (m1[1] - b.top) * s1, w]);
+    }
+  });
+  const endPointer = (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (!gesture) return;
+    if (pointers.size) { gesture = startGesture(); gesture.moved = true; return; }
+    const g = gesture; gesture = null;
+    if (g.moved || e.type === 'pointercancel') return;
+    const now = performance.now();
+    const [ux, uy] = toUnits(e.clientX, e.clientY);
+    if (now - lastTap < 300) { lastTap = 0; zoomAt(ux, uy, 2); return; }
+    lastTap = now;
+    onMapTap(e, ux, uy);
+  };
+  svg.addEventListener('pointerup', endPointer);
+  svg.addEventListener('pointercancel', endPointer);
+  svg.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const [ux, uy] = toUnits(e.clientX, e.clientY);
+    zoomAt(ux, uy, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0022)));
+  }, { passive: false });
+
+  function onMapTap(e, ux, uy) {
+    const ppu = pxPerUnit();
+    const k = zoomK();
+    let best = null; let bestD = 14 / ppu;
     dotList.forEach((r) => {
-      const xy = xyOf(r); if (!xy) return;
-      const d = Math.hypot(xy[0] - p.x, xy[1] - p.y);
+      const xy = xyOf(r);
+      if (!xy) return;
+      const d = Math.hypot(xy[0] - ux, xy[1] - uy);
       if (d < bestD) { bestD = d; best = r; }
     });
-    if (best && focusedState) { select(best.id); return; }
-    const path = e.target.closest('path[data-abbr]');
-    if (path && path.dataset.abbr !== focusedState) {
-      $('filter-state').value = path.dataset.abbr;
-      shown = PAGE; renderRoasters();
-    } else if (best) select(best.id);
+    if (best && (k >= 1.5 || best.award_count)) { select(best.id); return; }
+    // From the whole-country view, a tap on a state zooms to it and filters the list.
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const path = el && el.closest && el.closest('path[data-abbr]');
+    if (path && k < 1.5) { $('filter-state').value = path.dataset.abbr; shown = PAGE; renderRoasters(); } else if (best) select(best.id);
+  }
+  $('zoom-in').addEventListener('click', () => zoomAt(view[0] + view[2] / 2, view[1] + view[3] / 2, 2));
+  $('zoom-out').addEventListener('click', () => zoomAt(view[0] + view[2] / 2, view[1] + view[3] / 2, 0.5));
+  $('map-reset').addEventListener('click', () => {
+    if ($('filter-state').value) { $('filter-state').value = ''; shown = PAGE; renderRoasters(); }
+    markFocused('');
+    animateTo([0, 0, W, H]);
   });
-  $('map-reset').addEventListener('click', () => { $('filter-state').value = ''; shown = PAGE; renderRoasters(); });
   fetch('data/us-states.json').then((r) => r.json()).then((us) => {
     us.states.forEach((s) => stateShapes.set(s.abbr, s));
     statesG.innerHTML = us.states.map((s) => `<path data-abbr="${s.abbr}" d="${s.d}"><title>${esc(s.name)}</title></path>`).join('');
-    focusState($('filter-state').value);
+    bordersG.innerHTML = us.states.map((s) => `<path d="${s.d}"></path>`).join('');
+    if ($('filter-state').value) focusState($('filter-state').value);
   }).catch(() => {});
 
   // ---------- Filters ----------
@@ -571,9 +713,11 @@
     openDetail(r);
     renderList();
     renderWish();
-    if (r.state && stateShapes.has(r.state) && r.state !== focusedState && !$('filter-state').value) {
-      focusedState = r.state; statesG.querySelectorAll('path').forEach((p) => p.classList.toggle('on', p.dataset.abbr === r.state));
-      $('map-reset').hidden = false; setView(boxFor(r.state));
+    // Zoom to the roaster's area, at least to state level, keeping the dot centered.
+    const xy = xyOf(r);
+    if (xy) {
+      const w = Math.min(view[2], stateShapes.has(r.state) ? boxFor(r.state)[2] : W / 6);
+      animateTo([xy[0] - w / 2, xy[1] - (w * H / W) / 2, w, w * H / W]);
     }
   }
 
@@ -901,6 +1045,7 @@
       if (ui.scope) { const el = document.querySelector(`input[name=scope][value="${ui.scope}"]`); if (el) el.checked = true; }
       if (ui.sort) $('sort').value = ui.sort;
       if (typeof ui.hideflag === 'boolean') $('filter-hideflag').checked = ui.hideflag;
+      buildCityLabels();
       renderAll();
     })
     .catch((err) => {

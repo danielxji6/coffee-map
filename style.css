@@ -15,6 +15,7 @@
   --wish: #2463c7;
   --danger: #c0392b;
   --pin: #8e8e93;
+  --sea: #f8f8fa; --land-on: #e6e6ea; --border: #c9c9cf; --county: #e0e0e5;
   --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 28px rgba(0,0,0,.12);
   --font: -apple-system, BlinkMacSystemFont, "Geist", "Segoe UI", Roboto, sans-serif;
   --tabbar: 58px;
@@ -35,6 +36,7 @@
     --wish: #6ea8ff;
     --danger: #ff6b5e;
     --pin: #a1a1a6;
+    --sea: #161618; --land-on: #3a3a3d; --border: #4a4a4e; --county: #38383b;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 28px rgba(0,0,0,.5);
   }
 }
@@ -65,10 +67,15 @@ body { min-height: 100vh; padding-bottom: calc(var(--tabbar) + var(--safe-b)); }
 /* ---------- Map ---------- */
 .mapcard { position: relative; padding: 4px 12px 0; }
 body:not([data-view="roasters"]):not([data-view="wish"]):not([data-view="detail"]) .mapcard { display: none; }
-.map { display: block; width: 100%; border-radius: 12px; overflow: hidden; height: auto; aspect-ratio: 975 / 610; touch-action: manipulation; cursor: pointer; }
-.map .states path { fill: var(--fill); stroke: var(--bg); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill .15s; }
-.map .states path:hover { fill: var(--line); }
-.map .states path.on { fill: var(--line); }
+.map { display: block; width: 100%; border-radius: 12px; overflow: hidden; background: var(--sea); user-select: none; -webkit-user-select: none; height: auto; aspect-ratio: 975 / 610; touch-action: none; cursor: grab; }
+.map .states path { fill: var(--fill); stroke: none; transition: fill .15s; }
+.map .states path.on { fill: var(--land-on); }
+.map .counties { display: none; }
+.map .counties.show { display: inline; }
+.map .counties path { fill: none; stroke: var(--county); stroke-width: .6; vector-effect: non-scaling-stroke; }
+.map .borders path { fill: none; stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
+.map .counties, .map .labels, .map .dots { pointer-events: none; }
+.map .labels text { fill: var(--muted); stroke: var(--fill); paint-order: stroke; stroke-linejoin: round; font-weight: 500; text-anchor: middle; }
 .map .dot { fill: var(--pin); fill-opacity: .55; }
 .map .dot.award { fill: var(--gold); fill-opacity: 1; stroke: var(--bg); stroke-width: .6; vector-effect: non-scaling-stroke; }
 .map .dot.wish { fill: var(--wish); fill-opacity: 1; stroke: var(--bg); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -268,3 +275,7 @@ h3.sub { font-size: 17px; font-weight: 600; margin: 28px 0 6px; }
   .mapcard, body .mapcard { display: block !important; grid-column: 2; grid-row: 1; position: sticky; top: 0; padding: 24px 32px; }
   .map-reset { top: 32px; left: 40px; }
 }
+.zoom { position: absolute; right: 20px; top: 12px; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.zoom button { width: 36px; height: 36px; padding: 0; border-radius: 0; background: var(--bg); font-size: 20px; line-height: 1; color: var(--ink); }
+.zoom button + button { border-top: 1px solid var(--line); }
+@media (min-width: 900px) { .zoom { right: 40px; top: 32px; } }

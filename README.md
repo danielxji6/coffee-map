@@ -16,6 +16,10 @@ A map of 3,072 US coffee roasters with their awards, to help pick where to order
 
 Your log, want-to-try list and flags live only in your browser's `localStorage`. Use **Stats → Export backup** to keep them or move them to another device.
 
+## Affiliate links and newsletter
+
+See [MONETIZE.md](MONETIZE.md). Both are off until `data/monetize.json` is filled in.
+
 ## Run locally
 
 It's a static site with no build step, but it loads `data/roasters.json` with `fetch`, so open it through a server rather than as a file:

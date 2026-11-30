@@ -9,6 +9,7 @@
   const SHIP_URL = 'data/shipping.json';
   const STYLE_URL = 'data/styles.json';
   const COVERAGE_URL = 'data/coverage.json';
+  const MONETIZE_URL = 'data/monetize.json';
   // Same flavor families as scripts/flavors.py, used to read your own tasting notes.
   const FAMILIES = {"Fruity": ["berry", "berries", "cherry", "citrus", "orange", "lemon", "lime", "grapefruit", "tangerine", "mandarin", "peach", "apricot", "plum", "mango", "pineapple", "passion", "tropical", "papaya", "grape", "apple", "pear", "lychee", "raisin", "currant", "pomegranate", "guava", "melon", "nectarine", "kumquat", "fruit", "date", "fig", "cranberry", "yuzu", "persimmon", "banana", "coconut", "kiwi", "tamarind", "zest"], "Floral": ["jasmine", "rose", "lavender", "honeysuckle", "lilac", "magnolia", "hibiscus", "floral", "blossom", "gardenia", "freesia", "violet", "bergamot", "lily", "narcissus", "orchid", "frangipani", "geranium", "neroli", "wisteria", "verbena", "plumeria", "elderflower", "chamomile", "lemongrass"], "Chocolate": ["chocolate", "cocoa", "cacao", "mocha", "fudge", "brownie"], "Caramel & nutty": ["caramel", "toffee", "honey", "molasses", "brown sugar", "maple", "butterscotch", "nougat", "almond", "hazelnut", "walnut", "nutty", "nuts", "pecan", "marzipan", "praline", "vanilla", "sugar", "syrup", "baking", "graham", "malt", "pastry", "biscuit", "cookie", "panela", "pistachio", "chestnut", "macadamia", "halvah", "honeycomb", "sugarcane", "cane", "cashew", "brittle", "muscovado"], "Spice": ["cinnamon", "clove", "ginger", "nutmeg", "cardamom", "pepper", "anise", "spice", "allspice", "baking spice", "saffron", "turmeric", "coriander", "thyme", "basil"], "Boozy": ["wine", "winey", "rum", "whiskey", "brandy", "liqueur", "champagne", "sherry", "bourbon barrel", "cognac", "sake", "boozy"], "Woody & earthy": ["cedar", "sandalwood", "tobacco", "oak", "wood", "earthy", "smoky", "smoke", "leather", "incense", "spruce", "myrrh"]};
   const FAMILY_ICON = { Fruity: '🍓', Floral: '🌸', Chocolate: '🍫', 'Caramel & nutty': '🌰', Spice: '🌶️', Boozy: '🍷', 'Woody & earthy': '🌲' };
@@ -496,6 +497,20 @@
     web: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     log: '<path d="M12 5v14M5 12h14"/>',
   };
+  // Shop links: use an affiliate link when data/monetize.json has one for this roaster,
+  // otherwise the roaster's own site tagged so they can see visits came from here.
+  let affiliates = {};
+  function shopLink(r) {
+    const a = affiliates[r.id];
+    if (a && a.url) return { href: a.url, rel: 'sponsored noopener', aff: true };
+    if (!r.website) return null;
+    try {
+      const u = new URL(r.website);
+      if (!u.searchParams.has('utm_source')) u.searchParams.set('utm_source', 'coffeemap');
+      return { href: u.toString(), rel: 'noopener', aff: false };
+    } catch (e) { return { href: r.website, rel: 'noopener', aff: false }; }
+  }
+  const AFF_NOTE = '<p class="fine">Affiliate link: Coffee Map may earn a commission, at no cost to you.</p>';
   const icon = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
   const roastText = (r) => (r.style && r.style.roast.length ? (r.style.roast.length === 3 ? 'Light to dark roasts' : `${r.style.roast.join('–')} roast`) : '');
   const offerText = (r) => (r.style && r.style.offer && r.style.offer.length ? (r.style.offer.length === 2 ? 'Single origins & blends' : r.style.offer[0] === 'Blends' ? 'Blends' : 'Single origins') : '');
@@ -523,6 +538,7 @@
 
   function placeHtml(r) {
     const n = tried(r);
+    const shop = shopLink(r);
     return `<div class="place-head">
         <div>
           <h2>${esc(r.name)}</h2>
@@ -531,10 +547,11 @@
         <button type="button" class="icon-btn" data-close aria-label="Close">${icon('close')}</button>
       </div>
       <div class="place-actions">
-        ${r.website ? `<a class="action" href="${esc(r.website)}" target="_blank" rel="noopener">${icon('web')}<span>Shop beans</span></a>` : ''}
+        ${shop ? `<a class="action" href="${esc(shop.href)}" target="_blank" rel="${shop.rel}">${icon('web')}<span>Shop beans</span></a>` : ''}
         <button type="button" class="action" data-log="${esc(r.id)}">${icon('log')}<span>Log a bag</span></button>
         <button type="button" class="action${wish[r.id] ? ' on' : ''}" data-wish="${esc(r.id)}">${icon('save')}<span>${wish[r.id] ? 'Saved' : 'Want to try'}</span></button>
       </div>
+      ${shop && shop.aff ? AFF_NOTE : ''}
       ${r.focusText ? `<p class="focus">${esc(r.focusText)}</p>` : ''}
       ${r.roaster_confidence === 'medium' ? '<p class="fine">Unverified: we haven\'t confirmed this place roasts its own beans. If it doesn\'t, flag it below.</p>' : ''}
       ${detailHtml(r)}`;
@@ -664,7 +681,7 @@
           <p class="sub">${ship ? esc(ship) : 'Shipping cost unknown'}${r && tried(r) ? ' · <span class="tag tried">Bought before</span>' : ''}</p>
           <div class="btns">
             <a class="chip-btn" href="${esc(c.url)}" target="_blank" rel="noopener">Review</a>
-            ${r && r.website ? `<a class="chip-btn" href="${esc(r.website)}" target="_blank" rel="noopener">Shop</a>` : ''}
+            ${r && shopLink(r) ? `<a class="chip-btn" href="${esc(shopLink(r).href)}" target="_blank" rel="${shopLink(r).rel}">Shop</a>` : ''}
             <button type="button" class="chip-btn" data-act="log">Log this bag</button>
           </div>
         </div>
@@ -1064,9 +1081,33 @@
       : '<li class="note">No areas finished yet.</li>';
   }).catch(() => {});
 
+  // ---------- Newsletter ----------
+  // Hidden until data/monetize.json names a provider form. The form posts straight to the
+  // provider (Buttondown, Kit...) in a new tab, so it works on a static site with no server.
+  function setupNewsletter(cfg) {
+    if (!cfg || !cfg.action) return;
+    document.querySelectorAll('.newsletter').forEach((box) => {
+      const form = box.querySelector('form');
+      form.action = cfg.action;
+      form.querySelector('input[type=email]').name = cfg.email_field || 'email';
+      Object.entries(cfg.hidden_fields || {}).forEach(([k, v]) => {
+        const h = document.createElement('input');
+        h.type = 'hidden'; h.name = k; h.value = v;
+        form.appendChild(h);
+      });
+      if (cfg.blurb) box.querySelector('.nl-blurb').textContent = cfg.blurb;
+      form.addEventListener('submit', () => {
+        setTimeout(() => { box.querySelector('.nl-done').hidden = false; form.hidden = true; }, 0);
+      });
+      box.hidden = false;
+    });
+  }
+
   const getJson = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
-  Promise.all([getJson(DATA_URL), getJson(TOP_URL).catch(() => ({ coffees: [] })), getJson(SHIP_URL).catch(() => ({ roasters: {} })), getJson(STYLE_URL).catch(() => ({ roasters: {} }))])
-    .then(([data, top, ship, styles]) => {
+  Promise.all([getJson(DATA_URL), getJson(TOP_URL).catch(() => ({ coffees: [] })), getJson(SHIP_URL).catch(() => ({ roasters: {} })), getJson(STYLE_URL).catch(() => ({ roasters: {} })), getJson(MONETIZE_URL).catch(() => ({}))])
+    .then(([data, top, ship, styles, money]) => {
+      affiliates = (money && money.affiliates) || {};
+      setupNewsletter(money && money.newsletter);
       const styleBy = (styles && styles.roasters) || {};
       const shipBy = (ship && ship.roasters) || {};
       topCoffees = top.coffees || [];

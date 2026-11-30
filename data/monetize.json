@@ -1,0 +1,41 @@
+{
+  "_readme": "Paste affiliate links into affiliates.<roaster id>.url once a program approves you. Empty url = the Shop link goes to the roaster's own site. For the newsletter, paste your provider's form action (see MONETIZE.md). Empty action = signup box stays hidden.",
+  "newsletter": {
+    "provider": "kit",
+    "action": "",
+    "email_field": "email_address",
+    "hidden_fields": {}
+  },
+  "affiliates": {
+    "onyx-coffee-lab": {
+      "url": "",
+      "program": "Onyx Coffee Lab via Awin",
+      "rate": "up to 20%, 30-day cookie"
+    },
+    "stumptown-coffee-roasters": {
+      "url": "",
+      "program": "Stumptown via Awin",
+      "rate": "8% new customers, 4% returning, $5 per subscription, 7-day cookie"
+    },
+    "intelligentsia": {
+      "url": "",
+      "program": "Intelligentsia via Awin",
+      "rate": "not published, 7-day cookie"
+    },
+    "blue-bottle-coffee": {
+      "url": "",
+      "program": "Blue Bottle via FlexOffers",
+      "rate": "8% (not subscriptions), 30-day cookie"
+    },
+    "bean-box": {
+      "url": "",
+      "program": "Bean Box via Awin",
+      "rate": "flat fee per subscription, 30-day cookie"
+    },
+    "canyon-coffee": {
+      "url": "",
+      "program": "Canyon Coffee (Los Angeles) via Awin",
+      "rate": "not published, 30-day cookie"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
- "note": "roast = Light/Medium/Dark. source 'Coffee Review' = from reviewed coffees; 'description' = roast words in the roaster's own description (weaker).",
+ "note": "roast = Light/Medium/Dark. source 'Coffee Review' = from reviewed coffees; 'description' = words in the roaster's own description (weaker); 'roaster site' = read from the roaster's shop page. offer = Single origin / Blends.",
  "roasters": {
   "roadmap-coffeeworks-roastery-tasting-room-and-drive-thru": {
    "roast": [
@@ -39,7 +39,10 @@
     "Caramel & nutty",
     "Chocolate"
    ],
-   "source": "Coffee Review"
+   "source": "Coffee Review",
+   "offer": [
+    "Single origin"
+   ]
   },
   "jbc-coffee-roasters": {
    "roast": [
@@ -53,7 +56,10 @@
     "Caramel & nutty",
     "Spice"
    ],
-   "source": "Coffee Review"
+   "source": "Coffee Review",
+   "offer": [
+    "Single origin"
+   ]
   },
   "mostra-coffee": {
    "roast": [
@@ -66,7 +72,10 @@
     "Chocolate",
     "Woody & earthy"
    ],
-   "source": "Coffee Review"
+   "source": "Coffee Review",
+   "offer": [
+    "Single origin"
+   ]
   },
   "bear-lake-coffee": {
    "roast": [
@@ -104,7 +113,11 @@
     "Chocolate",
     "Caramel & nutty"
    ],
-   "source": "Coffee Review"
+   "source": "Coffee Review",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
   },
   "hula-daddy-kona-coffee": {
    "roast": [
@@ -116,7 +129,10 @@
     "Chocolate",
     "Caramel & nutty"
    ],
-   "source": "Coffee Review"
+   "source": "Coffee Review",
+   "offer": [
+    "Single origin"
+   ]
   },
   "corvus-coffee-roasters": {
    "roast": [
@@ -128,7 +144,10 @@
     "Caramel & nutty",
     "Spice"
    ],
-   "source": "Coffee Review"
+   "source": "Coffee Review",
+   "offer": [
+    "Single origin"
+   ]
   },
   "telluride-coffee-roasters": {
    "roast": [
@@ -229,7 +248,11 @@
     "Chocolate",
     "Caramel & nutty"
    ],
-   "source": "Coffee Review"
+   "source": "Coffee Review",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
   },
   "drink-coffee-do-stuff": {
    "roast": [
@@ -242,7 +265,10 @@
     "Chocolate",
     "Caramel & nutty"
    ],
-   "source": "Coffee Review"
+   "source": "Coffee Review",
+   "offer": [
+    "Single origin"
+   ]
   },
   "jaunt-coffee-roasters": {
    "roast": [
@@ -364,7 +390,10 @@
     "Chocolate",
     "Caramel & nutty"
    ],
-   "source": "Coffee Review"
+   "source": "Coffee Review",
+   "offer": [
+    "Single origin"
+   ]
   },
   "temple-coffee-roasters": {
    "roast": [
@@ -378,7 +407,11 @@
     "Woody & earthy",
     "Caramel & nutty"
    ],
-   "source": "Coffee Review"
+   "source": "Coffee Review",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
   },
   "duluth-coffee-company": {
    "roast": [
@@ -440,28 +473,42 @@
     "Dark"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
   },
   "little-waves-coffee-roasters": {
    "roast": [
     "Light"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
   },
   "olympia-coffee-roasting-co": {
    "roast": [
     "Light"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
   },
   "black-white-coffee-roasters": {
    "roast": [
     "Light"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
   },
   "evans-brothers-coffee": {
    "roast": [
@@ -469,7 +516,10 @@
     "Medium"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
   },
   "linea-caffe": {
    "roast": [
@@ -484,7 +534,10 @@
     "Medium"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Blends"
+   ]
   },
   "stumptown-coffee-roasters": {
    "roast": [
@@ -498,7 +551,10 @@
     "Light"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
   },
   "partners-coffee": {
    "roast": [
@@ -506,28 +562,41 @@
     "Medium"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
   },
   "george-howell-coffee": {
    "roast": [
     "Light"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
   },
   "sey-coffee": {
    "roast": [
     "Light"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
   },
   "abracadabra-coffee": {
    "roast": [
     "Light"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
   },
   "go-get-em-tiger": {
    "roast": [
@@ -535,14 +604,21 @@
     "Medium"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
   },
   "heart-coffee-roasters": {
    "roast": [
     "Light"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
   },
   "madcap-coffee": {
    "roast": [
@@ -550,7 +626,11 @@
     "Medium"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
   },
   "metric-coffee": {
    "roast": [
@@ -558,21 +638,30 @@
     "Medium"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
   },
   "oddly-correct": {
    "roast": [
     "Light"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
   },
   "passenger-coffee": {
    "roast": [
     "Light"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
   },
   "sightglass-coffee": {
    "roast": [
@@ -580,7 +669,232 @@
     "Medium"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "equator-coffees": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "bird-rock-coffee-roasters": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "red-rooster-coffee-roaster": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "driftaway-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "noble-coyote-coffee-roasters": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "three-keys-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "wonderstate-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "onyx-coffee-lab": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "greater-goods-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "big-shoulders-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "cafe-kreyol": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "crimson-cup-coffee-tea": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "dessert-oasis-coffee-roasters": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "kafiex-roasters": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "press-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "speckled-ax": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "blue-bottle-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "counter-culture-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "intelligentsia": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "verve-coffee-roasters": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "dragonfly-coffee-roasters": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "klatch-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "treeline-coffee-roasters": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "bridge-city-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
+  },
+  "lightwave-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin"
+   ]
+  },
+  "tandem-coffee-roasters": {
+   "roast": [],
+   "families": [],
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ]
   }
  }
 }

@@ -45,6 +45,13 @@
             <label><input type="radio" name="scope" value="picks" checked><span>Awards &amp; press</span></label>
             <label><input type="radio" name="scope" value="all"><span>All roasters</span></label>
           </div>
+          <div class="chiprow" id="style-chips" role="group" aria-label="Roast style">
+            <button type="button" data-f="filter-roast" data-v="Light" aria-pressed="false">Light</button>
+            <button type="button" data-f="filter-roast" data-v="Medium" aria-pressed="false">Medium</button>
+            <button type="button" data-f="filter-roast" data-v="Dark" aria-pressed="false">Dark</button>
+            <button type="button" data-f="filter-offer" data-v="Single origin" aria-pressed="false">Single origin</button>
+            <button type="button" data-f="filter-offer" data-v="Blends" aria-pressed="false">Blends</button>
+          </div>
           <details id="more-filters">
             <summary>Filters <span id="filter-badge" class="pill" hidden></span></summary>
             <div class="filter-grid">
@@ -52,7 +59,8 @@
               <select id="filter-state" aria-label="State"><option value="">All states</option></select>
               <select id="filter-award" aria-label="Award"><option value="">Any award</option></select>
               <select id="filter-origin" aria-label="Origin"><option value="">Any origin</option></select>
-              <select id="filter-roast" aria-label="Roast"><option value="">Any roast</option><option>Light</option><option>Medium</option><option>Dark</option></select>
+              <select id="filter-roast" aria-label="Roast"><option value="">Any roast</option><option>Light</option><option>Medium</option><option>Dark</option><option value="unknown">Roast unknown</option></select>
+              <select id="filter-offer" aria-label="Single origin or blends"><option value="">Single origins or blends</option><option>Single origin</option><option>Blends</option><option value="unknown">Unknown</option></select>
               <select id="filter-flavor" aria-label="Flavor"><option value="">Any flavor</option></select>
             </div>
             <select id="filter-ship" aria-label="Free shipping">

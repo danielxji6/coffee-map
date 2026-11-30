@@ -253,7 +253,16 @@
     if (r.award_count) return 'award';
     return '';
   }
-  function redraw() { drawDots(); drawLabels(); drawLines(); }
+  function redraw() {
+    drawDots(); drawLabels(); drawLines();
+    // Keep the list in step with what the map shows.
+    if (!$('panel-roasters').hidden && typeof renderList === 'function') { shown = PAGE; renderList(); }
+  }
+  function mapZoomed() { return zoomK() > 1.05; }
+  function inMapView(r) {
+    const xy = xyOf(r);
+    return xy && xy[0] >= view[0] && xy[0] <= view[0] + view[2] && xy[1] >= view[1] && xy[1] <= view[1] + view[3];
+  }
   function drawDots() {
     const ppu = pxPerUnit();
     if (!ppu) return;
@@ -420,6 +429,7 @@
     const sub = $('filter-sub').checked;
     const shipMax = $('filter-ship').value;
     const roastF = $('filter-roast').value;
+    const offerF = $('filter-offer').value;
     const flavF = $('filter-flavor').value;
     const tasteF = $('filter-taste').checked && taste.families.length;
     const untried = $('filter-untried').checked;
@@ -431,7 +441,8 @@
       if (aw && !r.awards.some((a) => a.award === aw)) return false;
       if (og && !r.origins.includes(og)) return false;
       if (sub && r.subscription !== 'yes') return false;
-      if (roastF && !(r.style && r.style.roast.includes(roastF))) return false;
+      if (roastF === 'unknown' ? r.style && r.style.roast.length : roastF && !(r.style && r.style.roast.includes(roastF))) return false;
+      if (offerF === 'unknown' ? r.style && r.style.offer && r.style.offer.length : offerF && !(r.style && r.style.offer && r.style.offer.includes(offerF))) return false;
       if (flavF && !(r.style && r.style.families.includes(flavF))) return false;
       if (tasteF && !matchesTaste(r.style)) return false;
       if (shipMax !== '' && !(r.ship && r.ship.free_shipping_over != null && r.ship.free_shipping_over <= Number(shipMax))) return false;
@@ -451,8 +462,22 @@
     return out;
   }
 
+  // Quick style chips above the list; they drive the Roast and Coffees selects in Filters.
+  function syncChips() {
+    document.querySelectorAll('#style-chips [data-f]').forEach((b) => {
+      b.setAttribute('aria-pressed', $(b.dataset.f).value === b.dataset.v ? 'true' : 'false');
+    });
+  }
+  $('style-chips').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-f]');
+    if (!b) return;
+    const sel = $(b.dataset.f);
+    sel.value = sel.value === b.dataset.v ? '' : b.dataset.v;
+    shown = PAGE; saveUi(); renderRoasters();
+  });
+
   function activeFilterCount() {
-    return ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-flavor'].filter((id) => $(id).value).length
+    return ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-offer', 'filter-flavor'].filter((id) => $(id).value).length
       + ['filter-sub', 'filter-untried', 'filter-taste'].filter((id) => $(id).checked).length;
   }
 
@@ -466,12 +491,13 @@
   };
   const icon = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
   const roastText = (r) => (r.style && r.style.roast.length ? `${r.style.roast.join('–')} roast` : '');
+  const offerText = (r) => (r.style && r.style.offer && r.style.offer.length ? (r.style.offer.length === 2 ? 'Single origins & blends' : r.style.offer[0] === 'Blends' ? 'Blends' : 'Single origins') : '');
 
   // One list row per roaster: name, place, and the single best credential.
   function cardHtml(r) {
     const n = tried(r);
     const flag = flags[r.id];
-    const sub = [`${esc(r.city)}, ${esc(r.state)}`, roastText(r) && esc(roastText(r)), n ? `<span class="tag tried">Bought ${n}×</span>` : '', flag ? `<span class="tag flag">Flagged</span>` : ''].filter(Boolean).join(' · ');
+    const sub = [`${esc(r.city)}, ${esc(r.state)}`, roastText(r) && esc(roastText(r)), offerText(r) && esc(offerText(r)), n ? `<span class="tag tried">Bought ${n}×</span>` : '', flag ? `<span class="tag flag">Flagged</span>` : ''].filter(Boolean).join(' · ');
     const cred = r.topAward
       ? `<p class="cred award">${icon('award')}<span>${esc(awardLabel(r.topAward))}${r.award_count > 1 ? ` <span class="more-n">+${r.award_count - 1}</span>` : ''}</span></p>`
       : !r.bestScore && r.mentions.length ? `<p class="cred">${esc(r.mentions[0])}</p>` : '';
@@ -521,8 +547,10 @@
           <div class="a-meta">${esc(c.price)}${c.per_oz ? ` (${money(c.per_oz)}/oz)` : ''} · ${esc(c.date)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">Review ↗</a></div></li>`).join('')}</ul>` : ''}
       ${r.mentions.length ? `<h4>Press mentions</h4><ul>${r.mentions.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
       ${r.offerings ? `<h4>Beans</h4><p>${esc(r.offerings)}</p>` : ''}
-      ${r.style ? `<h4>Roast and flavor</h4><p>${esc([roastText(r), r.style.families.join(', ')].filter(Boolean).join(' · '))}</p>` : ''}
-      ${r.style && r.style.source === 'description' ? '<p class="fine">Roast style is read from the roaster\'s description, not from a tasting.</p>' : ''}
+      <h4>Roast style</h4><p>${esc([roastText(r) || 'Roast level unknown', offerText(r) || 'Single origin or blends unknown'].join(' · '))}</p>
+      ${r.style && r.style.families.length ? `<p class="meta">Flavors: ${esc(r.style.families.join(', '))}</p>` : ''}
+      ${r.style && r.style.source === 'description' ? '<p class="fine">Read from the roaster\'s description, not from their shop.</p>' : ''}
+      ${r.style && r.style.source === 'roaster site' && r.style.checked ? `<p class="fine">From ${r.style.source_url ? `<a href="${esc(r.style.source_url)}" target="_blank" rel="noopener">their shop</a>` : 'their shop'}, checked ${esc(r.style.checked)}.</p>` : ''}
       ${r.origins.length ? `<h4>Origins</h4><div class="chips">${r.origins.map((o) => `<span class="chip">${esc(o)}</span>`).join('')}</div>` : ''}
       ${r.ship ? `<h4>Ordering</h4>
         ${shipText(r.ship) ? `<p>${esc(shipText(r.ship))}${r.ship.flat_shipping != null && r.ship.free_shipping_over ? `, otherwise ${dollars(r.ship.flat_shipping)}` : ''}</p>` : ''}
@@ -546,9 +574,13 @@
 
   function renderList() {
     let items = filtered();
+    // When the map is zoomed in, the list shows only what's in view.
+    const inView = mapZoomed();
+    if (inView) items = items.filter((r) => inMapView(r) || r.id === selectedId);
     lastFiltered = items;
     const total = scope() === 'picks' && !$('search').value ? roasters.filter((r) => r.pick).length : roasters.length;
-    $('result-count').textContent = `${items.length.toLocaleString()} of ${total.toLocaleString()} roasters`;
+    $('result-count').textContent = inView ? `${items.length.toLocaleString()} in map view` : `${items.length.toLocaleString()} of ${total.toLocaleString()} roasters`;
+    syncChips();
     const fc = activeFilterCount();
     $('filter-badge').hidden = !fc;
     $('filter-badge').textContent = fc;
@@ -770,11 +802,11 @@
   const onFilter = () => { shown = PAGE; saveUi(); renderRoasters(); };
   let searchTimer;
   $('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(onFilter, 150); });
-  ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-flavor', 'filter-taste', 'filter-sub', 'filter-untried', 'filter-hideflag', 'sort']
+  ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-offer', 'filter-flavor', 'filter-taste', 'filter-sub', 'filter-untried', 'filter-hideflag', 'sort']
     .forEach((id) => $(id).addEventListener('change', onFilter));
   document.querySelectorAll('input[name=scope]').forEach((el) => el.addEventListener('change', onFilter));
   $('clear-filters').addEventListener('click', () => {
-    ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-flavor'].forEach((id) => { $(id).value = ''; });
+    ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-offer', 'filter-flavor'].forEach((id) => { $(id).value = ''; });
     ['filter-sub', 'filter-untried', 'filter-taste'].forEach((id) => { $(id).checked = false; });
     onFilter();
   });

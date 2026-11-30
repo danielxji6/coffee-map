@@ -81,9 +81,49 @@ for r in roasters:
     found = roast_from_text(" ".join(filter(None, [r.get("focus"), r.get("offerings")])))
     if found:
         styles[r["id"]] = {"roast": found, "families": [], "source": "description"}
+# Roast levels and single origin / blends read from roasters' own shop pages
+# (data/roast-style.src.jsonl, one line per roaster we checked).
+import os, re
+research = {}
+if os.path.exists("data/roast-style.src.jsonl"):
+    for line in open("data/roast-style.src.jsonl"):
+        line = line.strip()
+        if line:
+            x = json.loads(line)
+            research[x["id"]] = x
+known_ids = {r["id"] for r in roasters}
+for rid, x in research.items():
+    if rid not in known_ids:
+        print("roast-style: unknown roaster id", rid)
+        continue
+    s = styles.setdefault(rid, {"roast": [], "families": [], "source": "roaster site"})
+    roast = [roast_bucket(v) for v in (x.get("roast") or []) if roast_bucket(v)]
+    if roast:
+        if s["source"] == "description":
+            s["roast"] = []
+        for v in roast:
+            if v not in s["roast"]:
+                s["roast"].append(v)
+        if s["source"] == "description":
+            s["source"] = "roaster site"
+    s["offer"] = [k for k, flag in (("Single origin", x.get("single_origin")), ("Blends", x.get("blends"))) if flag]
+    s["checked"] = x.get("checked")
+    s["source_url"] = x.get("source_url")
+# Otherwise guess single origin / blends from the roaster's own description words.
+for r in roasters:
+    text = " ".join(filter(None, [r.get("focus"), r.get("offerings")])).lower()
+    offer = []
+    if re.search(r"single[- ]origin|microlot|gesha|geisha|estate|\blots?\b", text):
+        offer.append("Single origin")
+    if re.search(r"\bblends?\b", text):
+        offer.append("Blends")
+    if offer and r["id"] in styles and "offer" not in styles[r["id"]]:
+        styles[r["id"]]["offer"] = offer
+    elif offer and r["id"] not in styles:
+        styles[r["id"]] = {"roast": [], "families": [], "source": "description", "offer": offer}
 for s in styles.values():
     s["roast"].sort(key=["Light", "Medium", "Dark"].index)
-json.dump({"note": "roast = Light/Medium/Dark. source 'Coffee Review' = from reviewed coffees; 'description' = roast words in the roaster's own description (weaker).",
+json.dump({"note": "roast = Light/Medium/Dark. source 'Coffee Review' = from reviewed coffees; 'description' = words in the roaster's own description (weaker); 'roaster site' = read from the roaster's shop page. offer = Single origin / Blends.",
            "roasters": styles}, open("data/styles.json", "w"), indent=1, ensure_ascii=False)
 print(len(styles), "roaster styles,", sum(1 for s in styles.values() if s["source"] == "Coffee Review"), "from reviews")
 json.dump({"source": "Coffee Review (coffeereview.com), US roasters, reviews Jul 2025 - Nov 2026", "updated": "2026-11-29", "coffees": out},

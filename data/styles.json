@@ -527,7 +527,13 @@
     "Medium"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://lineacaffe.com/shop/coffee/"
   },
   "nossa-familia-coffee": {
    "roast": [
@@ -544,7 +550,13 @@
     "Medium"
    ],
    "families": [],
-   "source": "description"
+   "source": "description",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://www.stumptowncoffee.com/"
   },
   "sweet-bloom-coffee": {
    "roast": [
@@ -675,29 +687,292 @@
    ]
   },
   "equator-coffees": {
-   "roast": [],
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
    "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin"
-   ]
-  },
-  "bird-rock-coffee-roasters": {
-   "roast": [],
-   "families": [],
-   "source": "description",
+   "source": "roaster site",
    "offer": [
     "Single origin",
     "Blends"
-   ]
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://equatorcoffees.com/"
+  },
+  "bird-rock-coffee-roasters": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://www.birdrockcoffee.com/collections/roasted-coffee"
   },
   "red-rooster-coffee-roaster": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://redroostercoffee.com/"
+  },
+  "noble-coyote-coffee-roasters": {
    "roast": [],
    "families": [],
-   "source": "description",
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://www.noblecoyotecoffee.com/shop"
+  },
+  "three-keys-coffee": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://threekeyscoffee.com/collections/coffee-1"
+  },
+  "wonderstate-coffee": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://wonderstate.com/collections/all"
+  },
+  "crimson-cup-coffee-tea": {
+   "roast": [],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "http://www.crimsoncup.com/"
+  },
+  "onyx-coffee-lab": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://onyxcoffeelab.com/collections/coffee"
+  },
+  "greater-goods-coffee": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://greatergoodsroasting.com/"
+  },
+  "big-shoulders-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "roaster site",
    "offer": [
     "Single origin"
-   ]
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://bigshoulderscoffee.com/collections/coffee"
+  },
+  "cafe-kreyol": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://cafekreyol.com/shop/type/roasted-coffee/"
+  },
+  "kafiex-roasters": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://www.kafiex.com/collections/all-coffee"
+  },
+  "press-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://presscoffee.com/"
+  },
+  "speckled-ax": {
+   "roast": [],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://speckledax.com/"
+  },
+  "blue-bottle-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://bluebottlecoffee.com/"
+  },
+  "counter-culture-coffee": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://counterculturecoffee.com/"
+  },
+  "intelligentsia": {
+   "roast": [],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://www.intelligentsia.com/collections/all-coffee"
+  },
+  "verve-coffee-roasters": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://vervecoffee.com/"
+  },
+  "dragonfly-coffee-roasters": {
+   "roast": [
+    "Light",
+    "Medium",
+    "Dark"
+   ],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://dragonflycoffeeroasters.com/"
+  },
+  "klatch-coffee": {
+   "roast": [],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://klatchcoffee.com/"
+  },
+  "treeline-coffee-roasters": {
+   "roast": [],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "https://treelinecoffee.com/collections/coffee"
+  },
+  "evermore-coffee-roasters": {
+   "roast": [],
+   "families": [],
+   "source": "roaster site",
+   "offer": [
+    "Single origin",
+    "Blends"
+   ],
+   "checked": "2026-11-30",
+   "source_url": "http://www.evermorecoffee.com/"
   },
   "driftaway-coffee": {
    "roast": [],
@@ -707,75 +982,6 @@
     "Single origin"
    ]
   },
-  "noble-coyote-coffee-roasters": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin"
-   ]
-  },
-  "three-keys-coffee": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin"
-   ]
-  },
-  "wonderstate-coffee": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin",
-    "Blends"
-   ]
-  },
-  "onyx-coffee-lab": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin",
-    "Blends"
-   ]
-  },
-  "greater-goods-coffee": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin",
-    "Blends"
-   ]
-  },
-  "big-shoulders-coffee": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin",
-    "Blends"
-   ]
-  },
-  "cafe-kreyol": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin"
-   ]
-  },
-  "crimson-cup-coffee-tea": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin",
-    "Blends"
-   ]
-  },
   "dessert-oasis-coffee-roasters": {
    "roast": [],
    "families": [],
@@ -783,91 +989,6 @@
    "offer": [
     "Single origin",
     "Blends"
-   ]
-  },
-  "kafiex-roasters": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin"
-   ]
-  },
-  "press-coffee": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin"
-   ]
-  },
-  "speckled-ax": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin"
-   ]
-  },
-  "blue-bottle-coffee": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin",
-    "Blends"
-   ]
-  },
-  "counter-culture-coffee": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin",
-    "Blends"
-   ]
-  },
-  "intelligentsia": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin",
-    "Blends"
-   ]
-  },
-  "verve-coffee-roasters": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin",
-    "Blends"
-   ]
-  },
-  "dragonfly-coffee-roasters": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin"
-   ]
-  },
-  "klatch-coffee": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin",
-    "Blends"
-   ]
-  },
-  "treeline-coffee-roasters": {
-   "roast": [],
-   "families": [],
-   "source": "description",
-   "offer": [
-    "Single origin"
    ]
   },
   "bridge-city-coffee": {

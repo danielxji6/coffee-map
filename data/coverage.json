@@ -771,6 +771,166 @@
    "roasters": 5,
    "added_this_pass": 2,
    "status": "pass 1 done"
+  },
+  {
+   "area": "Richmond, VA",
+   "state": "VA",
+   "lat_range": [
+    37.3,
+    37.8
+   ],
+   "lng_range": [
+    -77.8,
+    -77.2
+   ],
+   "date": "2026-11-30",
+   "roasters": 15,
+   "added_this_pass": 0,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Washington, DC area",
+   "state": "DC/MD/VA",
+   "lat_range": [
+    38.6,
+    39.2
+   ],
+   "lng_range": [
+    -77.5,
+    -76.8
+   ],
+   "date": "2026-11-30",
+   "roasters": 33,
+   "added_this_pass": 9,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Baltimore, MD",
+   "state": "MD",
+   "lat_range": [
+    39.1,
+    39.5
+   ],
+   "lng_range": [
+    -76.9,
+    -76.4
+   ],
+   "date": "2026-11-30",
+   "roasters": 13,
+   "added_this_pass": 0,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Philadelphia, PA",
+   "state": "PA/NJ/DE",
+   "lat_range": [
+    39.7,
+    40.3
+   ],
+   "lng_range": [
+    -75.6,
+    -74.9
+   ],
+   "date": "2026-11-30",
+   "roasters": 43,
+   "added_this_pass": 12,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Pittsburgh, PA",
+   "state": "PA",
+   "lat_range": [
+    40.2,
+    40.7
+   ],
+   "lng_range": [
+    -80.3,
+    -79.7
+   ],
+   "date": "2026-11-30",
+   "roasters": 18,
+   "added_this_pass": 4,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "New York City, NY",
+   "state": "NY/NJ",
+   "lat_range": [
+    40.5,
+    41.0
+   ],
+   "lng_range": [
+    -74.3,
+    -73.7
+   ],
+   "date": "2026-11-30",
+   "roasters": 98,
+   "added_this_pass": 13,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Boston, MA",
+   "state": "MA",
+   "lat_range": [
+    42.1,
+    42.7
+   ],
+   "lng_range": [
+    -71.4,
+    -70.8
+   ],
+   "date": "2026-11-30",
+   "roasters": 20,
+   "added_this_pass": 3,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Portland, ME",
+   "state": "ME",
+   "lat_range": [
+    43.5,
+    43.9
+   ],
+   "lng_range": [
+    -70.5,
+    -70.1
+   ],
+   "date": "2026-11-30",
+   "roasters": 12,
+   "added_this_pass": 2,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Providence, RI",
+   "state": "RI",
+   "lat_range": [
+    41.6,
+    42.0
+   ],
+   "lng_range": [
+    -71.6,
+    -71.2
+   ],
+   "date": "2026-11-30",
+   "roasters": 8,
+   "added_this_pass": 1,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Burlington, VT",
+   "state": "VT",
+   "lat_range": [
+    44.3,
+    44.7
+   ],
+   "lng_range": [
+    -73.4,
+    -72.9
+   ],
+   "date": "2026-11-30",
+   "roasters": 5,
+   "added_this_pass": 0,
+   "status": "pass 1 done"
   }
  ]
 }

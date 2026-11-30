@@ -164,87 +164,100 @@
   const tried = (r) => triedCache.get(r.id) || 0;
 
   // ---------- Map ----------
-  const map = L.map('map', { zoomControl: false });
-  if (window.matchMedia('(min-width: 900px)').matches) L.control.zoom({ position: 'topright' }).addTo(map);
-  else map.attributionControl.setPosition('topright');
-  // Fit the lower 48 into the part of the screen the panel leaves free.
-  const fitUS = () => {
-    const wide = window.matchMedia('(min-width: 900px)').matches;
-    const sh = document.getElementById('sidebar').getBoundingClientRect();
-    map.fitBounds([[24.5, -124.8], [49.4, -66.9]], wide ? { paddingTopLeft: [sh.right + 16, 16], paddingBottomRight: [16, 16] } : { paddingTopLeft: [8, 24], paddingBottomRight: [8, window.innerHeight - sh.top + 8] });
-  };
-  fitUS();
-  // Muted CARTO basemaps keep the map quiet so the roaster pins stand out.
-  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  const tiles = L.tileLayer('', {
-    maxZoom: 19, subdomains: 'abcd', detectRetina: true,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Places: <a href="https://overturemaps.org">Overture Maps Foundation</a>',
-  }).addTo(map);
-  const setTiles = () => tiles.setUrl(`https://{s}.basemaps.cartocdn.com/${darkQuery.matches ? 'dark_all' : 'light_all'}/{z}/{x}/{y}.png`);
-  setTiles();
-  if (darkQuery.addEventListener) darkQuery.addEventListener('change', setTiles);
+  // A plain US map drawn from a local file (state shapes from the US Census via us-atlas).
+  // No tile server: tap a state to zoom in and filter the list.
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const W = 975; const H = 610;
+  const svg = $('map');
+  const proj = d3.geoAlbersUsa().scale(1300).translate([W / 2, H / 2]);
+  const statesG = document.createElementNS(SVGNS, 'g'); statesG.setAttribute('class', 'states');
+  const dotsG = document.createElementNS(SVGNS, 'g'); dotsG.setAttribute('class', 'dots');
+  svg.append(statesG, dotsG);
+  let stateShapes = new Map();
+  let view = [0, 0, W, H];
+  let focusedState = '';
+  let dotList = [];
 
-  const cluster = L.markerClusterGroup({
-    chunkedLoading: true,
-    showCoverageOnHover: false,
-    maxClusterRadius: (z) => (z >= 10 ? 30 : 50),
-    disableClusteringAtZoom: 13,
-    iconCreateFunction: (c) => {
-      const kids = c.getAllChildMarkers();
-      const n = c.getChildCount();
-      const award = kids.some((m) => m.options.awarded);
-      const size = n < 10 ? 30 : n < 100 ? 36 : n < 1000 ? 44 : 52;
-      return L.divIcon({ html: `<div class="cluster${award ? ' has-award' : ''}">${n}</div>`, className: '', iconSize: [size, size] });
-    },
-  });
-  map.addLayer(cluster);
-
-  const iconCache = new Map();
+  function xyOf(r) {
+    if (r.xy === undefined) r.xy = typeof r.lat === 'number' && typeof r.lng === 'number' ? proj([r.lng, r.lat]) : null;
+    return r.xy;
+  }
+  function boxFor(abbr) {
+    const s = stateShapes.get(abbr);
+    if (!s) return [0, 0, W, H];
+    let [x0, y0, x1, y1] = s.bbox;
+    const pad = 0.12;
+    let w = Math.max(x1 - x0, 60) * (1 + pad * 2); let h = Math.max(y1 - y0, 40) * (1 + pad * 2);
+    if (w / h > W / H) h = w * H / W; else w = h * W / H;
+    return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h];
+  }
+  let anim = 0;
+  function setView(target) {
+    const from = view.slice();
+    const t0 = performance.now();
+    cancelAnimationFrame(anim);
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / 320);
+      const e = 1 - Math.pow(1 - k, 3);
+      view = from.map((v, i) => v + (target[i] - v) * e);
+      svg.setAttribute('viewBox', view.map((v) => v.toFixed(1)).join(' '));
+      if (k < 1) anim = requestAnimationFrame(step); else drawDots();
+    };
+    anim = requestAnimationFrame(step);
+  }
+  function focusState(abbr) {
+    focusedState = abbr || '';
+    statesG.querySelectorAll('path').forEach((p) => p.classList.toggle('on', p.dataset.abbr === focusedState));
+    $('map-reset').hidden = !focusedState;
+    setView(boxFor(focusedState));
+  }
   function pinKind(r) {
+    if (r.id === selectedId) return 'sel';
     if (tried(r)) return 'tried';
     if (wish[r.id]) return 'wish';
     if (r.award_count) return 'award';
     return '';
   }
-  function pinSize(r) {
-    if (r.award_count) return Math.min(14 + r.award_count * 2, 26);
-    return r.pick ? 13 : 11;
+  function drawDots() {
+    const k = W / view[2];
+    const base = { sel: 7, tried: 4, wish: 4, award: 3.6, '': 2.2 };
+    const rank = { '': 0, award: 1, wish: 2, tried: 3, sel: 4 };
+    const items = dotList.map((r) => [r, xyOf(r), pinKind(r)]).filter((d) => d[1]).sort((a, b) => rank[a[2]] - rank[b[2]]);
+    dotsG.innerHTML = items.map(([r, [x, y], kind]) =>
+      `<circle class="dot ${kind}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(base[kind] / Math.sqrt(k)).toFixed(2)}" data-id="${esc(r.id)}"></circle>`).join('');
   }
-  function iconFor(r) {
-    const kind = pinKind(r);
-    const size = pinSize(r);
-    const sel = r.id === selectedId ? ' selected' : '';
-    const key = `${kind}|${size}|${sel}`;
-    if (!iconCache.has(key)) {
-      iconCache.set(key, L.divIcon({ className: '', html: `<div class="pin ${kind}${sel}"></div>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] }));
-    }
-    return iconCache.get(key);
-  }
-
-  const markers = new Map();
-  function markerFor(r) {
-    let m = markers.get(r.id);
-    if (!m) {
-      m = L.marker([r.lat, r.lng], { icon: iconFor(r), title: r.name, awarded: r.award_count > 0, zIndexOffset: r.award_count * 100 });
-      m.on('click', () => select(r.id, { fromMap: true }));
-      markers.set(r.id, m);
-    }
-    return m;
-  }
-  function refreshIcon(id) {
-    const r = byId.get(id);
-    const m = markers.get(id);
-    if (r && m) m.setIcon(iconFor(r));
-  }
-
-  let markerKey = '';
+  function refreshIcon() { drawDots(); }
   function renderMarkers(list) {
-    const key = list.map((r) => r.id).join(',');
-    if (key === markerKey) return;
-    markerKey = key;
-    cluster.clearLayers();
-    cluster.addLayers(list.filter((r) => typeof r.lat === 'number' && typeof r.lng === 'number').map(markerFor));
+    dotList = list;
+    drawDots();
+    const st = $('filter-state').value;
+    if (st !== focusedState) focusState(st);
+    $('map-caption').textContent = `${list.length.toLocaleString()} roaster${list.length === 1 ? '' : 's'}${st && stateShapes.get(st) ? ` in ${stateShapes.get(st).name}` : ''}. Tap a state to zoom in.`;
   }
+  // Taps: a dot within reach wins, otherwise the state under the finger.
+  svg.addEventListener('click', (e) => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const pxPerUnit = svg.getBoundingClientRect().width / view[2];
+    let best = null; let bestD = 14 / pxPerUnit;
+    dotList.forEach((r) => {
+      const xy = xyOf(r); if (!xy) return;
+      const d = Math.hypot(xy[0] - p.x, xy[1] - p.y);
+      if (d < bestD) { bestD = d; best = r; }
+    });
+    if (best && focusedState) { select(best.id); return; }
+    const path = e.target.closest('path[data-abbr]');
+    if (path && path.dataset.abbr !== focusedState) {
+      $('filter-state').value = path.dataset.abbr;
+      shown = PAGE; renderRoasters();
+    } else if (best) select(best.id);
+  });
+  $('map-reset').addEventListener('click', () => { $('filter-state').value = ''; shown = PAGE; renderRoasters(); });
+  fetch('data/us-states.json').then((r) => r.json()).then((us) => {
+    us.states.forEach((s) => stateShapes.set(s.abbr, s));
+    statesG.innerHTML = us.states.map((s) => `<path data-abbr="${s.abbr}" d="${s.d}"><title>${esc(s.name)}</title></path>`).join('');
+    focusState($('filter-state').value);
+  }).catch(() => {});
 
   // ---------- Filters ----------
   const ui = load(KEYS.ui, {});
@@ -293,7 +306,7 @@
 
   function activeFilterCount() {
     return ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-flavor'].filter((id) => $(id).value).length
-      + ['filter-sub', 'filter-untried', 'filter-view', 'filter-taste'].filter((id) => $(id).checked).length;
+      + ['filter-sub', 'filter-untried', 'filter-taste'].filter((id) => $(id).checked).length;
   }
 
   // ---------- Cards ----------
@@ -386,10 +399,6 @@
 
   function renderList() {
     let items = filtered();
-    if ($('filter-view').checked) {
-      const b = map.getBounds();
-      items = items.filter((r) => b.contains([r.lat, r.lng]));
-    }
     lastFiltered = items;
     const total = scope() === 'picks' && !$('search').value ? roasters.filter((r) => r.pick).length : roasters.length;
     $('result-count').textContent = `${items.length.toLocaleString()} of ${total.toLocaleString()} roasters`;
@@ -524,56 +533,9 @@
     }
   });
 
-  // ---------- Bottom sheet ----------
-  const sheet = $('sidebar');
-  const sheetBody = $('sheet-body');
+  const sheetBody = document.scrollingElement;
+  const toTop = () => window.scrollTo({ top: 0 });
   const desktop = window.matchMedia('(min-width: 900px)');
-  function setSnap(name) { sheet.dataset.snap = name; sheet.style.height = ''; }
-  function sheetTop() { return desktop.matches ? 0 : sheet.getBoundingClientRect().top; }
-  // Center a point in the part of the map the sheet doesn't cover.
-  function flyToVisible(latlng, zoom) {
-    const size = map.getSize();
-    let dx = 0; let dy = 0;
-    if (desktop.matches) {
-      const right = sheet.getBoundingClientRect().right;
-      dx = size.x / 2 - (right + (size.x - right) / 2);
-    } else {
-      const top = sheetTop();
-      dy = size.y / 2 - top / 2;
-    }
-    const p = map.project(latlng, zoom).add([dx, dy]);
-    map.flyTo(map.unproject(p, zoom), zoom, { duration: 0.6 });
-  }
-  (function initSheet() {
-    const g = $('grabber');
-    const order = ['peek', 'half', 'full'];
-    let startY = 0; let startH = 0; let dragging = false; let moved = false;
-    g.addEventListener('pointerdown', (e) => {
-      if (desktop.matches) return;
-      dragging = true; moved = false; startY = e.clientY; startH = sheet.getBoundingClientRect().height;
-      g.setPointerCapture(e.pointerId); sheet.classList.add('dragging');
-    });
-    g.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dy = startY - e.clientY;
-      if (Math.abs(dy) > 4) moved = true;
-      sheet.style.height = `${Math.max(96, Math.min(window.innerHeight - 40, startH + dy))}px`;
-    });
-    const end = () => {
-      if (!dragging) return;
-      dragging = false; sheet.classList.remove('dragging');
-      if (!moved) { const i = order.indexOf(sheet.dataset.snap); setSnap(order[(i + 1) % order.length]); return; }
-      const h = sheet.getBoundingClientRect().height / window.innerHeight;
-      setSnap(h < 0.33 ? 'peek' : h < 0.72 ? 'half' : 'full');
-    };
-    g.addEventListener('pointerup', end);
-    g.addEventListener('pointercancel', end);
-    g.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const i = order.indexOf(sheet.dataset.snap); setSnap(order[(i + 1) % order.length]); }
-    });
-    $('search').addEventListener('focus', () => { if (!desktop.matches && sheet.dataset.snap === 'peek') setSnap('half'); });
-  })();
-
   let detailFrom = 'roasters';
   function currentTab() { const t = document.querySelector('.tab.active'); return t ? t.dataset.tab : 'roasters'; }
   function renderDetail() {
@@ -585,9 +547,9 @@
     detailFrom = currentTab();
     ['roasters', 'top', 'wish', 'log', 'stats'].forEach((p) => { $(`panel-${p}`).hidden = true; });
     $('detail-view').hidden = false;
+    document.body.dataset.view = 'detail';
     renderDetail();
-    sheetBody.scrollTop = 0;
-    if (!desktop.matches && sheet.dataset.snap !== 'full') setSnap('half');
+    toTop();
   }
   function closeDetail() {
     const old = selectedId;
@@ -609,7 +571,10 @@
     openDetail(r);
     renderList();
     renderWish();
-    if (fly || fromMap) flyToVisible([r.lat, r.lng], fromMap ? map.getZoom() : Math.max(map.getZoom(), 13));
+    if (r.state && stateShapes.has(r.state) && r.state !== focusedState && !$('filter-state').value) {
+      focusedState = r.state; statesG.querySelectorAll('path').forEach((p) => p.classList.toggle('on', p.dataset.abbr === r.state));
+      $('map-reset').hidden = false; setView(boxFor(r.state));
+    }
   }
 
   function toggleWish(id) {
@@ -656,16 +621,15 @@
   const onFilter = () => { shown = PAGE; saveUi(); renderRoasters(); };
   let searchTimer;
   $('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(onFilter, 150); });
-  ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-flavor', 'filter-taste', 'filter-sub', 'filter-untried', 'filter-view', 'filter-hideflag', 'sort']
+  ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-flavor', 'filter-taste', 'filter-sub', 'filter-untried', 'filter-hideflag', 'sort']
     .forEach((id) => $(id).addEventListener('change', onFilter));
   document.querySelectorAll('input[name=scope]').forEach((el) => el.addEventListener('change', onFilter));
   $('clear-filters').addEventListener('click', () => {
     ['filter-region', 'filter-state', 'filter-award', 'filter-origin', 'filter-ship', 'filter-roast', 'filter-flavor'].forEach((id) => { $(id).value = ''; });
-    ['filter-sub', 'filter-untried', 'filter-view', 'filter-taste'].forEach((id) => { $(id).checked = false; });
+    ['filter-sub', 'filter-untried', 'filter-taste'].forEach((id) => { $(id).checked = false; });
     onFilter();
   });
   $('more-btn').addEventListener('click', () => { shown += PAGE; renderList(); });
-  map.on('moveend', () => { if ($('filter-view').checked) { shown = PAGE; renderList(); } });
 
   function saveUi() {
     save(KEYS.ui, {
@@ -680,8 +644,8 @@
     $('detail-view').hidden = true;
     if (name === 'stats') renderStats();
     if (name === 'top') renderTop();
-    sheetBody.scrollTop = 0;
-    if (!desktop.matches && sheet.dataset.snap === 'peek') setSnap('half');
+    document.body.dataset.view = name;
+    toTop();
   }
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
 
@@ -795,7 +759,7 @@
       fillForm(e, act === 'edit');
       $('log-form-title').textContent = act === 'edit' ? 'Edit bag' : 'Log the same bean again';
       $('log-cancel').hidden = false;
-      sheetBody.scrollTop = 0;
+      toTop();
     } else if (act === 'show') {
       select(e.roasterId);
     }
@@ -881,7 +845,7 @@
       if (data.wish && typeof data.wish === 'object') wish = { ...wish, ...data.wish };
       if (data.flags && typeof data.flags === 'object') flags = { ...flags, ...data.flags };
       saveLog(); saveWish(); saveFlags();
-      markers.forEach((_, id) => refreshIcon(id));
+      drawDots();
       renderAll();
       $('io-note').textContent = `Imported ${entries.length} bags${data.wish ? `, ${Object.keys(data.wish).length} want-to-try` : ''}${data.flags ? `, ${Object.keys(data.flags).length} flags` : ''}.`;
     } catch (e) {

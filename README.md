@@ -54,4 +54,4 @@ Place data includes [Overture Maps Foundation](https://overturemaps.org) data un
 
 An optional `beans: [{name, origin, process, roast, notes}]` array is also shown if present. See `data/RESEARCH.md` for sources and what's verified versus guessed.
 
-Leaflet 1.9.4 (BSD-2-Clause) and Leaflet.markercluster 1.5.3 (MIT) are vendored in `vendor/`.
+The map is a plain SVG of US states (`data/us-states.json`, built from us-atlas 3.0.1, US Census Bureau boundaries) drawn with d3-geo 3.1.1 (ISC), vendored in `vendor/d3/`. No map tile server is used.

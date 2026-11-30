@@ -12,16 +12,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div id="map" class="map" aria-label="Map of roasters"></div>
+<body data-view="roasters">
+  <header class="topbar">
+    <h1>Coffee Map</h1>
+    <p class="tagline">US coffee roasters, their awards, and your beans</p>
+  </header>
 
-  <aside class="sheet" id="sidebar" data-snap="half" aria-label="Roasters">
-    <div class="grabber" id="grabber" role="button" tabindex="0" aria-label="Resize panel"><span></span></div>
-    <div class="sheet-body" id="sheet-body">
+  <main class="layout">
+    <section class="mapcard" aria-label="Map">
+      <svg id="map" class="map" viewBox="0 0 975 610" role="img" aria-label="Map of US roasters by state"></svg>
+      <button type="button" id="map-reset" class="map-reset" hidden>All states</button>
+      <p class="map-caption"><span id="map-caption"></span></p>
+      <p class="legend"><span><i class="dot award"></i>Award winner</span><span><i class="dot wish"></i>Want to try</span><span><i class="dot tried"></i>Bought</span><span><i class="dot"></i>Roaster</span></p>
+    </section>
+
+    <div class="content" id="sidebar">
 
       <!-- Place detail (shown when a roaster is picked) -->
       <section id="detail-view" class="panel" hidden></section>
@@ -56,7 +63,6 @@
             <label class="check"><input id="filter-sub" type="checkbox"> Has a subscription</label>
             <label class="check"><input id="filter-untried" type="checkbox"> Only roasters I haven't tried</label>
             <label class="check"><input id="filter-taste" type="checkbox"> Matches my taste <span class="note" id="taste-hint"></span></label>
-            <label class="check"><input id="filter-view" type="checkbox"> Only what's in the map view</label>
             <label class="check"><input id="filter-hideflag" type="checkbox" checked> Hide roasters I flagged</label>
             <button type="button" id="clear-filters" class="link">Clear filters</button>
           </details>
@@ -74,7 +80,6 @@
         <p id="data-note" class="note" hidden></p>
         <ul id="roaster-list" class="list"></ul>
         <button type="button" id="more-btn" class="more" hidden>Show more</button>
-        <p class="legend"><span><i class="dot award"></i>Award winner</span><span><i class="dot wish"></i>Want to try</span><span><i class="dot tried"></i>Bought</span><span><i class="dot"></i>Roaster</span></p>
       </section>
 
       <!-- Top coffees -->
@@ -160,11 +165,11 @@
         </div>
         <p id="io-note" class="note"></p>
         <footer class="credits">
-          Roaster places include data from <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a> (CDLA-Permissive-2.0). Coffee scores from Coffee Review. Awards from Roast Magazine, Good Food Awards, Coffee Review, Global Coffee Awards, U.S. Roasters Championship and USA Today. Map data © OpenStreetMap contributors, map style © CARTO.
+          Roaster places include data from <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a> (CDLA-Permissive-2.0). Coffee scores from Coffee Review. Awards from Roast Magazine, Good Food Awards, Coffee Review, Global Coffee Awards, U.S. Roasters Championship and USA Today. State shapes from the US Census Bureau via us-atlas.
         </footer>
       </section>
     </div>
-  </aside>
+  </main>
 
   <nav class="tabbar" role="tablist" aria-label="Sections">
     <button class="tab active" data-tab="roasters" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Roasters</span></button>
@@ -174,8 +179,9 @@
     <button class="tab" data-tab="stats" role="tab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Stats</span></button>
   </nav>
 
-  <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="vendor/markercluster/leaflet.markercluster.js"></script>
+  <script src="vendor/d3/internmap.min.js"></script>
+  <script src="vendor/d3/d3-array.min.js"></script>
+  <script src="vendor/d3/d3-geo.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

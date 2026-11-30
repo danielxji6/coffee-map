@@ -339,6 +339,134 @@
    "roasters": 86,
    "added_this_pass": 13,
    "status": "pass 1 done"
+  },
+  {
+   "area": "Milwaukee, WI",
+   "state": "WI",
+   "lat_range": [
+    42.8,
+    43.3
+   ],
+   "lng_range": [
+    -88.3,
+    -87.8
+   ],
+   "date": "2026-11-30",
+   "roasters": 15,
+   "added_this_pass": 2,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Madison, WI",
+   "state": "WI",
+   "lat_range": [
+    42.9,
+    43.3
+   ],
+   "lng_range": [
+    -89.6,
+    -89.2
+   ],
+   "date": "2026-11-30",
+   "roasters": 6,
+   "added_this_pass": 1,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Detroit, MI",
+   "state": "MI",
+   "lat_range": [
+    42.1,
+    42.8
+   ],
+   "lng_range": [
+    -83.7,
+    -82.8
+   ],
+   "date": "2026-11-30",
+   "roasters": 32,
+   "added_this_pass": 6,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Grand Rapids, MI",
+   "state": "MI",
+   "lat_range": [
+    42.7,
+    43.2
+   ],
+   "lng_range": [
+    -85.9,
+    -85.4
+   ],
+   "date": "2026-11-30",
+   "roasters": 17,
+   "added_this_pass": 8,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Indianapolis, IN",
+   "state": "IN",
+   "lat_range": [
+    39.5,
+    40.1
+   ],
+   "lng_range": [
+    -86.5,
+    -85.8
+   ],
+   "date": "2026-11-30",
+   "roasters": 18,
+   "added_this_pass": 8,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Columbus, OH",
+   "state": "OH",
+   "lat_range": [
+    39.8,
+    40.2
+   ],
+   "lng_range": [
+    -83.3,
+    -82.7
+   ],
+   "date": "2026-11-30",
+   "roasters": 27,
+   "added_this_pass": 11,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Cincinnati, OH",
+   "state": "OH/KY",
+   "lat_range": [
+    38.9,
+    39.4
+   ],
+   "lng_range": [
+    -84.8,
+    -84.2
+   ],
+   "date": "2026-11-30",
+   "roasters": 14,
+   "added_this_pass": 1,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Cleveland, OH",
+   "state": "OH",
+   "lat_range": [
+    41.2,
+    41.7
+   ],
+   "lng_range": [
+    -82.0,
+    -81.3
+   ],
+   "date": "2026-11-30",
+   "roasters": 11,
+   "added_this_pass": 0,
+   "status": "pass 1 done"
   }
  ]
 }

@@ -169,12 +169,14 @@
   // fade in as you zoom.
   const SVGNS = 'http://www.w3.org/2000/svg';
   const W = 975; const H = 610;
-  const MIN_W = W / 80;
+  const MIN_W = W / 200;
   const svg = $('map');
   const proj = d3.geoAlbersUsa().scale(1300).translate([W / 2, H / 2]);
   const layer = (cls) => { const g = document.createElementNS(SVGNS, 'g'); g.setAttribute('class', cls); svg.append(g); return g; };
   const statesG = layer('states');
   const countiesG = layer('counties');
+  const highwaysG = layer('roads highways');
+  const interstatesG = layer('roads interstates');
   const bordersG = layer('borders');
   const labelsG = layer('labels');
   const dotsG = layer('dots');
@@ -183,7 +185,9 @@
   let focusedState = '';
   let dotList = [];
   let cityLabels = [];
-  let countiesLoaded = false;
+  // Lines that load the first time you zoom past a level: [layer, file, min zoom].
+  const lazyLayers = [[countiesG, 'data/us-counties.json', 3], [interstatesG, 'data/us-interstates.json', 2.5], [highwaysG, 'data/us-highways.json', 7]];
+  const loaded = new Set();
 
   function xyOf(r) {
     if (r.xy === undefined) r.xy = typeof r.lat === 'number' && typeof r.lng === 'number' ? proj([r.lng, r.lat]) : null;
@@ -249,7 +253,7 @@
     if (r.award_count) return 'award';
     return '';
   }
-  function redraw() { drawDots(); drawLabels(); drawCounties(); }
+  function redraw() { drawDots(); drawLabels(); drawLines(); }
   function drawDots() {
     const ppu = pxPerUnit();
     if (!ppu) return;
@@ -282,15 +286,16 @@
     }
     labelsG.innerHTML = out.join('');
   }
-  function drawCounties() {
-    const show = zoomK() >= 3;
-    countiesG.classList.toggle('show', show);
-    if (show && !countiesLoaded) {
-      countiesLoaded = true;
-      fetch('data/us-counties.json').then((r) => r.json()).then((c) => {
-        countiesG.innerHTML = `<path d="${c.d}"></path>`;
-      }).catch(() => { countiesLoaded = false; });
-    }
+  function drawLines() {
+    const k = zoomK();
+    lazyLayers.forEach(([g, url, min]) => {
+      const show = k >= min;
+      g.classList.toggle('show', show);
+      if (show && !loaded.has(url)) {
+        loaded.add(url);
+        fetch(url).then((r) => r.json()).then((c) => { g.innerHTML = `<path d="${c.d}"></path>`; }).catch(() => loaded.delete(url));
+      }
+    });
   }
   function buildCityLabels() {
     const m = new Map();

@@ -54,4 +54,4 @@ Place data includes [Overture Maps Foundation](https://overturemaps.org) data un
 
 An optional `beans: [{name, origin, process, roast, notes}]` array is also shown if present. See `data/RESEARCH.md` for sources and what's verified versus guessed.
 
-The map is a zoomable SVG of US states and county lines (`data/us-states.json`, `data/us-counties.json`, built from us-atlas 3.0.1, US Census Bureau boundaries) drawn with d3-geo 3.1.1 (ISC), vendored in `vendor/d3/`. City names come from the roaster data. No map tile server is used.
+The map is a zoomable SVG of US states and county lines (`data/us-states.json`, `data/us-counties.json`, built from us-atlas 3.0.1, US Census Bureau boundaries) drawn with d3-geo 3.1.1 (ISC), vendored in `vendor/d3/`. Interstates and highways (`data/us-interstates.json`, `data/us-highways.json`) come from Natural Earth 1:10m roads (public domain). City names come from the roaster data. No map tile server is used.

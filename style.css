@@ -15,7 +15,7 @@
   --wish: #2463c7;
   --danger: #c0392b;
   --pin: #8e8e93;
-  --sea: #f8f8fa; --land-on: #e6e6ea; --border: #c9c9cf; --county: #e0e0e5;
+  --sea: #f8f8fa; --land-on: #e6e6ea; --border: #c9c9cf; --county: #e0e0e5; --road: #e3b98f; --road-minor: #d6d6dc;
   --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 28px rgba(0,0,0,.12);
   --font: -apple-system, BlinkMacSystemFont, "Geist", "Segoe UI", Roboto, sans-serif;
   --tabbar: 58px;
@@ -36,7 +36,7 @@
     --wish: #6ea8ff;
     --danger: #ff6b5e;
     --pin: #a1a1a6;
-    --sea: #161618; --land-on: #3a3a3d; --border: #4a4a4e; --county: #38383b;
+    --sea: #161618; --land-on: #3a3a3d; --border: #4a4a4e; --county: #38383b; --road: #7a5a3d; --road-minor: #4a4a4e;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 28px rgba(0,0,0,.5);
   }
 }
@@ -74,6 +74,11 @@ body:not([data-view="roasters"]):not([data-view="wish"]):not([data-view="detail"
 .map .counties.show { display: inline; }
 .map .counties path { fill: none; stroke: var(--county); stroke-width: .6; vector-effect: non-scaling-stroke; }
 .map .borders path { fill: none; stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
+.map .roads { display: none; pointer-events: none; }
+.map .roads.show { display: inline; }
+.map .roads path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map .highways path { stroke: var(--road-minor); stroke-width: 1; }
+.map .interstates path { stroke: var(--road); stroke-width: 1.6; }
 .map .counties, .map .labels, .map .dots { pointer-events: none; }
 .map .labels text { fill: var(--muted); stroke: var(--fill); paint-order: stroke; stroke-linejoin: round; font-weight: 500; text-anchor: middle; }
 .map .dot { fill: var(--pin); fill-opacity: .55; }

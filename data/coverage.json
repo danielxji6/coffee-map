@@ -243,6 +243,102 @@
    "roasters": 52,
    "added_this_pass": 8,
    "status": "pass 1 done"
+  },
+  {
+   "area": "Oklahoma City, OK",
+   "state": "OK",
+   "lat_range": [
+    35.2,
+    35.8
+   ],
+   "lng_range": [
+    -97.9,
+    -97.1
+   ],
+   "date": "2026-11-30",
+   "roasters": 16,
+   "added_this_pass": 7,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Tulsa, OK",
+   "state": "OK",
+   "lat_range": [
+    35.9,
+    36.4
+   ],
+   "lng_range": [
+    -96.2,
+    -95.6
+   ],
+   "date": "2026-11-30",
+   "roasters": 4,
+   "added_this_pass": 0,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Kansas City, MO-KS",
+   "state": "MO/KS",
+   "lat_range": [
+    38.7,
+    39.5
+   ],
+   "lng_range": [
+    -95.0,
+    -94.2
+   ],
+   "date": "2026-11-30",
+   "roasters": 33,
+   "added_this_pass": 16,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "St. Louis, MO",
+   "state": "MO/IL",
+   "lat_range": [
+    38.3,
+    39.0
+   ],
+   "lng_range": [
+    -90.8,
+    -89.9
+   ],
+   "date": "2026-11-30",
+   "roasters": 26,
+   "added_this_pass": 8,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Minneapolis-St. Paul, MN",
+   "state": "MN",
+   "lat_range": [
+    44.6,
+    45.4
+   ],
+   "lng_range": [
+    -93.8,
+    -92.8
+   ],
+   "date": "2026-11-30",
+   "roasters": 40,
+   "added_this_pass": 9,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Chicago, IL",
+   "state": "IL/IN",
+   "lat_range": [
+    41.4,
+    42.4
+   ],
+   "lng_range": [
+    -88.4,
+    -87.3
+   ],
+   "date": "2026-11-30",
+   "roasters": 86,
+   "added_this_pass": 13,
+   "status": "pass 1 done"
   }
  ]
 }

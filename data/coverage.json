@@ -467,6 +467,118 @@
    "roasters": 11,
    "added_this_pass": 0,
    "status": "pass 1 done"
+  },
+  {
+   "area": "Louisville, KY",
+   "state": "KY/IN",
+   "lat_range": [
+    37.9,
+    38.5
+   ],
+   "lng_range": [
+    -86.0,
+    -85.4
+   ],
+   "date": "2026-11-30",
+   "roasters": 13,
+   "added_this_pass": 1,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Lexington, KY",
+   "state": "KY",
+   "lat_range": [
+    37.9,
+    38.2
+   ],
+   "lng_range": [
+    -84.7,
+    -84.3
+   ],
+   "date": "2026-11-30",
+   "roasters": 6,
+   "added_this_pass": 2,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Nashville, TN",
+   "state": "TN",
+   "lat_range": [
+    35.8,
+    36.4
+   ],
+   "lng_range": [
+    -87.1,
+    -86.4
+   ],
+   "date": "2026-11-30",
+   "roasters": 26,
+   "added_this_pass": 7,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Memphis, TN",
+   "state": "TN/MS/AR",
+   "lat_range": [
+    34.9,
+    35.4
+   ],
+   "lng_range": [
+    -90.2,
+    -89.6
+   ],
+   "date": "2026-11-30",
+   "roasters": 3,
+   "added_this_pass": 0,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Atlanta, GA",
+   "state": "GA",
+   "lat_range": [
+    33.4,
+    34.2
+   ],
+   "lng_range": [
+    -84.8,
+    -84.0
+   ],
+   "date": "2026-11-30",
+   "roasters": 43,
+   "added_this_pass": 9,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "Birmingham, AL",
+   "state": "AL",
+   "lat_range": [
+    33.2,
+    33.8
+   ],
+   "lng_range": [
+    -87.1,
+    -86.5
+   ],
+   "date": "2026-11-30",
+   "roasters": 12,
+   "added_this_pass": 7,
+   "status": "pass 1 done"
+  },
+  {
+   "area": "New Orleans, LA",
+   "state": "LA",
+   "lat_range": [
+    29.8,
+    30.2
+   ],
+   "lng_range": [
+    -90.4,
+    -89.8
+   ],
+   "date": "2026-11-30",
+   "roasters": 12,
+   "added_this_pass": 4,
+   "status": "pass 1 done"
   }
  ]
 }

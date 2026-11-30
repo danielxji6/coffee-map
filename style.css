@@ -82,6 +82,7 @@ body:not([data-view="roasters"]):not([data-view="wish"]):not([data-view="detail"
 .map .counties, .map .labels, .map .dots { pointer-events: none; }
 .map .labels text { fill: var(--muted); stroke: var(--fill); paint-order: stroke; stroke-linejoin: round; font-weight: 500; text-anchor: middle; }
 .map .dot { fill: var(--pin); fill-opacity: .55; }
+.map .dot.low { fill-opacity: .25; }
 .map .dot.award { fill: var(--gold); fill-opacity: 1; stroke: var(--bg); stroke-width: .6; vector-effect: non-scaling-stroke; }
 .map .dot.wish { fill: var(--wish); fill-opacity: 1; stroke: var(--bg); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .map .dot.tried { fill: var(--tried); fill-opacity: 1; stroke: var(--bg); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -186,6 +187,7 @@ details[open] summary::after { transform: rotate(-90deg); }
 .dot.award { background: var(--gold); }
 .dot.wish { background: var(--wish); }
 .dot.tried { background: var(--tried); }
+.dot.low { opacity: .35; }
 
 /* Top coffees */
 .top-item { cursor: default; }

@@ -251,7 +251,7 @@
     if (tried(r)) return 'tried';
     if (wish[r.id]) return 'wish';
     if (r.award_count) return 'award';
-    return '';
+    return r.roaster_confidence === 'medium' ? 'low' : '';
   }
   function redraw() {
     drawDots(); drawLabels(); drawLines();
@@ -267,8 +267,8 @@
     const ppu = pxPerUnit();
     if (!ppu) return;
     const grow = 1 + 0.18 * Math.log2(zoomK());
-    const base = { sel: 6, tried: 3.6, wish: 3.6, award: 3.2, '': 2.1 };
-    const rank = { '': 0, award: 1, wish: 2, tried: 3, sel: 4 };
+    const base = { sel: 6, tried: 3.6, wish: 3.6, award: 3.2, '': 2.1, low: 2.1 };
+    const rank = { low: -1, '': 0, award: 1, wish: 2, tried: 3, sel: 4 };
     const [vx, vy, vw, vh] = view;
     const items = dotList.map((r) => [r, xyOf(r), pinKind(r)])
       .filter(([, xy]) => xy && xy[0] > vx - 5 && xy[0] < vx + vw + 5 && xy[1] > vy - 5 && xy[1] < vy + vh + 5)
@@ -497,7 +497,7 @@
   function cardHtml(r) {
     const n = tried(r);
     const flag = flags[r.id];
-    const sub = [`${esc(r.city)}, ${esc(r.state)}`, roastText(r) && esc(roastText(r)), offerText(r) && esc(offerText(r)), n ? `<span class="tag tried">Bought ${n}×</span>` : '', flag ? `<span class="tag flag">Flagged</span>` : ''].filter(Boolean).join(' · ');
+    const sub = [`${esc(r.city)}, ${esc(r.state)}`, roastText(r) && esc(roastText(r)), offerText(r) && esc(offerText(r)), n ? `<span class="tag tried">Bought ${n}×</span>` : '', flag ? `<span class="tag flag">Flagged</span>` : '', r.roaster_confidence === 'medium' ? '<span class="tag">Unverified</span>' : ''].filter(Boolean).join(' · ');
     const cred = r.topAward
       ? `<p class="cred award">${icon('award')}<span>${esc(awardLabel(r.topAward))}${r.award_count > 1 ? ` <span class="more-n">+${r.award_count - 1}</span>` : ''}</span></p>`
       : !r.bestScore && r.mentions.length ? `<p class="cred">${esc(r.mentions[0])}</p>` : '';
@@ -529,6 +529,7 @@
         <button type="button" class="action${wish[r.id] ? ' on' : ''}" data-wish="${esc(r.id)}">${icon('save')}<span>${wish[r.id] ? 'Saved' : 'Want to try'}</span></button>
       </div>
       ${r.focusText ? `<p class="focus">${esc(r.focusText)}</p>` : ''}
+      ${r.roaster_confidence === 'medium' ? '<p class="fine">Unverified: we haven\'t confirmed this place roasts its own beans. If it doesn\'t, flag it below.</p>' : ''}
       ${detailHtml(r)}`;
   }
 

@@ -296,3 +296,9 @@ h3.sub { font-size: 17px; font-weight: 600; margin: 28px 0 6px; }
 .filters .sortrow { flex-wrap: nowrap; }
 .filters .sortrow .note { white-space: nowrap; }
 .sortsel select { padding: 6px 4px; font-size: 14px; max-width: 130px; }
+
+/* ---------- Newsletter ---------- */
+.newsletter { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.newsletter h3.sub { margin-top: 0; color: var(--ink); }
+.nl-form { display: flex; gap: 8px; margin-top: 10px; }
+.nl-form input { flex: 1; }

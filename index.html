@@ -8,6 +8,13 @@
   <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
   <title>Coffee Map</title>
   <meta name="description" content="A map of US coffee roasters with their awards, plus a personal log of the beans you bought.">
+  <link rel="canonical" href="https://danielxji6.github.io/coffee-map/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Coffee Map">
+  <meta property="og:title" content="Coffee Map: US coffee roasters and their awards">
+  <meta property="og:description" content="About 4,000 US coffee roasters on one map, with awards and Coffee Review scores up front.">
+  <meta property="og:url" content="https://danielxji6.github.io/coffee-map/">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,6 +87,15 @@
         <p id="data-note" class="note" hidden></p>
         <ul id="roaster-list" class="list"></ul>
         <button type="button" id="more-btn" class="more" hidden>Show more</button>
+        <div class="newsletter" hidden>
+          <h3 class="sub">The Coffee Map letter</h3>
+          <p class="note nl-blurb">New award winners and roasters worth trying, about once a week. Free, unsubscribe any time.</p>
+          <form method="post" target="_blank" class="nl-form">
+            <input type="email" required placeholder="you@email.com" aria-label="Email address" autocomplete="email">
+            <button type="submit" class="primary">Subscribe</button>
+          </form>
+          <p class="note nl-done" hidden>Thanks. Check your inbox to confirm.</p>
+        </div>
       </section>
 
       <!-- Top coffees -->
@@ -157,7 +173,16 @@
         <h3 class="sub">Map progress</h3>
         <p class="note">Roasters are added area by area, moving to the next closest major city each time.</p>
         <ul id="coverage" class="list"></ul>
-        <h3 class="sub">Back up your data</h3>
+<div class="newsletter" hidden>
+          <h3 class="sub">The Coffee Map letter</h3>
+          <p class="note nl-blurb">New award winners and roasters worth trying, about once a week. Free, unsubscribe any time.</p>
+          <form method="post" target="_blank" class="nl-form">
+            <input type="email" required placeholder="you@email.com" aria-label="Email address" autocomplete="email">
+            <button type="submit" class="primary">Subscribe</button>
+          </form>
+          <p class="note nl-done" hidden>Thanks. Check your inbox to confirm.</p>
+        </div>
+                <h3 class="sub">Back up your data</h3>
         <p class="note">Your bean log, want-to-try list and flags are saved only in this browser. Export a backup to keep them or move them to another device.</p>
         <div class="io">
           <button type="button" id="export-btn">Export backup</button>
@@ -166,6 +191,8 @@
         <p id="io-note" class="note"></p>
         <footer class="credits">
           Roaster places include data from <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps Foundation</a> (CDLA-Permissive-2.0). Coffee scores from Coffee Review. Awards from Roast Magazine, Good Food Awards, Coffee Review, Global Coffee Awards, U.S. Roasters Championship and USA Today. State and county shapes from the US Census Bureau via us-atlas. Roads from Natural Earth.
+          <br><br><a href="states/">Browse all roasters by state</a>.
+          <br><br>Some "Shop beans" links are affiliate links: Coffee Map may earn a commission when you buy, at no extra cost to you. Roasters can't pay to change their awards or ranking.
         </footer>
       </section>
     </div>

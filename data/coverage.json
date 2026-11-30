@@ -464,9 +464,9 @@
     -81.3
    ],
    "date": "2026-11-30",
-   "roasters": 12,
-   "added_this_pass": 0,
-   "status": "pass 1 done"
+   "roasters": 16,
+   "added_this_pass": 4,
+   "status": "pass 2 done"
   },
   {
    "area": "Louisville, KY",
@@ -528,9 +528,9 @@
     -89.6
    ],
    "date": "2026-11-30",
-   "roasters": 3,
-   "added_this_pass": 0,
-   "status": "pass 1 done"
+   "roasters": 5,
+   "added_this_pass": 2,
+   "status": "pass 2 done"
   },
   {
    "area": "Atlanta, GA",
@@ -784,9 +784,9 @@
     -77.2
    ],
    "date": "2026-11-30",
-   "roasters": 15,
-   "added_this_pass": 0,
-   "status": "pass 1 done"
+   "roasters": 17,
+   "added_this_pass": 2,
+   "status": "pass 2 done"
   },
   {
    "area": "Washington, DC area",
@@ -816,9 +816,9 @@
     -76.4
    ],
    "date": "2026-11-30",
-   "roasters": 13,
-   "added_this_pass": 0,
-   "status": "pass 1 done"
+   "roasters": 15,
+   "added_this_pass": 2,
+   "status": "pass 2 done"
   },
   {
    "area": "Philadelphia, PA",
@@ -880,9 +880,9 @@
     -70.8
    ],
    "date": "2026-11-30",
-   "roasters": 21,
-   "added_this_pass": 3,
-   "status": "pass 1 done"
+   "roasters": 23,
+   "added_this_pass": 2,
+   "status": "pass 2 done"
   },
   {
    "area": "Portland, ME",

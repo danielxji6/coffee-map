@@ -832,8 +832,8 @@
     -74.9
    ],
    "date": "2026-11-30",
-   "roasters": 43,
-   "added_this_pass": 12,
+   "roasters": 47,
+   "added_this_pass": 4,
    "status": "pass 1 done"
   },
   {
@@ -1331,6 +1331,166 @@
    "status": "pass 1 done",
    "roasters": 12,
    "added_this_pass": 2
+  },
+  {
+   "area": "Knoxville, TN",
+   "state": "TN",
+   "lat_range": [
+    35.8,
+    36.15
+   ],
+   "lng_range": [
+    -84.2,
+    -83.7
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 7,
+   "added_this_pass": 4
+  },
+  {
+   "area": "Chattanooga, TN",
+   "state": "TN",
+   "lat_range": [
+    34.95,
+    35.25
+   ],
+   "lng_range": [
+    -85.5,
+    -85.1
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 9,
+   "added_this_pass": 1
+  },
+  {
+   "area": "Savannah, GA",
+   "state": "GA",
+   "lat_range": [
+    31.9,
+    32.2
+   ],
+   "lng_range": [
+    -81.3,
+    -80.9
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 4,
+   "added_this_pass": 0
+  },
+  {
+   "area": "Hampton Roads, VA",
+   "state": "VA",
+   "lat_range": [
+    36.6,
+    37.4
+   ],
+   "lng_range": [
+    -76.8,
+    -75.9
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 22,
+   "added_this_pass": 10
+  },
+  {
+   "area": "Syracuse, NY",
+   "state": "NY",
+   "lat_range": [
+    42.9,
+    43.2
+   ],
+   "lng_range": [
+    -76.4,
+    -75.9
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 8,
+   "added_this_pass": 2
+  },
+  {
+   "area": "Lancaster-Harrisburg, PA",
+   "state": "PA",
+   "lat_range": [
+    39.9,
+    40.4
+   ],
+   "lng_range": [
+    -77.1,
+    -76.0
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 17,
+   "added_this_pass": 0
+  },
+  {
+   "area": "Fort Collins, CO",
+   "state": "CO",
+   "lat_range": [
+    40.45,
+    40.7
+   ],
+   "lng_range": [
+    -105.2,
+    -104.95
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 6,
+   "added_this_pass": 1
+  },
+  {
+   "area": "Wichita, KS",
+   "state": "KS",
+   "lat_range": [
+    37.5,
+    37.85
+   ],
+   "lng_range": [
+    -97.6,
+    -97.1
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 5,
+   "added_this_pass": 0
+  },
+  {
+   "area": "Billings, MT",
+   "state": "MT",
+   "lat_range": [
+    45.65,
+    45.9
+   ],
+   "lng_range": [
+    -108.75,
+    -108.3
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 6,
+   "added_this_pass": 2
+  },
+  {
+   "area": "Flathead Valley, MT",
+   "state": "MT",
+   "lat_range": [
+    47.9,
+    48.5
+   ],
+   "lng_range": [
+    -114.5,
+    -113.9
+   ],
+   "date": "2026-11-30",
+   "status": "pass 1 done",
+   "roasters": 3,
+   "added_this_pass": 1
   }
  ]
 }
